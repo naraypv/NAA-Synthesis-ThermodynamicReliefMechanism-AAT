@@ -1,0 +1,124 @@
+{
+  "profile": "smoke",
+  "engine": {
+    "python": "3.11.14",
+    "tellurium": "2.2.11.1",
+    "antimony": "3.1.0",
+    "libroadrunner": "2.8.0",
+    "numpy": "2.3.5",
+    "engine": "Tellurium loada and native RoadRunner CVODE"
+  },
+  "source_sha256": {
+    "antimony_execution/physiology/run_physiology.py": "ce2b42bca1d890bf3a9859f9cb1d8f07a3dcfd4030e9eb16bb9dc7ad3867eef1",
+    "antimony_execution/physiology/build_models.py": "6c47c84856d8c201805b426d4d8aa4ddd32ee42b76737df5c644ffe68aa4e1b4",
+    "antimony_execution/physiology/benchmarks.json": "bdd7dcddf2f821addd6a96fe1079d595c510c5216a02ec1b2e5857cb50a5a986",
+    "antimony_execution/physiology/methods.md": "b74ae059052096dd9763d76b4debd70fbe0ef1e42bd60f61e65c047849687dcf",
+    "antimony_execution/physiology/model_provenance.json": "9a30912d45dd70f05aaa28e89d7d678f375e7cbee1a67e1bad5961518a496775",
+    "antimony_execution/runner.py": "7dc185433d8b336faa7df8b0438eda2a7d959be2e1e53fdfb02d20e538eaa3e9",
+    "antimony_execution/models/original/NAA_ReliefValve_runnable.ant": "53e13a502fafe4bff02d6763f40b5a2ad742438ba190f9866ef7112a8e99d973",
+    "antimony_execution/physiology/models/naa_observation_fit_v1.ant": "abe23046ab33b8a6d55caff6218d3abf53e266813a2a501c91a224cbcbc1ff97",
+    "antimony_execution/physiology/models/naa_reservoir_tracking_v1.ant": "01d5400322e41bf50fc8da1bb34dc59d6bc66bd57e92c55548661d76b277ffac",
+    "antimony_execution/physiology/models/naa_reservoir_v1.ant": "23faec53432214080e0ebae94154a087960a0d4ff50de91170981c265f5a1593",
+    "antimony_execution/physiology/models/naa_tracer_v1.ant": "5b474e65779af94a247f2582b4b7726a488b65c62382608234eedfa269920607"
+  },
+  "grid": {
+    "OAA": [
+      5e-05,
+      0.00016,
+      0.0005
+    ],
+    "k_export": [
+      0.3,
+      1.0,
+      3.0
+    ],
+    "k_aKG": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "Vmax_ASPNAT": [
+      5.0,
+      29.0,
+      100.0
+    ],
+    "IC50_NAA": [
+      0.5,
+      0.85,
+      1.5
+    ],
+    "k_NAA": [
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1
+    ]
+  },
+  "external_residence_h": [
+    1.0,
+    6.0,
+    12.0,
+    24.0,
+    48.0
+  ],
+  "rho_mg_reference_per_g": [
+    1.0,
+    3.0,
+    10.0,
+    30.0,
+    100.0
+  ],
+  "external_volume_mL_per_g": [
+    0.1,
+    0.3,
+    0.6,
+    0.9
+  ],
+  "precursor_time_constant_h": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    6.0
+  ],
+  "numerical_protocol": {
+    "relative_tolerance": 1e-10,
+    "absolute_concentration_tolerance": 1e-13,
+    "maximum_num_steps": 100000,
+    "residual_absolute": 1e-09,
+    "residual_scaled": 1e-07,
+    "nonnegative_tolerance": 1e-12,
+    "balance_tolerance": 1e-09,
+    "horizons": [
+      100000.0,
+      300000.0,
+      1000000.0
+    ],
+    "continuation_minimum": 1000.0,
+    "continuation_fraction": 0.25,
+    "continuation_absolute": 1e-07,
+    "continuation_relative": 1e-06,
+    "flux_drift_absolute": 1e-09,
+    "flux_drift_relative": 1e-06,
+    "retry_tolerance_factor": 0.1,
+    "maximum_attempts": 2,
+    "nleq2_check": false
+  },
+  "volume_reference_uL_per_mg": 1.0,
+  "geometry_assumption_mL_per_g": 1.0,
+  "label_fit_windows_h": [
+    19.0,
+    72.0,
+    240.0
+  ],
+  "label_fit_points_per_window": 229,
+  "label_fit_weights": "equal weight on uniformly spaced times including both endpoints",
+  "label_fit_target": "native serial-pool model, not measured experimental data",
+  "label_fraction_definition": "enrichment normalized to the prescribed precursor asymptote, not absolute 13C enrichment",
+  "assumption_status": "Parameter ranges and observation maps are sensitivity assumptions. They are not measured physiological distributions.",
+  "git_head": "b0daac38cc3dfbde9f2165d845f8a6f3d9d6dd4e",
+  "low_off_threshold_rule": "one percent of the newly simulated original-model OFF AAT flux",
+  "input_design_provenance": "The pre-existing primitive 1215-case plan and primary observation anchors are retained. All model-dependent fields are recomputed.",
+  "independent_physiological_validation": false
+}

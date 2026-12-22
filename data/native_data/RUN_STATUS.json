@@ -1,0 +1,55 @@
+{
+  "active_native_source_gate": "source_gate_v4",
+  "active_native_kinetics_gate": "kinetics_qualification_v1",
+  "active_core_runs": [
+    "core_deterministic_v1",
+    "core_uncertainty_v2",
+    "assay_capacity_v1"
+  ],
+  "full_final_case_counts": {
+    "deterministic": {
+      "requested": 4090,
+      "accepted": 4039,
+      "design_infeasible": 51
+    },
+    "uncertainty": {
+      "requested": 25000,
+      "accepted": 25000
+    },
+    "assay_capacity": {
+      "requested": 8,
+      "accepted": 8
+    }
+  },
+  "native_solver_exceptions_in_final_core_runs": 0,
+  "native_solver_retries_in_final_core_runs": 0,
+  "superseded_or_interrupted": [
+    {
+      "artifact": "core_uncertainty_v1",
+      "status": "Interrupted before finalization to redirect long-run output to durable files",
+      "replacement": "core_uncertainty_v2",
+      "replacement_scope": "Complete unchanged 25000-case design rerun from its original inputs",
+      "partial_records_preserved_in_private_archive": true,
+      "used_in_scientific_figures_or_summary": false
+    },
+    {
+      "artifact": "source_gate_v1 through source_gate_v3",
+      "status": "Development qualification diagnostics superseded by passed source_gate_v4",
+      "issues": "Submitted listing formatting and native RK45 output-time/step qualification",
+      "failed_diagnostics_preserved_in_private_archive": true,
+      "counted_as_production_solver_failures": false
+    },
+    {
+      "artifact": "uncertainty_figures_v1",
+      "status": "Presentation superseded after visual spacing and edge-clipping corrections",
+      "replacement": "uncertainty_figures_v2",
+      "scientific_data_changed": false
+    },
+    {
+      "artifact": "Earlier Python RHS calculations",
+      "status": "Withdrawn and quarantined after native Antimony execution was required",
+      "used_as_new_run_endpoints_or_numeric_matching_targets": false,
+      "primitive_design_and_frozen_input_vectors_reused": true
+    }
+  ]
+}

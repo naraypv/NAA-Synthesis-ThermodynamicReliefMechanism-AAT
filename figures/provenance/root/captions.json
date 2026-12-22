@@ -1,0 +1,58 @@
+{
+  "R1": {
+    "title": "Figure R1. Capacity transfer changes the size of the reference response",
+    "caption": "Each point is a deterministic native Antimony comparison, not a biological replicate. Four AAT/transport formulations share the freshly calculated OFF flux of 0.140953 nmol min\u22121 mg\u22121 reference protein. The reference capacity is 29. The two lower capacities are 23/60 and 27/60, converted from separate apparent hourly maxima in partially purified rat-brain assay protein (Madhavarao et al., 2003). Assigning those values to the reference-protein denominator and to a multiplicative two-substrate law are additional sensitivity assumptions. The cases do not identify a neuronal Vmax. Panels A and B show the absolute and relative changes. The four formulations give nearly overlapping points; their separate values are retained in the source table. The original uncertainty prior of 5\u2013100 excludes both lower cases.",
+    "png": "R1.png",
+    "pdf": "R1.pdf",
+    "svg": "R1.svg",
+    "source_csv": "R1_source.csv"
+  },
+  "R2": {
+    "title": "Figure R2. OAA supply assumptions and export setting determine the response",
+    "caption": "The 31 \u00d7 31 grids span clamped OAA from 0.01 to 10 \u00b5M and a reference first-order export setting from 0.05 to 5 min\u22121. Each of three formulations is matched only at its own freshly calculated OFF state. For the bilateral exchanger, the horizontal coordinate is the reference setting used to match OFF export, not a first-order coefficient in the bilateral law. The top row shows absolute AAT ON-minus-OFF differences on a shared scale. The bottom row shows relative differences on a shared logarithmic color scale. White contours mark 30%; circles mark the original reference coordinates. All 2,883 pairs pass the numerical gate and the prespecified denominator criterion. These maps describe assumed boundary conditions, not measured physiological distributions.",
+    "png": "R2.png",
+    "pdf": "R2.pdf",
+    "svg": "R2.svg",
+    "source_csv": "R2_source.csv"
+  },
+  "R3": {
+    "title": "Figure R3. Rate conditioning separates throughput from percentage change",
+    "caption": "Panels A and B summarize 333 accepted conditions out of 360 prescribed tissue-rate mappings. Points show medians and vertical segments show the full deterministic scenario range, not confidence intervals. OFF AAT throughput, assumed reference protein per gram of tissue (3, 10, 30 or 100 mg g\u22121), tissue NAA synthesis (5.3, 9.2 or 13.1 nmol min\u22121 g\u22121) and effective NAA removal (0.001, 0.01 or 0.1 min\u22121) define the design. The 27 infeasible requests exceed native production at nonnegative Asp and are retained in the source table. ON-minus-OFF change is not a fitting target. Panel C shows the central isolated-efflux-scale case with OFF throughput 54 and NAA synthesis 8.6 nmol min\u22121 mg\u22121 over four removal settings. Those two reported efflux values were measured under different pyruvate conditions; this panel is an assay-scale counterfactual, not an observed OFF/ON experiment or a measurement of net GOT2. All fluxes use the explicitly assumed reference-protein normalization.",
+    "png": "R3.png",
+    "pdf": "R3.pdf",
+    "svg": "R3.svg",
+    "source_csv": "R3_source.csv"
+  },
+  "S1": {
+    "title": "Figure S1. Native source trajectories and the state-dependent equilibrium criterion",
+    "caption": "Both branches start at the original 0.050 mM Asp, 0.050 mM alpha-ketoglutarate and 0.010 mM NAA. Panels A and B resolve the first 0.1 min. An independently configured native Runge\u2013Kutta 4/5 calculation agrees with native CVODE over this interval; the early behavior is not a plotting interpolation artifact. Panels C and D use 1,201 saved points through 10,000 min, with a linear region at zero and a logarithmic time scale thereafter. Forward AAT has Q/Keq below one. The aspartate reversal concentration is Keq[Glu][OAA]/[alpha-ketoglutarate] and therefore changes with time and branch; a common 115 \u00b5M threshold is not used. The small initial OFF NAA pool decays. The plotted long endpoint is distinct from the common 4,000-min accepted reference comparison.",
+    "png": "S1.png",
+    "pdf": "S1.pdf",
+    "svg": "S1.svg",
+    "source_csv": "S1_source.csv"
+  },
+  "S2": {
+    "title": "Figure S2. OAA and acetyl-CoA grid under the original effective law",
+    "caption": "All 441 pairs use the same physical units and coordinates. OAA spans 0.01\u201310 \u00b5M and acetyl-CoA spans 1\u2013100 \u00b5M. Circles identify the original 0.16 \u00b5M OAA and 14 \u00b5M acetyl-CoA coordinates. Panels A and B share a logarithmic absolute-flux color scale. Panels C and D show absolute and relative changes. Aspartate export is 1 min\u22121 and effective NAA removal is 0.01 min\u22121. Clamped inputs and the 1 \u00b5L mg\u22121 reference volume are model assumptions.",
+    "png": "S2.png",
+    "pdf": "S2.pdf",
+    "svg": "S2.svg",
+    "source_csv": "S2_source.csv"
+  },
+  "S3": {
+    "title": "Figure S3. Graded perturbations with absolute and denominator-qualified responses",
+    "caption": "Capacity is expressed as percent of the original setting of 29; the sampled absolute capacity range is 0\u2013100 nmol min\u22121 mg\u22121 reference protein. Export and effective NAA removal use their respective original coefficients of 1 and 0.01 min\u22121 as 100%. These are continuous parameter titrations, not categorical disease conditions. OFF and ON absolute fluxes appear at left. Panel D uses a logarithmic response axis. Relative values at right are omitted when OFF flux is below 1% of the freshly calculated original OFF flux; raw values and reasons remain in the source table. Zero ASPNAT capacity makes the two model branches identical. The NAA coefficient describes effective removal from the modeled matrix pool and is not equated with neuronal ASPA activity or a specific transporter.",
+    "png": "S3.png",
+    "pdf": "S3.pdf",
+    "svg": "S3.svg",
+    "source_csv": "S3_source.csv"
+  },
+  "S4": {
+    "title": "Figure S4. Local sensitivity to the perturbation size",
+    "caption": "The normalized centered sensitivity is [F(p(1+h))\u2212F(p(1\u2212h))]/[2hF(p)], with h=0.01 and 0.005. F is the absolute AAT change in panel A and its relative percentage in panel B. Both effective and matched ping-pong AAT use first-order export. Every endpoint is independently integrated and accepted through the native runner. Thermodynamically dependent quantities are recalculated by Antimony assignment rules. Overlapping points show agreement of the two finite-difference steps, not statistical precision. Parameter names denote model parameters, not measured control coefficients in tissue.",
+    "png": "S4.png",
+    "pdf": "S4.pdf",
+    "svg": "S4.svg",
+    "source_csv": "S4_source.csv"
+  }
+}

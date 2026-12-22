@@ -1,0 +1,150 @@
+--- models/original/NAA_ReliefValve_runnable.ant
++++ extensions/models/historical_compartments_reconstruction_v1.ant
+@@ -1,25 +1,73 @@
+-model NAA_ReliefValve()
++// Native Antimony reconstruction of the historical simplified compartment extension.
++// Equation specification is simulation 16 of the preserved reference program.
++// That reference source SHA256 is 8591122ae8568cd6cdbbcb085fc92d96bfe80aa12a3698d98fb87003f8e0f8e0.
++// Newly authored native source. This is not a recovered original executable.
++// Both numerical volumes equal 1 in the historical reconstruction scenario.
++// Matrix NAA removal is a boundary loss and does not feed the cytoplasmic pool.
++// Species concentrations are mM, time is min and amount reference is 1 mg protein.
++model NAA_HistoricalCompartments_Reconstruction_v1()
++// --- Compartment ---
++// microlitres for the 1 mg reference
+     compartment mito = 1.0;
++// independently varied microlitres
++    compartment cyto = 1.0;
++// --- Dynamic Species ---
++// mitochondrial aspartate (mM)
+     species Asp in mito;
++// alpha-ketoglutarate (mM)
+     species aKG in mito;
++// N-acetylaspartate (mM)
+     species NAA in mito;
++// --- Clamped Boundary Species ---
++// glutamate (mM)
+     const species Glu in mito;
++// oxaloacetate (mM)
+     const species OAA in mito;
++// acetyl-CoA (mM)
+     const species AcCoA in mito;
++// coenzyme A (mM)
+     const species CoASH in mito;
++// --- Initial Conditions ---
++// 50 uM
+     Asp   = 0.050;
++// 50 uM
+     aKG   = 0.050;
++// 10 uM
+     NAA   = 0.010;
++// 10 mM (clamped)
+     Glu   = 10.0;
++// 160 nM (clamped)
+     OAA   = 0.000160;
++// 14 uM (clamped)
+     AcCoA = 0.014;
++// 26 uM (clamped)
+     CoASH = 0.026;
++// ========================================================
++// REACTION 1: AAT (GOT2) -- Reversible Haldane-Consistent Rate Law
++// Glu + OAA <-> Asp + aKG
++// ========================================================
+     Vr_AAT := Vf_AAT * Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA);
+-    J_AAT: Glu + OAA -> Asp + aKG; (Vf_AAT * Glu * OAA / (Km_Glu * Km_OAA) - Vr_AAT * Asp * aKG / (Km_aKG * Km_Asp_AAT)) / ((1 + Glu/Km_Glu + Asp/Km_Asp_AAT) * (1 + OAA/Km_OAA + aKG/Km_aKG));
+-    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; Vmax_ASPNAT * (Asp / (Km_Asp_ASPNAT + Asp)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
+-    J_export: Asp -> ; k_export * Asp;
+-    J_aKG_removal: aKG -> ; k_aKG * aKG;
+-    J_NAA_export: NAA -> ; k_NAA * NAA;
++    J_AAT: Glu + OAA -> Asp + aKG; (Vf_AAT * Glu * OAA / (Km_Glu * Km_OAA) - Vr_AAT * Asp_eff * aKG_eff / (Km_aKG * Km_Asp_AAT)) / ((1 + Glu/Km_Glu + Asp_eff/Km_Asp_AAT) * (1 + OAA/Km_OAA + aKG_eff/Km_aKG));
++// ========================================================
++// REACTION 2: ASPNAT -- Irreversible Bi-Substrate
++// Asp + AcCoA -> NAA + CoA
++// ========================================================
++    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; ASPNAT_m_enabled * Vmax_ASPNAT * (Asp_eff / (Km_Asp_ASPNAT + Asp_eff)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA_eff / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
++// ========================================================
++// REACTION 3: Aspartate Export
++// ========================================================
++    J_export: Asp -> Asp_c; g_Asp * Asp_eff;
++// ========================================================
++// REACTION 4: alpha-KG Removal
++// ========================================================
++    J_aKG_removal: aKG ->; mito * k_aKG * aKG_eff;
++// ========================================================
++// REACTION 5: NAA Removal
++// ========================================================
++    J_NAA_export: NAA ->; mito * k_NAA * NAA_eff;
++// ========================================================
++// KINETIC PARAMETERS
++// ========================================================
+     Vf_AAT      = 1615.0;
+     Km_Glu      = 8.9;
+     Km_OAA      = 0.050;
+@@ -34,4 +82,67 @@
+     k_export = 1.0;
+     k_aKG    = 2.0;
+     k_NAA    = 0.01;
++    species Asp_c in cyto;
++    species aKG_c in cyto;
++    species NAA_c in cyto;
++    const species Glu_c in cyto;
++    const species OAA_c in cyto;
++    const species AcCoA_c in cyto;
++    const species CoASH_c in cyto;
++    Asp_c = 1.5;
++    aKG_c = 0.05;
++    NAA_c = 3.5;
++    Glu_c = 10;
++    OAA_c = 0.01;
++    AcCoA_c = 0.014;
++    CoASH_c = 0.026;
++    ASPNAT_m_enabled = 0;
++    ASPNAT_c_enabled = 0;
++    Vf_GOT1 = 500;
++    g_Asp = 1;
++    g_Asp_c_removal = 0.1;
++    g_aKG_reference = 0.5;
++    aKG_return_multiplier = 1;
++    k_NAA_c = 0.005;
++    g_aKG := g_aKG_reference * aKG_return_multiplier;
++    Vr_GOT1 := Vf_GOT1 * Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA);
++    J_GOT1: Glu_c + OAA_c -> Asp_c + aKG_c; (Vf_GOT1 * Glu_c * OAA_c / (Km_Glu * Km_OAA) - Vr_GOT1 * Asp_c_eff * aKG_c_eff / (Km_aKG * Km_Asp_AAT)) / ((1 + Glu_c/Km_Glu + Asp_c_eff/Km_Asp_AAT) * (1 + OAA_c/Km_OAA + aKG_c_eff/Km_aKG));
++    J_ASPNAT_c: Asp_c + AcCoA_c -> NAA_c + CoASH_c; ASPNAT_c_enabled * Vmax_ASPNAT * (Asp_c_eff / (Km_Asp_ASPNAT + Asp_c_eff)) * (AcCoA_c / (Km_AcCoA + AcCoA_c)) * (1 / (1 + NAA_c_eff / IC50_NAA)) * (1 / (1 + CoASH_c / IC50_CoA));
++    J_aKG_return: aKG_c -> aKG; g_aKG * aKG_c_eff;
++    J_Asp_c_removal: Asp_c ->; g_Asp_c_removal * Asp_c_eff;
++    J_NAA_clearance: NAA_c ->; cyto * k_NAA_c * NAA_c_eff;
++// Historical matrix NAA removal leaves the modeled two-pool system.
++    B_Asp := J_AAT - J_ASPNAT - J_export;
++    B_aKG := J_AAT - J_aKG_removal + J_aKG_return;
++    B_NAA := J_ASPNAT - J_NAA_export;
++    B_Asp_c := J_export + J_GOT1 - J_ASPNAT_c - J_Asp_c_removal;
++    B_aKG_c := J_GOT1 - J_aKG_return;
++    B_NAA_c := J_ASPNAT_c - J_NAA_clearance;
++    B_Asp_total := B_Asp + B_Asp_c;
++    B_aKG_total := B_aKG + B_aKG_c;
++    B_NAA_total := B_NAA + B_NAA_c;
++    d_Asp := B_Asp/mito;
++    d_aKG := B_aKG/mito;
++    d_NAA := B_NAA/mito;
++    d_Asp_c := B_Asp_c/cyto;
++    d_aKG_c := B_aKG_c/cyto;
++    d_NAA_c := B_NAA_c/cyto;
++    Q_over_Keq := Asp*aKG/(Keq_AAT*Glu*OAA);
++    Q_c_over_Keq := Asp_c*aKG_c/(Keq_AAT*Glu_c*OAA_c);
++    J_ASPNAT_total := J_ASPNAT + J_ASPNAT_c;
++    NAA_amount_total := mito*NAA + cyto*NAA_c;
++    C_boundary_in := 9*(J_AAT + J_GOT1) + 2*J_ASPNAT_total;
++    C_boundary_out := 4*J_Asp_c_removal + 5*J_aKG_removal + 6*J_NAA_clearance + 6*J_NAA_export;
++    C_inventory_rate := 4*B_Asp_total + 5*B_aKG_total + 6*B_NAA_total;
++    C_ledger_residual := C_boundary_in - C_boundary_out - C_inventory_rate;
++    C2_ASPNAT_gross := 2*J_ASPNAT_total;
++    C4_ASPNAT_gross := 4*J_ASPNAT_total;
++    aKG_to_OAA_return := 0;
++// Preserve the historical zero-floor rate-evaluation safeguard.
++    Asp_eff := max(Asp, 0);
++    aKG_eff := max(aKG, 0);
++    NAA_eff := max(NAA, 0);
++    Asp_c_eff := max(Asp_c, 0);
++    aKG_c_eff := max(aKG_c, 0);
++    NAA_c_eff := max(NAA_c, 0);
+ end

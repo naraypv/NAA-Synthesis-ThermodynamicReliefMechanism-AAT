@@ -1,0 +1,97 @@
+{
+  "native_results_only": true,
+  "integrity_gate_sha256": "149656d5e6b57e9be706c8285271e14132b4d55aebd6e13cdd77a18e224a2202",
+  "plotting_script_sha256": "cda8b32a65cbd06bf71546a9295615ee58dfc7550c37547eb856ef2bab2115e8",
+  "sources": {
+    "uncertainty": {
+      "relative_file": "antimony_results/core_uncertainty_v2/paired_fluxes.csv",
+      "sha256": "6b05f31d41ff902ce8f807f46af77f153daa146865dc626482541d5735034350"
+    },
+    "deterministic": {
+      "relative_file": "antimony_results/core_deterministic_v1/paired_fluxes.csv",
+      "sha256": "ab0f59e109ecca1ccaebffd4d756884bdfc9e746c8276ad62d3554fa6b848ab9"
+    }
+  },
+  "figures": {
+    "R4": {
+      "vectors_per_formulation": 5000,
+      "formulations": 3,
+      "native_pairs": 15000,
+      "medians_percent": [
+        20.95237775618461,
+        20.92642441122448,
+        20.885472035895575
+      ]
+    },
+    "S5": {
+      "scenarios": 5,
+      "vectors_per_scenario": 1000,
+      "formulations": 2,
+      "native_pairs": 10000,
+      "dependency_design": [
+        {
+          "scenario": "Independent",
+          "vectors": 1000,
+          "OAA_acetyl_CoA_Spearman_rho": 0.011393051393051393,
+          "OAA_export_Spearman_rho": 0.06295377895377896,
+          "marginals_preserved": "True",
+          "random_seed": 123
+        },
+        {
+          "scenario": "A, transformed",
+          "vectors": 1000,
+          "OAA_acetyl_CoA_Spearman_rho": -0.9664579821251645,
+          "OAA_export_Spearman_rho": 0.06295377895377896,
+          "marginals_preserved": "False",
+          "random_seed": 123
+        },
+        {
+          "scenario": "A, ranks preserved",
+          "vectors": 1000,
+          "OAA_acetyl_CoA_Spearman_rho": -0.9664612264612265,
+          "OAA_export_Spearman_rho": 0.06295377895377896,
+          "marginals_preserved": "True",
+          "random_seed": 123
+        },
+        {
+          "scenario": "B, transformed",
+          "vectors": 1000,
+          "OAA_acetyl_CoA_Spearman_rho": -0.9664579821251645,
+          "OAA_export_Spearman_rho": 0.7057010017010017,
+          "marginals_preserved": "False",
+          "random_seed": 123
+        },
+        {
+          "scenario": "B, ranks preserved",
+          "vectors": 1000,
+          "OAA_acetyl_CoA_Spearman_rho": -0.9664612264612265,
+          "OAA_export_Spearman_rho": 0.7057010017010017,
+          "marginals_preserved": "True",
+          "random_seed": 123
+        }
+      ]
+    },
+    "S6": {
+      "sink_conditions": 27,
+      "microscopic_family_conditions": 18,
+      "microscopic_delta_range": [
+        0.04341890585060523,
+        0.04363922495859496
+      ],
+      "microscopic_percent_range": [
+        30.803850093505698,
+        30.96015704418294
+      ]
+    }
+  },
+  "style": {
+    "colors": [
+      "#1f5a85",
+      "#b85f2f",
+      "#627d38"
+    ],
+    "width_inches": 8.3,
+    "png_dpi": 300
+  },
+  "plotting_runs_biological_simulations": false
+}

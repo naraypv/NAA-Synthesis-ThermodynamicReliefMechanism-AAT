@@ -1,0 +1,172 @@
+// Explicit finite OAA extension of the unchanged submitted core listing.
+// Canonical source SHA256 729e88e523d640fe6cab1476e97e72125a94576b57579eaa4f014774902082dd.
+// Rates have units nmol/min for a fixed 1 mg common protein reference.
+// Species concentrations are mM and mito has numerical size 1 microlitre.
+// All scenario calibration expressions and biological rates are native Antimony.
+// J_AAT_off_ref must be set from a newly executed native canonical OFF model.
+// This is a new model version. It is not an authentic historical extension listing.
+model NAA_FiniteOAA_v1()
+// --- Compartment ---
+// normalized
+    compartment mito = 1.0;
+// --- Dynamic Species ---
+// mitochondrial aspartate (mM)
+    species Asp in mito;
+// alpha-ketoglutarate (mM)
+    species aKG in mito;
+// N-acetylaspartate (mM)
+    species NAA in mito;
+// --- Clamped Boundary Species ---
+// glutamate (mM)
+    const species Glu in mito;
+// dynamic oxaloacetate (mM)
+    species OAA in mito;
+// acetyl-CoA (mM)
+    const species AcCoA in mito;
+// coenzyme A (mM)
+    const species CoASH in mito;
+// --- Initial Conditions ---
+// 50 uM
+    Asp   = 0.050;
+// 50 uM
+    aKG   = 0.050;
+// 10 uM
+    NAA   = 0.010;
+// 10 mM (clamped)
+    Glu   = 10.0;
+// 160 nM initial concentration
+    OAA   = 0.000160;
+// 14 uM (clamped)
+    AcCoA = 0.014;
+// 26 uM (clamped)
+    CoASH = 0.026;
+// ========================================================
+// REACTION 1: AAT (GOT2) -- Reversible Haldane-Consistent Rate Law
+// Glu + OAA <-> Asp + aKG
+// ========================================================
+    Vr_AAT := Vf_AAT * Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA);
+    J_AAT: Glu + OAA -> Asp + aKG; pp_rate;
+// ========================================================
+// REACTION 2: ASPNAT -- Irreversible Bi-Substrate
+// Asp + AcCoA -> NAA + CoA
+// ========================================================
+    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; Vmax_ASPNAT * (Asp / (Km_Asp_ASPNAT + Asp)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
+// ========================================================
+// REACTION 3: Aspartate Export
+// ========================================================
+    J_export: Asp ->; k_export * Asp;
+// ========================================================
+// REACTION 4: alpha-KG Removal
+// ========================================================
+    J_aKG_removal: aKG ->; k_aKG * aKG;
+// ========================================================
+// REACTION 5: NAA Removal
+// ========================================================
+    J_NAA_export: NAA ->; k_NAA * NAA;
+// ========================================================
+// KINETIC PARAMETERS
+// ========================================================
+    Vf_AAT      = 1615.0;
+    Km_Glu      = 8.9;
+    Km_OAA      = 0.050;
+    Km_Asp_AAT  = 2.0;
+    Km_aKG      = 0.64;
+    Keq_AAT     = 6.6;
+    Vmax_ASPNAT   = 29.0;
+    Km_Asp_ASPNAT = 0.580;
+    Km_AcCoA     = 0.058;
+    IC50_NAA     = 0.850;
+    IC50_CoA     = 0.420;
+    k_export = 1.0;
+    k_aKG    = 2.0;
+    k_NAA    = 0.01;
+// Fixed redox, malate and citrate boundary species.
+    const species Mal in mito;
+    const species NADplus in mito;
+    const species NADH in mito;
+    const species Citrate in mito;
+    Mal = 0.3;
+    Citrate = 0;
+    NADplus := NAD_total * NAD_ratio / (1 + NAD_ratio);
+    NADH := NAD_total / (1 + NAD_ratio);
+// Scenario inputs. Capacities are calibrated against the fresh OFF reference.
+    J_AAT_off_ref = 0;
+    OAA_off_ref = 0.000160;
+    cs_multiplier = 1;
+    mdh_share = 0.25;
+    NAD_ratio = 100;
+    supply_multiplier = 1;
+    NAD_total = 1;
+    Keq_MDH = 0.00001;
+    Km_Mal_MDH = 0.2;
+    Km_OAA_MDH = 0.02;
+    Km_NAD_MDH = 0.1;
+    Km_NADH_MDH = 0.1;
+    Vmax_CS = 14.5;
+    Km_OAA_CS = 0.005;
+    Km_AcCoA_CS = 0.01;
+// Thermodynamically reversible effective MDH law.
+// Keq_MDH = OAA*NADH/(Mal*NADplus) at the fixed transformed boundary.
+    phi_MDH := (Mal*NADplus - OAA*NADH/Keq_MDH) / (Km_Mal_MDH*Km_NAD_MDH) / ((1 + Mal/Km_Mal_MDH + OAA/Km_OAA_MDH) * (1 + NADplus/Km_NAD_MDH + NADH/Km_NADH_MDH));
+    phi_MDH_ref := (Mal*NADplus - OAA_off_ref*NADH/Keq_MDH) / (Km_Mal_MDH*Km_NAD_MDH) / ((1 + Mal/Km_Mal_MDH + OAA_off_ref/Km_OAA_MDH) * (1 + NADplus/Km_NAD_MDH + NADH/Km_NADH_MDH));
+    J_CS_ref := cs_multiplier * Vmax_CS * OAA_off_ref / (Km_OAA_CS + OAA_off_ref) * AcCoA / (Km_AcCoA_CS + AcCoA);
+    OAA_demand_ref := J_AAT_off_ref + J_CS_ref;
+    V_MDH := piecewise(0, mdh_share == 0, mdh_share*OAA_demand_ref/phi_MDH_ref);
+    J_supply_ref := (1 - mdh_share) * OAA_demand_ref;
+    OAA_MDH_equilibrium := Keq_MDH * Mal * NADplus / NADH;
+    J_supply: -> OAA; supply_multiplier * J_supply_ref;
+    J_MDH: Mal + NADplus -> OAA + NADH; supply_multiplier * V_MDH * phi_MDH;
+    J_CS: OAA + AcCoA -> Citrate + CoASH; cs_multiplier * Vmax_CS * OAA/(Km_OAA_CS + OAA) * AcCoA/(Km_AcCoA_CS + AcCoA);
+// Native amount balances. Dividing by mito gives concentration derivatives.
+    B_Asp := J_AAT - J_ASPNAT - J_export;
+    B_aKG := J_AAT - J_aKG_removal;
+    B_NAA := J_ASPNAT - J_NAA_export;
+    B_OAA := J_supply + J_MDH - J_CS - J_AAT;
+    d_Asp := B_Asp/mito;
+    d_aKG := B_aKG/mito;
+    d_NAA := B_NAA/mito;
+    d_OAA := B_OAA/mito;
+    Q_over_Keq := Asp*aKG/(Keq_AAT*Glu*OAA);
+// Carbon rates count carbon atoms. Boundary fluxes retain their signs.
+// Explicit citrate formation includes its two-carbon acetyl input.
+    C_boundary_in := 5*J_AAT + 2*J_ASPNAT + 4*J_supply + 4*J_MDH + 2*J_CS;
+    C_boundary_out := 4*J_export + 5*J_aKG_removal + 6*J_NAA_export + 6*J_CS;
+    C_inventory_rate := 4*B_Asp + 5*B_aKG + 6*B_NAA + 4*B_OAA;
+    C_ledger_residual := C_boundary_in - C_boundary_out - C_inventory_rate;
+    C2_ASPNAT_gross := 2*J_ASPNAT;
+    C4_ASPNAT_gross := 4*J_ASPNAT;
+    C4_Asp_export := 4*J_export;
+    C4_NAA_export := 4*J_NAA_export;
+    OAA_replenishment_net := J_supply + J_MDH;
+    aKG_to_OAA_return := 0;
+    pp_enzyme_pool_mM = 1;
+    pp_forward_fraction = 0.5;
+    pp_reverse_fraction = 0.5;
+    pp_Vr := Vf_AAT * sqrt(Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA));
+    pp_uf := Vf_AAT / pp_enzyme_pool_mM;
+    pp_ur := pp_Vr / pp_enzyme_pool_mM;
+    pp_a2 := pp_uf / pp_forward_fraction;
+    pp_b2 := pp_uf / (1 - pp_forward_fraction);
+    pp_am1 := pp_ur / pp_reverse_fraction;
+    pp_bm1 := pp_ur / (1 - pp_reverse_fraction);
+    pp_a1 := pp_uf * (pp_am1 + pp_a2) / (pp_a2 * Km_Glu);
+    pp_b1 := pp_uf * (pp_bm1 + pp_b2) / (pp_b2 * Km_OAA);
+    pp_am2 := pp_ur * (pp_am1 + pp_a2) / (pp_am1 * Km_aKG);
+    pp_bm2 := pp_ur * (pp_bm1 + pp_b2) / (pp_bm1 * Km_Asp_AAT);
+    pp_u0 := pp_a1 * Glu;
+    pp_u1 := pp_a2;
+    pp_u2 := pp_b1 * OAA;
+    pp_u3 := pp_b2;
+    pp_w0 := pp_am1;
+    pp_w1 := pp_am2 * aKG;
+    pp_w2 := pp_bm1;
+    pp_w3 := pp_bm2 * Asp;
+    pp_tau0 := pp_w0*pp_w1*pp_w2 + pp_w0*pp_w1*pp_u3 + pp_w0*pp_u2*pp_u3 + pp_u1*pp_u2*pp_u3;
+    pp_tau1 := pp_w1*pp_w2*pp_w3 + pp_w1*pp_w2*pp_u0 + pp_w1*pp_u3*pp_u0 + pp_u2*pp_u3*pp_u0;
+    pp_tau2 := pp_w2*pp_w3*pp_w0 + pp_w2*pp_w3*pp_u1 + pp_w2*pp_u0*pp_u1 + pp_u3*pp_u0*pp_u1;
+    pp_tau3 := pp_w3*pp_w0*pp_w1 + pp_w3*pp_w0*pp_u2 + pp_w3*pp_u1*pp_u2 + pp_u0*pp_u1*pp_u2;
+    pp_denominator := pp_tau0 + pp_tau1 + pp_tau2 + pp_tau3;
+    pp_rate := piecewise(0, pp_denominator == 0, pp_enzyme_pool_mM * (pp_u0*pp_u1*pp_u2*pp_u3 - pp_w0*pp_w1*pp_w2*pp_w3) / pp_denominator);
+    pp_Keq_loop := pp_a1 * pp_a2 * pp_b1 * pp_b2 / (pp_am1 * pp_am2 * pp_bm1 * pp_bm2);
+    pp_Haldane_squared := (Vf_AAT / pp_Vr)^2 * Km_aKG * Km_Asp_AAT / (Km_Glu * Km_OAA);
+end

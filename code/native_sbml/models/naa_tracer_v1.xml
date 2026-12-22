@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="NAA_Tracer" id="NAA_Tracer">
+    <listOfCompartments>
+      <compartment id="mito" spatialDimensions="3" size="1" constant="true"/>
+      <compartment id="external" spatialDimensions="3" size="10" constant="true"/>
+      <compartment id="precursor_compartment" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="Label_matrix" compartment="mito" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Label_external" compartment="external" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Precursor_fraction" compartment="precursor_compartment" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="production" value="1" constant="true"/>
+      <parameter id="k_matrix" value="0.01" constant="true"/>
+      <parameter id="k_external" value="0.00138888888888889" constant="true"/>
+      <parameter id="k_precursor" value="0.0166666666666667" constant="true"/>
+      <parameter id="matrix_pool" constant="false"/>
+      <parameter id="external_pool" constant="false"/>
+      <parameter id="fraction_matrix" constant="false"/>
+      <parameter id="fraction_external" constant="false"/>
+      <parameter id="fraction_total" constant="false"/>
+      <parameter id="labeled_amount" constant="false"/>
+      <parameter id="labeled_amount_derivative" constant="false"/>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule variable="matrix_pool">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> production </ci>
+            <ci> k_matrix </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="external_pool">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> mito </ci>
+              <ci> production </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> external </ci>
+              <ci> k_external </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="fraction_matrix">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> Label_matrix </ci>
+            <ci> matrix_pool </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="fraction_external">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> Label_external </ci>
+            <ci> external_pool </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="fraction_total">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> mito </ci>
+                <ci> Label_matrix </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> external </ci>
+                <ci> Label_external </ci>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> mito </ci>
+                <ci> matrix_pool </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> external </ci>
+                <ci> external_pool </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="labeled_amount">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <ci> mito </ci>
+              <ci> Label_matrix </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> external </ci>
+              <ci> Label_external </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="labeled_amount_derivative">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci> J_label_production </ci>
+            <ci> J_label_clearance </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <listOfReactions>
+      <reaction id="J_precursor_in" reversible="true">
+        <listOfProducts>
+          <speciesReference species="Precursor_fraction" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> precursor_compartment </ci>
+              <ci> k_precursor </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_precursor_out" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Precursor_fraction" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> precursor_compartment </ci>
+              <ci> k_precursor </ci>
+              <ci> Precursor_fraction </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_label_production" reversible="true">
+        <listOfProducts>
+          <speciesReference species="Label_matrix" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Precursor_fraction"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> mito </ci>
+              <ci> production </ci>
+              <ci> Precursor_fraction </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_label_transfer" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Label_matrix" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Label_external" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> mito </ci>
+              <ci> k_matrix </ci>
+              <ci> Label_matrix </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_label_clearance" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Label_external" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> external </ci>
+              <ci> k_external </ci>
+              <ci> Label_external </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

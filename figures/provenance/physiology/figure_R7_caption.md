@@ -1,0 +1,11 @@
+# Figure R7. Central rate and pool constraints on modeled NAA labeling
+
+The two panels use the central acetyl (A, 0.70 µmol/g/h) and aspartyl (B, 0.60 µmol/g/h) synthesis estimates and the 8.0 µmol/g pool used in the Choi and Gruetter rat-brain kinetic analysis. For each matrix residence time, external residence is determined by the calibrated total pool/production ratio. Points summarize four distinct native two-reservoir labeling curves per moiety. Each curve represents 243 parameter mappings, giving 972 positive-external-residence mappings per panel. Lines connect the ordered residence-time settings.
+
+A separate native one-pool observation model was fit to each native two-pool curve over 0–19 h using 229 equally spaced points, equal weights and a fixed normalized plateau. The assumed precursor input is a step for the acetyl comparison and a first-order 1 h input for the aspartyl comparison. Enrichment is normalized to its asymptote, not to absolute 100% carbon-13 labeling. The plotted fitted time constant is distinct from the two-pool time to 63.2% labeling. No measured time-course points were fitted or plotted.
+
+Olive bands show the reported descriptive fitted-time-constant intervals, 14 ± 2 h for acetyl and 13 ± 2 h for aspartyl labeling. Dashed lines show the reported central values. Zero of four distinct acetyl timing curves and three of four aspartyl curves fall inside these bands, corresponding to 0/972 and 729/972 mappings. The additional 243 cases per moiety have a 16.67 h matrix residence and require nonpositive external residence under the central rate/pool calibration. They remain recorded as incompatible and have no valid curve to plot here. Broader rate/pool sensitivity bands admit additional conditional mappings in the full analysis.
+
+The source rate, pool and labeling estimates are dependent results from one experiment. This figure is a model-to-model observation comparison under stated precursor and compartment assumptions, not independent physiological validation. The human benchmark is rate-only, and the separate Xu rat preparation has no matched fitted-tau constraint in this comparison. Their observation status is documented in the accompanying source table.
+
+Source: Choi IY and Gruetter R. Journal of Neurochemistry. 2004;91:778–787. https://doi.org/10.1111/j.1471-4159.2004.02716.x

@@ -1,0 +1,108 @@
+model NAA_pingpong_bilateral()
+    compartment mito = 1.0;
+    species Asp in mito;
+    species aKG in mito;
+    species NAA in mito;
+    const species Glu in mito;
+    const species OAA in mito;
+    const species AcCoA in mito;
+    const species CoASH in mito;
+    Asp   = 0.050;
+    aKG   = 0.050;
+    NAA   = 0.010;
+    Glu   = 10.0;
+    OAA   = 0.000160;
+    AcCoA = 0.014;
+    CoASH = 0.026;
+    J_AAT: Glu + OAA -> Asp + aKG; pp_rate;
+    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; Vmax_ASPNAT * (Asp / (Km_Asp_ASPNAT + Asp)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
+    J_export: Asp + Glu_c + H_c -> Asp_c + Glu + H_m; agc_rate;
+    J_aKG_removal: aKG -> ; k_aKG * aKG;
+    J_NAA_export: NAA -> ; k_NAA * NAA;
+    Vf_AAT      = 1615.0;
+    Km_Glu      = 8.9;
+    Km_OAA      = 0.050;
+    Km_Asp_AAT  = 2.0;
+    Km_aKG      = 0.64;
+    Keq_AAT     = 6.6;
+    Vmax_ASPNAT   = 29.0;
+    Km_Asp_ASPNAT = 0.580;
+    Km_AcCoA     = 0.058;
+    IC50_NAA     = 0.850;
+    IC50_CoA     = 0.420;
+    k_export = 1.0;
+    k_aKG    = 2.0;
+    k_NAA    = 0.01;
+
+    // Authored structural controls and observables. No native neuronal fit.
+    aat_scale = 1;
+    generic_linear_enabled = 0;
+    generic_saturable_enabled = 0;
+    generic_sink_k = 0;
+    generic_sink_km = 0.58;
+    generic_sink_vmax = 0;
+    temperature_K = 310.15;
+    J_generic: Asp -> ; generic_linear_enabled * generic_sink_k * Asp + generic_saturable_enabled * generic_sink_vmax * Asp / (generic_sink_km + Asp);
+    Q_over_Keq := Asp * aKG / (Glu * OAA * Keq_AAT);
+    B_Asp := J_AAT - J_ASPNAT - J_export - J_generic;
+    B_aKG := J_AAT - J_aKG_removal;
+    B_NAA := J_ASPNAT - J_NAA_export;
+
+    // Exact stationary four-state ping-pong enzyme family.
+    // E+Glu <-> X <-> F+aKG and F+OAA <-> Y <-> E+Asp.
+    pp_enzyme_pool_mM = 1;
+    pp_forward_fraction = 0.5;
+    pp_reverse_fraction = 0.5;
+    pp_Vr := Vf_AAT * sqrt(Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA));
+    pp_uf := Vf_AAT / pp_enzyme_pool_mM;
+    pp_ur := pp_Vr / pp_enzyme_pool_mM;
+    pp_a2 := pp_uf / pp_forward_fraction;
+    pp_b2 := pp_uf / (1 - pp_forward_fraction);
+    pp_am1 := pp_ur / pp_reverse_fraction;
+    pp_bm1 := pp_ur / (1 - pp_reverse_fraction);
+    pp_a1 := pp_uf * (pp_am1 + pp_a2) / (pp_a2 * Km_Glu);
+    pp_b1 := pp_uf * (pp_bm1 + pp_b2) / (pp_b2 * Km_OAA);
+    pp_am2 := pp_ur * (pp_am1 + pp_a2) / (pp_am1 * Km_aKG);
+    pp_bm2 := pp_ur * (pp_bm1 + pp_b2) / (pp_bm1 * Km_Asp_AAT);
+    pp_u0 := pp_a1 * Glu;
+    pp_u1 := pp_a2;
+    pp_u2 := pp_b1 * OAA;
+    pp_u3 := pp_b2;
+    pp_w0 := pp_am1;
+    pp_w1 := pp_am2 * aKG;
+    pp_w2 := pp_bm1;
+    pp_w3 := pp_bm2 * Asp;
+    pp_tau0 := pp_w0*pp_w1*pp_w2 + pp_w0*pp_w1*pp_u3 + pp_w0*pp_u2*pp_u3 + pp_u1*pp_u2*pp_u3;
+    pp_tau1 := pp_w1*pp_w2*pp_w3 + pp_w1*pp_w2*pp_u0 + pp_w1*pp_u3*pp_u0 + pp_u2*pp_u3*pp_u0;
+    pp_tau2 := pp_w2*pp_w3*pp_w0 + pp_w2*pp_w3*pp_u1 + pp_w2*pp_u0*pp_u1 + pp_u3*pp_u0*pp_u1;
+    pp_tau3 := pp_w3*pp_w0*pp_w1 + pp_w3*pp_w0*pp_u2 + pp_w3*pp_u1*pp_u2 + pp_u0*pp_u1*pp_u2;
+    pp_denominator := pp_tau0 + pp_tau1 + pp_tau2 + pp_tau3;
+    pp_rate := piecewise(0, pp_denominator == 0, aat_scale * pp_enzyme_pool_mM * (pp_u0*pp_u1*pp_u2*pp_u3 - pp_w0*pp_w1*pp_w2*pp_w3) / pp_denominator);
+    pp_Keq_loop := pp_a1 * pp_a2 * pp_b1 * pp_b2 / (pp_am1 * pp_am2 * pp_bm1 * pp_bm2);
+    pp_Haldane_squared := (Vf_AAT / pp_Vr)^2 * Km_aKG * Km_Asp_AAT / (Km_Glu * Km_OAA);
+
+    // Authored fixed-boundary reversible Asp/Glu/H exchanger.
+    // Voltage, pH, calcium activity and external pools are assumptions.
+    compartment cyto = 1;
+    const species Asp_c in cyto;
+    const species Glu_c in cyto;
+    const species H_c in cyto;
+    const species H_m in mito;
+    Asp_c = 1.5;
+    Glu_c = 10;
+    agc_Vmax = 1;
+    agc_Ca_scale = 1;
+    agc_Km_Asp_m = 2.4;
+    agc_Km_Asp_c = 0.216;
+    agc_Km_Glu_m = 3;
+    agc_Km_Glu_c = 0.216;
+    agc_pH_m = 7.8;
+    agc_pH_c = 7.2;
+    agc_dpsi_V = -0.150;
+    H_m := 1000 * 10^(-agc_pH_m);
+    H_c := 1000 * 10^(-agc_pH_c);
+    agc_Keq := exp(-96485.33212 * agc_dpsi_V / (8.31446261815324 * temperature_K)) * 10^(agc_pH_m - agc_pH_c);
+    agc_Vr := agc_Vmax * agc_Km_Asp_c * agc_Km_Glu_m / (agc_Keq * agc_Km_Asp_m * agc_Km_Glu_c);
+    agc_rate := agc_Ca_scale * (agc_Vmax * Asp * Glu_c / (agc_Km_Asp_m * agc_Km_Glu_c) - agc_Vr * Asp_c * Glu / (agc_Km_Asp_c * agc_Km_Glu_m)) / ((1 + Asp / agc_Km_Asp_m + Glu / agc_Km_Glu_m) * (1 + Glu_c / agc_Km_Glu_c + Asp_c / agc_Km_Asp_c));
+    agc_Q_over_Keq := Asp_c * Glu / (Asp * Glu_c * agc_Keq);
+end

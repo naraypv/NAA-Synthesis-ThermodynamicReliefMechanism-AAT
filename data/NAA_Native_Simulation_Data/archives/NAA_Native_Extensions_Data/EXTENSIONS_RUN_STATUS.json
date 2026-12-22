@@ -1,0 +1,45 @@
+{
+  "active_run": "antimony_results/extensions_v2",
+  "active_extension_gate": "antimony_results/extensions_qualification_v1",
+  "required_core_gate": "antimony_results/source_gate_v4/qualification.json",
+  "accepted_groups": 194,
+  "accepted_branches": 421,
+  "accepted_comparisons": 227,
+  "finite_oaa": {
+    "groups": 160,
+    "branches": 320,
+    "comparisons": 160
+  },
+  "conserved_compartments": {
+    "groups": 32,
+    "branches": 96,
+    "comparisons": 64
+  },
+  "historical_reconstructions": {
+    "groups": 2,
+    "branches": 5,
+    "comparisons": 3
+  },
+  "attempt_chronology": {
+    "group_attempts": 196,
+    "initial_gate_failures": 2,
+    "successful_uniform_tighter_retries": 2,
+    "retry_scope": "The two historical reconstruction groups only",
+    "complete_attempts_preserved": "antimony_results/extensions_v2/attempts.jsonl",
+    "case_level_history_preserved": "antimony_results/extensions_v2/cases"
+  },
+  "off_matches": 40,
+  "representative_trajectory_checks": 21,
+  "corrected_model_nleq2_checks": 16,
+  "superseded_execution": {
+    "run": "extensions_v1",
+    "status": "Incomplete native execution terminated by service output quota",
+    "completed_case_receipts": 78,
+    "complete_partial_records_preserved_privately": true,
+    "interruption_record_included": true,
+    "used_in_accepted_run_or_figures": false,
+    "replacement": "Complete unchanged design rerun from original initial states"
+  },
+  "withdrawn_python_ode_results_used": false,
+  "numerical_acceptance_is_physiological_validation": false
+}

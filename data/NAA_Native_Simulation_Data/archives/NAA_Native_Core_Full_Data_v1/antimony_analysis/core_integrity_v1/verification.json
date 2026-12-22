@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "failures": [],
+  "runs": [
+    {
+      "run": "core_deterministic_v1",
+      "attempted_pairs": 4090,
+      "eligibility_counts": {
+        "numerically_accepted": 4039,
+        "design_infeasible": 51
+      },
+      "native_pair_attempts": 4039,
+      "maximum_numerical_diagnostics": {
+        "absolute_residual": 9.460654482040809e-12,
+        "scaled_residual": 3.924977552175576e-10,
+        "continuation_scaled_state_drift": 0.011235793836212551,
+        "continuation_scaled_flux_drift": 0.01034066253690827
+      },
+      "manifest_sha256": "1094e1705c1646cf8bf10809e099d214a1c43e42a8d62433d1cc284cf137db05",
+      "configuration_sha256": "bd61c1fc070deda14617b8cd0b616e9710859dfec911e2b98eb5c144cc1602eb"
+    },
+    {
+      "run": "core_uncertainty_v2",
+      "attempted_pairs": 25000,
+      "eligibility_counts": {
+        "numerically_accepted": 25000
+      },
+      "native_pair_attempts": 25000,
+      "maximum_numerical_diagnostics": {
+        "absolute_residual": 2.5085489241405412e-12,
+        "scaled_residual": 2.4525896738440615e-10,
+        "continuation_scaled_state_drift": 0.0002389651159315648,
+        "continuation_scaled_flux_drift": 0.00023801144876219683
+      },
+      "manifest_sha256": "ad3cc11fcbec11e57b3bff9ef9671a7fb3dfceb2665af8c758f55bd6fac6e640",
+      "configuration_sha256": "f4c07e1ac05ab4d059cff154f4d052b2e1073e7b4fe7d09b5accfd0f0184d66f"
+    },
+    {
+      "run": "assay_capacity_v1",
+      "attempted_pairs": 8,
+      "eligibility_counts": {
+        "numerically_accepted": 8
+      },
+      "native_pair_attempts": 8,
+      "maximum_numerical_diagnostics": {
+        "absolute_residual": 2.6178711975965996e-14,
+        "scaled_residual": 2.3216658385235643e-12,
+        "continuation_scaled_state_drift": 2.134745009480749e-05,
+        "continuation_scaled_flux_drift": 2.1347373585037103e-05
+      },
+      "manifest_sha256": "6da2dece1f2f0a3dbc36e7d087cdc40fd4ca9066fa659cea962cae1a2765a5e6",
+      "configuration_sha256": "bfa9a2f7dbde230aded2d649f4945d0c51f7841bf8cbe104a6f6f4b910a87486"
+    }
+  ],
+  "trajectories": [
+    {
+      "file": "antimony_results/source_gate_v4/original_off_trajectory.csv",
+      "rows": 1201,
+      "passed": true,
+      "sha256": "c333a1e46ee66332cace78bc75c54cca1b17869bfbe8aac2302a93579b24eec2"
+    },
+    {
+      "file": "antimony_results/source_gate_v4/original_on_trajectory.csv",
+      "rows": 1201,
+      "passed": true,
+      "sha256": "33caec5da8b2a7b3b790b3580ff55af37859cb2ecae6e0f04226e6deddfffd51"
+    },
+    {
+      "file": "antimony_results/core_deterministic_v1/zero_aspartate_export_off_trajectory.csv",
+      "rows": 1201,
+      "passed": true,
+      "sha256": "8d787a5ced70e80e1547657960ad1c0bd0e228bfc4d497a0a4142e5299d8b096"
+    },
+    {
+      "file": "antimony_results/core_deterministic_v1/zero_aspartate_export_on_trajectory.csv",
+      "rows": 1201,
+      "passed": true,
+      "sha256": "da1138a5c68eb28cba659b98aa22f6a0a52fd1a7bf143bb6626aa412770f7ec7"
+    },
+    {
+      "file": "antimony_results/core_deterministic_v1/zero_clearance_off_trajectory.csv",
+      "rows": 1201,
+      "passed": true,
+      "sha256": "759a57476811061eb0121c700c86fec922d5a86d8f362d77671df1626121202a"
+    },
+    {
+      "file": "antimony_results/core_deterministic_v1/zero_clearance_on_trajectory.csv",
+      "rows": 1201,
+      "passed": true,
+      "sha256": "1a0f99e888d04ec8e6c67bedc6cce9889b6d17724e53996bcec797e8a1ed0928"
+    }
+  ],
+  "scope": "Read-only source, input, output manifest and full-case numerical receipt review. No new simulations.",
+  "historical_calculated_outputs_used": false
+}

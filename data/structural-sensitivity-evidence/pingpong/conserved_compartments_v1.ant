@@ -1,0 +1,200 @@
+// Explicit conserved-compartment extension of the submitted core listing.
+// Canonical source SHA256 729e88e523d640fe6cab1476e97e72125a94576b57579eaa4f014774902082dd.
+// Native reaction rates are amount rates in nmol/min for a 1 mg common reference.
+// Species concentrations are mM. Compartment numerical sizes are microlitres.
+// Total enzyme amount capacities and transfer conductances stay fixed across volumes.
+// This is a new model version. It is not an authentic historical extension listing.
+model NAA_ConservedCompartments_v1()
+// --- Compartment ---
+// microlitres for the 1 mg reference
+    compartment mito = 1.0;
+// independently varied microlitres
+    compartment cyto = 1.0;
+// --- Dynamic Species ---
+// mitochondrial aspartate (mM)
+    species Asp in mito;
+// alpha-ketoglutarate (mM)
+    species aKG in mito;
+// N-acetylaspartate (mM)
+    species NAA in mito;
+// --- Clamped Boundary Species ---
+// glutamate (mM)
+    const species Glu in mito;
+// oxaloacetate (mM)
+    const species OAA in mito;
+// acetyl-CoA (mM)
+    const species AcCoA in mito;
+// coenzyme A (mM)
+    const species CoASH in mito;
+// --- Initial Conditions ---
+// 50 uM
+    Asp   = 0.050;
+// 50 uM
+    aKG   = 0.050;
+// 10 uM
+    NAA   = 0.010;
+// 10 mM (clamped)
+    Glu   = 10.0;
+// 160 nM (clamped)
+    OAA   = 0.000160;
+// 14 uM (clamped)
+    AcCoA = 0.014;
+// 26 uM (clamped)
+    CoASH = 0.026;
+// ========================================================
+// REACTION 1: AAT (GOT2) -- Reversible Haldane-Consistent Rate Law
+// Glu + OAA <-> Asp + aKG
+// ========================================================
+    Vr_AAT := Vf_AAT * Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA);
+    J_AAT: Glu + OAA -> Asp + aKG; pp_rate;
+// ========================================================
+// REACTION 2: ASPNAT -- Irreversible Bi-Substrate
+// Asp + AcCoA -> NAA + CoA
+// ========================================================
+    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; ASPNAT_m_enabled * Vmax_ASPNAT * (Asp / (Km_Asp_ASPNAT + Asp)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
+// ========================================================
+// REACTION 3: Aspartate Export
+// ========================================================
+    J_export: Asp -> Asp_c; g_Asp * Asp;
+// ========================================================
+// REACTION 4: alpha-KG Removal
+// ========================================================
+    J_aKG_removal: aKG ->; mito * k_aKG * aKG;
+// ========================================================
+// REACTION 5: NAA Removal
+// ========================================================
+    J_NAA_export: NAA -> NAA_c; mito * k_NAA * NAA;
+// ========================================================
+// KINETIC PARAMETERS
+// ========================================================
+    Vf_AAT      = 1615.0;
+    Km_Glu      = 8.9;
+    Km_OAA      = 0.050;
+    Km_Asp_AAT  = 2.0;
+    Km_aKG      = 0.64;
+    Keq_AAT     = 6.6;
+    Vmax_ASPNAT   = 29.0;
+    Km_Asp_ASPNAT = 0.580;
+    Km_AcCoA     = 0.058;
+    IC50_NAA     = 0.850;
+    IC50_CoA     = 0.420;
+    k_export = 1.0;
+    k_aKG    = 2.0;
+    k_NAA    = 0.01;
+    species Asp_c in cyto;
+    species aKG_c in cyto;
+    species NAA_c in cyto;
+    const species Glu_c in cyto;
+    const species OAA_c in cyto;
+    const species AcCoA_c in cyto;
+    const species CoASH_c in cyto;
+    Asp_c = 1.5;
+    aKG_c = 0.05;
+    NAA_c = 3.5;
+    Glu_c = 10;
+    OAA_c = 0.01;
+    AcCoA_c = 0.014;
+    CoASH_c = 0.026;
+    ASPNAT_m_enabled = 0;
+    ASPNAT_c_enabled = 0;
+    Vf_GOT1 = 500;
+    g_Asp = 1;
+    g_Asp_c_removal = 0.1;
+    g_aKG_reference = 0.5;
+    aKG_return_multiplier = 1;
+    k_NAA_c = 0.005;
+    g_aKG := g_aKG_reference * aKG_return_multiplier;
+    Vr_GOT1 := Vf_GOT1 * Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA);
+    J_GOT1: Glu_c + OAA_c -> Asp_c + aKG_c; pc_rate;
+    J_ASPNAT_c: Asp_c + AcCoA_c -> NAA_c + CoASH_c; ASPNAT_c_enabled * Vmax_ASPNAT * (Asp_c / (Km_Asp_ASPNAT + Asp_c)) * (AcCoA_c / (Km_AcCoA + AcCoA_c)) * (1 / (1 + NAA_c / IC50_NAA)) * (1 / (1 + CoASH_c / IC50_CoA));
+    J_aKG_return: aKG_c -> aKG; g_aKG * aKG_c;
+    J_Asp_c_removal: Asp_c ->; g_Asp_c_removal * Asp_c;
+    J_NAA_clearance: NAA_c ->; cyto * k_NAA_c * NAA_c;
+// The SBML reaction stoichiometry conserves each transferred amount.
+    B_Asp := J_AAT - J_ASPNAT - J_export;
+    B_aKG := J_AAT - J_aKG_removal + J_aKG_return;
+    B_NAA := J_ASPNAT - J_NAA_export;
+    B_Asp_c := J_export + J_GOT1 - J_ASPNAT_c - J_Asp_c_removal;
+    B_aKG_c := J_GOT1 - J_aKG_return;
+    B_NAA_c := J_ASPNAT_c + J_NAA_export - J_NAA_clearance;
+    B_Asp_total := B_Asp + B_Asp_c;
+    B_aKG_total := B_aKG + B_aKG_c;
+    B_NAA_total := B_NAA + B_NAA_c;
+    d_Asp := B_Asp/mito;
+    d_aKG := B_aKG/mito;
+    d_NAA := B_NAA/mito;
+    d_Asp_c := B_Asp_c/cyto;
+    d_aKG_c := B_aKG_c/cyto;
+    d_NAA_c := B_NAA_c/cyto;
+    Q_over_Keq := Asp*aKG/(Keq_AAT*Glu*OAA);
+    Q_c_over_Keq := Asp_c*aKG_c/(Keq_AAT*Glu_c*OAA_c);
+    J_ASPNAT_total := J_ASPNAT + J_ASPNAT_c;
+    NAA_amount_total := mito*NAA + cyto*NAA_c;
+    C_boundary_in := 9*(J_AAT + J_GOT1) + 2*J_ASPNAT_total;
+    C_boundary_out := 4*J_Asp_c_removal + 5*J_aKG_removal + 6*J_NAA_clearance;
+    C_inventory_rate := 4*B_Asp_total + 5*B_aKG_total + 6*B_NAA_total;
+    C_ledger_residual := C_boundary_in - C_boundary_out - C_inventory_rate;
+    C2_ASPNAT_gross := 2*J_ASPNAT_total;
+    C4_ASPNAT_gross := 4*J_ASPNAT_total;
+    aKG_to_OAA_return := 0;
+    pp_enzyme_pool_mM = 1;
+    pp_forward_fraction = 0.5;
+    pp_reverse_fraction = 0.5;
+    pp_Vr := Vf_AAT * sqrt(Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA));
+    pp_uf := Vf_AAT / pp_enzyme_pool_mM;
+    pp_ur := pp_Vr / pp_enzyme_pool_mM;
+    pp_a2 := pp_uf / pp_forward_fraction;
+    pp_b2 := pp_uf / (1 - pp_forward_fraction);
+    pp_am1 := pp_ur / pp_reverse_fraction;
+    pp_bm1 := pp_ur / (1 - pp_reverse_fraction);
+    pp_a1 := pp_uf * (pp_am1 + pp_a2) / (pp_a2 * Km_Glu);
+    pp_b1 := pp_uf * (pp_bm1 + pp_b2) / (pp_b2 * Km_OAA);
+    pp_am2 := pp_ur * (pp_am1 + pp_a2) / (pp_am1 * Km_aKG);
+    pp_bm2 := pp_ur * (pp_bm1 + pp_b2) / (pp_bm1 * Km_Asp_AAT);
+    pp_u0 := pp_a1 * Glu;
+    pp_u1 := pp_a2;
+    pp_u2 := pp_b1 * OAA;
+    pp_u3 := pp_b2;
+    pp_w0 := pp_am1;
+    pp_w1 := pp_am2 * aKG;
+    pp_w2 := pp_bm1;
+    pp_w3 := pp_bm2 * Asp;
+    pp_tau0 := pp_w0*pp_w1*pp_w2 + pp_w0*pp_w1*pp_u3 + pp_w0*pp_u2*pp_u3 + pp_u1*pp_u2*pp_u3;
+    pp_tau1 := pp_w1*pp_w2*pp_w3 + pp_w1*pp_w2*pp_u0 + pp_w1*pp_u3*pp_u0 + pp_u2*pp_u3*pp_u0;
+    pp_tau2 := pp_w2*pp_w3*pp_w0 + pp_w2*pp_w3*pp_u1 + pp_w2*pp_u0*pp_u1 + pp_u3*pp_u0*pp_u1;
+    pp_tau3 := pp_w3*pp_w0*pp_w1 + pp_w3*pp_w0*pp_u2 + pp_w3*pp_u1*pp_u2 + pp_u0*pp_u1*pp_u2;
+    pp_denominator := pp_tau0 + pp_tau1 + pp_tau2 + pp_tau3;
+    pp_rate := piecewise(0, pp_denominator == 0, pp_enzyme_pool_mM * (pp_u0*pp_u1*pp_u2*pp_u3 - pp_w0*pp_w1*pp_w2*pp_w3) / pp_denominator);
+    pp_Keq_loop := pp_a1 * pp_a2 * pp_b1 * pp_b2 / (pp_am1 * pp_am2 * pp_bm1 * pp_bm2);
+    pp_Haldane_squared := (Vf_AAT / pp_Vr)^2 * Km_aKG * Km_Asp_AAT / (Km_Glu * Km_OAA);
+    pc_enzyme_pool_mM = 1;
+    pc_forward_fraction = 0.5;
+    pc_reverse_fraction = 0.5;
+    pc_Vr := Vf_GOT1 * sqrt(Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA));
+    pc_uf := Vf_GOT1 / pc_enzyme_pool_mM;
+    pc_ur := pc_Vr / pc_enzyme_pool_mM;
+    pc_a2 := pc_uf / pc_forward_fraction;
+    pc_b2 := pc_uf / (1 - pc_forward_fraction);
+    pc_am1 := pc_ur / pc_reverse_fraction;
+    pc_bm1 := pc_ur / (1 - pc_reverse_fraction);
+    pc_a1 := pc_uf * (pc_am1 + pc_a2) / (pc_a2 * Km_Glu);
+    pc_b1 := pc_uf * (pc_bm1 + pc_b2) / (pc_b2 * Km_OAA);
+    pc_am2 := pc_ur * (pc_am1 + pc_a2) / (pc_am1 * Km_aKG);
+    pc_bm2 := pc_ur * (pc_bm1 + pc_b2) / (pc_bm1 * Km_Asp_AAT);
+    pc_u0 := pc_a1 * Glu_c;
+    pc_u1 := pc_a2;
+    pc_u2 := pc_b1 * OAA_c;
+    pc_u3 := pc_b2;
+    pc_w0 := pc_am1;
+    pc_w1 := pc_am2 * aKG_c;
+    pc_w2 := pc_bm1;
+    pc_w3 := pc_bm2 * Asp_c;
+    pc_tau0 := pc_w0*pc_w1*pc_w2 + pc_w0*pc_w1*pc_u3 + pc_w0*pc_u2*pc_u3 + pc_u1*pc_u2*pc_u3;
+    pc_tau1 := pc_w1*pc_w2*pc_w3 + pc_w1*pc_w2*pc_u0 + pc_w1*pc_u3*pc_u0 + pc_u2*pc_u3*pc_u0;
+    pc_tau2 := pc_w2*pc_w3*pc_w0 + pc_w2*pc_w3*pc_u1 + pc_w2*pc_u0*pc_u1 + pc_u3*pc_u0*pc_u1;
+    pc_tau3 := pc_w3*pc_w0*pc_w1 + pc_w3*pc_w0*pc_u2 + pc_w3*pc_u1*pc_u2 + pc_u0*pc_u1*pc_u2;
+    pc_denominator := pc_tau0 + pc_tau1 + pc_tau2 + pc_tau3;
+    pc_rate := piecewise(0, pc_denominator == 0, pc_enzyme_pool_mM * (pc_u0*pc_u1*pc_u2*pc_u3 - pc_w0*pc_w1*pc_w2*pc_w3) / pc_denominator);
+    pc_Keq_loop := pc_a1 * pc_a2 * pc_b1 * pc_b2 / (pc_am1 * pc_am2 * pc_bm1 * pc_bm2);
+    pc_Haldane_squared := (Vf_GOT1 / pc_Vr)^2 * Km_aKG * Km_Asp_AAT / (Km_Glu * Km_OAA);
+end

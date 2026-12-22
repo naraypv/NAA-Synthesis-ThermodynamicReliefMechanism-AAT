@@ -1,0 +1,51 @@
+model NAA_effective_first_order()
+    compartment mito = 1.0;
+    species Asp in mito;
+    species aKG in mito;
+    species NAA in mito;
+    const species Glu in mito;
+    const species OAA in mito;
+    const species AcCoA in mito;
+    const species CoASH in mito;
+    Asp   = 0.050;
+    aKG   = 0.050;
+    NAA   = 0.010;
+    Glu   = 10.0;
+    OAA   = 0.000160;
+    AcCoA = 0.014;
+    CoASH = 0.026;
+    Vr_AAT := Vf_AAT * Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA);
+    J_AAT: Glu + OAA -> Asp + aKG; aat_scale * ((Vf_AAT * Glu * OAA / (Km_Glu * Km_OAA) - Vr_AAT * Asp * aKG / (Km_aKG * Km_Asp_AAT)) / ((1 + Glu/Km_Glu + Asp/Km_Asp_AAT) * (1 + OAA/Km_OAA + aKG/Km_aKG)));
+    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; Vmax_ASPNAT * (Asp / (Km_Asp_ASPNAT + Asp)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
+    J_export: Asp -> ; k_export * Asp;
+    J_aKG_removal: aKG -> ; k_aKG * aKG;
+    J_NAA_export: NAA -> ; k_NAA * NAA;
+    Vf_AAT      = 1615.0;
+    Km_Glu      = 8.9;
+    Km_OAA      = 0.050;
+    Km_Asp_AAT  = 2.0;
+    Km_aKG      = 0.64;
+    Keq_AAT     = 6.6;
+    Vmax_ASPNAT   = 29.0;
+    Km_Asp_ASPNAT = 0.580;
+    Km_AcCoA     = 0.058;
+    IC50_NAA     = 0.850;
+    IC50_CoA     = 0.420;
+    k_export = 1.0;
+    k_aKG    = 2.0;
+    k_NAA    = 0.01;
+
+    // Authored structural controls and observables. No native neuronal fit.
+    aat_scale = 1;
+    generic_linear_enabled = 0;
+    generic_saturable_enabled = 0;
+    generic_sink_k = 0;
+    generic_sink_km = 0.58;
+    generic_sink_vmax = 0;
+    temperature_K = 310.15;
+    J_generic: Asp -> ; generic_linear_enabled * generic_sink_k * Asp + generic_saturable_enabled * generic_sink_vmax * Asp / (generic_sink_km + Asp);
+    Q_over_Keq := Asp * aKG / (Glu * OAA * Keq_AAT);
+    B_Asp := J_AAT - J_ASPNAT - J_export - J_generic;
+    B_aKG := J_AAT - J_aKG_removal;
+    B_NAA := J_ASPNAT - J_NAA_export;
+end

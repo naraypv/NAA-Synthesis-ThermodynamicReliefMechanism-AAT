@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="NAA_Observation_Fit" id="NAA_Observation_Fit">
+    <listOfCompartments>
+      <compartment id="observation" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="Precursor_fraction" compartment="observation" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Label_fraction" compartment="observation" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="k_precursor" value="0.0166666666666667" constant="true"/>
+      <parameter id="k_label" value="0.00128205128205128" constant="true"/>
+    </listOfParameters>
+    <listOfReactions>
+      <reaction id="J_precursor_in" reversible="true">
+        <listOfProducts>
+          <speciesReference species="Precursor_fraction" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> observation </ci>
+              <ci> k_precursor </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_precursor_out" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Precursor_fraction" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> observation </ci>
+              <ci> k_precursor </ci>
+              <ci> Precursor_fraction </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_label_in" reversible="true">
+        <listOfProducts>
+          <speciesReference species="Label_fraction" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Precursor_fraction"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> observation </ci>
+              <ci> k_label </ci>
+              <ci> Precursor_fraction </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_label_out" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Label_fraction" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> observation </ci>
+              <ci> k_label </ci>
+              <ci> Label_fraction </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

@@ -1,0 +1,146 @@
+{
+  "engine": {
+    "python": "3.11.14",
+    "tellurium": "2.2.11.1",
+    "antimony": "3.1.0",
+    "libroadrunner": "2.8.0",
+    "numpy": "2.3.5",
+    "engine": "Tellurium loada and native RoadRunner CVODE"
+  },
+  "matrix": {
+    "groups_attempted": 135,
+    "unique_off_integrations": 135,
+    "on_integrations": 1215,
+    "initial_group_failures": 0,
+    "successful_group_retries": 0,
+    "final_group_nonconvergence": 0,
+    "pairs_attempted": 1215,
+    "pairs_accepted": 1215,
+    "final_pair_nonconvergence": 0
+  },
+  "matrix_pairs": 1215,
+  "matrix_pairs_accepted": 1215,
+  "observation_rows": 121500,
+  "calibration_rows": 12150,
+  "label_grid_curves": 125,
+  "label_grid_curves_accepted": 125,
+  "distinct_calibration_label_curves": 39,
+  "dynamic_branches": 38,
+  "dynamic_branches_accepted": 38,
+  "native_RK4_dynamic_crosschecks": 3,
+  "native_RK4_tracer_crosschecks": 5,
+  "delta_AAT_range_nmol_min_mg": [
+    0.002115369966553024,
+    0.5451439823175198
+  ],
+  "relief_percent_range": [
+    0.8352459553506829,
+    498.0970977473568
+  ],
+  "NAA_matrix_range_mM": [
+    0.2629553632035215,
+    111.46513072060455
+  ],
+  "nonpositive_absolute_effect_count": 0,
+  "compatibility": {
+    "moreno2001_human_control": {
+      "mapped_rows": 121500,
+      "eligible_rows": 121500,
+      "flux_matches": 11880,
+      "joint_10pct": 11880,
+      "joint_20pct": 11880,
+      "unique_matrix_conditions_10pct": 594,
+      "unique_matrix_conditions_20pct": 594,
+      "absolute_AAT_difference_range_20pct": [
+        0.025777472724466927,
+        0.5451439823175198
+      ],
+      "interpretation": "Repeated assumption mappings, not independent observations or physiological validation."
+    },
+    "choi2004_rat_acetyl": {
+      "mapped_rows": 121500,
+      "eligible_rows": 121500,
+      "flux_matches": 2940,
+      "joint_10pct": 268,
+      "joint_20pct": 432,
+      "unique_matrix_conditions_10pct": 67,
+      "unique_matrix_conditions_20pct": 108,
+      "absolute_AAT_difference_range_20pct": [
+        0.049512248089503164,
+        0.31677242648847814
+      ],
+      "interpretation": "Repeated assumption mappings, not independent observations or physiological validation."
+    },
+    "choi2004_rat_aspartyl": {
+      "mapped_rows": 121500,
+      "eligible_rows": 121500,
+      "flux_matches": 3800,
+      "joint_10pct": 356,
+      "joint_20pct": 596,
+      "unique_matrix_conditions_10pct": 89,
+      "unique_matrix_conditions_20pct": 149,
+      "absolute_AAT_difference_range_20pct": [
+        0.04169785247791394,
+        0.30840772974081293
+      ],
+      "interpretation": "Repeated assumption mappings, not independent observations or physiological validation."
+    },
+    "xu2008_rat_neocortex": {
+      "mapped_rows": 121500,
+      "eligible_rows": 121500,
+      "flux_matches": 3960,
+      "joint_10pct": 484,
+      "joint_20pct": 764,
+      "unique_matrix_conditions_10pct": 121,
+      "unique_matrix_conditions_20pct": 191,
+      "absolute_AAT_difference_range_20pct": [
+        0.014117253353071957,
+        0.25815168298258984
+      ],
+      "interpretation": "Repeated assumption mappings, not independent observations or physiological validation."
+    }
+  },
+  "calibration": {
+    "moreno2001_human_control": {
+      "rows": 1215,
+      "central_positive_external_residence": 0,
+      "central_label_band_matches": 0,
+      "central_distinct_timing_curves": 0,
+      "fitted_normalization_range": [
+        13.254954622628446,
+        2036.6574871332612
+      ]
+    },
+    "choi2004_rat_acetyl": {
+      "rows": 3645,
+      "central_positive_external_residence": 972,
+      "central_label_band_matches": 0,
+      "central_distinct_timing_curves": 4,
+      "fitted_normalization_range": [
+        16.80881926782593,
+        2582.717827886382
+      ]
+    },
+    "choi2004_rat_aspartyl": {
+      "rows": 3645,
+      "central_positive_external_residence": 972,
+      "central_label_band_matches": 729,
+      "central_distinct_timing_curves": 4,
+      "fitted_normalization_range": [
+        14.407559372422226,
+        2213.7581381883274
+      ]
+    },
+    "xu2008_rat_neocortex": {
+      "rows": 3645,
+      "central_positive_external_residence": 1215,
+      "central_label_band_matches": 0,
+      "central_distinct_timing_curves": 5,
+      "fitted_normalization_range": [
+        4.562393801267038,
+        701.0234104263037
+      ]
+    }
+  },
+  "independent_physiological_validation": false
+}

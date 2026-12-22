@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "method": "Execute the exported source tree through the portable launcher in the recorded environment.",
+  "runtime": {
+    "python": "3.11.14",
+    "dependencies": {
+      "tellurium": "2.2.11.1",
+      "antimony": "3.1.0",
+      "libroadrunner": "2.8.0",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "python-libsbml": "5.20.5"
+    }
+  },
+  "steps": [
+    {
+      "name": "source_qualification",
+      "script": "antimony_execution/core/qualify_native.py",
+      "exit_code": 0
+    },
+    {
+      "name": "kinetics_qualification",
+      "script": "antimony_execution/kinetics/qualify_kinetics.py",
+      "exit_code": 0
+    },
+    {
+      "name": "extension_qualification",
+      "script": "antimony_execution/extensions/validate_models.py",
+      "exit_code": 0
+    },
+    {
+      "name": "physiology_qualification",
+      "script": "antimony_execution/physiology/run_physiology.py",
+      "exit_code": 0
+    },
+    {
+      "name": "sbml_serialization",
+      "script": "antimony_execution/standards/export_native.py",
+      "exit_code": 0
+    }
+  ],
+  "source_qualification_passed": true,
+  "kinetics_qualification_passed": true,
+  "extension_qualification_passed": true,
+  "physiology_smoke_profile": "smoke",
+  "sbml_models_checked": 13,
+  "sbml_serialization_passed": true,
+  "scope": "Portability and native qualification check. The full production grids were completed separately using the identical scientific source files."
+}

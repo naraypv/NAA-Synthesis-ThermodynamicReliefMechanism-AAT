@@ -1,0 +1,23 @@
+{
+  "reason": "Vmax_ASPNAT=0 makes the ASPNAT reaction identically zero. Its inhibition constant does not enter any other reaction.",
+  "checks": [
+    {
+      "state": {
+        "Asp": 0.05,
+        "aKG": 0.05,
+        "NAA": 0.01,
+        "NAA_external": 0.001
+      },
+      "native_vectors_identical": true
+    },
+    {
+      "state": {
+        "Asp": 0.2,
+        "aKG": 0.08,
+        "NAA": 12.0,
+        "NAA_external": 5.0
+      },
+      "native_vectors_identical": true
+    }
+  ]
+}

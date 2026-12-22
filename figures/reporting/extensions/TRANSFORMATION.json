@@ -1,0 +1,47 @@
+{
+  "original_plotting_source": "build_figures.py before portable adaptation",
+  "original_sha256": "af37790e2c8fd03be7d913a57c1024cccac996b9b43cd8554e739cc94145aa4d",
+  "portable_sha256": "60bbe51ec16e3702adfe59cd0122bf133c45503e3a8917f9f3713c033a1f6121",
+  "methods_sha256": "dc97130a4a67260e0b98e7021d7bf1f0857f8fddd5de7453f9dea9b6862a1232",
+  "changes": [
+    "Added CLI arguments for saved-data root, new output directory, methods file and new ZIP path.",
+    "Read native model hashes from accepted-run metadata rather than requiring a local model-source directory.",
+    "Kept plotting selections, arithmetic, labels, captions and exact CSV serialization unchanged.",
+    "Added output-ZIP overwrite protection.",
+    "Lowered the top row of the common-horizon trajectory figure to separate its panel letters from the subtitle."
+  ],
+  "scientific_sources_changed": false,
+  "simulation_calls_added": false,
+  "relocated_saved_data_test": {
+    "passed": true,
+    "test_environment": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "matplotlib": "3.10.8"
+    },
+    "exact_plotted_csvs": [
+      {
+        "file": "R5_Finite_OAA_plotted.csv",
+        "sha256": "57724aa40007ccc4edf33d1dfc405687f7050675b2dfb4749db8ee7de2466bb5",
+        "byte_identical": true
+      },
+      {
+        "file": "R6_Compartment_Placement_plotted.csv",
+        "sha256": "626fa4835c2fecbb2e63f63e841f5093720a4b95e87ae8e085d7d6361a759530",
+        "byte_identical": true
+      },
+      {
+        "file": "S7_Common_Horizon_Trajectories_plotted.csv",
+        "sha256": "df09745c064443c83e9202febe828cfd887f03463a51d4bbe0fd7c121c941e38",
+        "byte_identical": true
+      },
+      {
+        "file": "S8_Carbon_Bookkeeping_plotted.csv",
+        "sha256": "9d748756e3752e2025a57c6380393f9931fe92bae0119a96edca79cebd705361",
+        "byte_identical": true
+      }
+    ],
+    "captions_result_paragraph_and_methods_byte_identical": true,
+    "native_simulations_executed": false
+  }
+}

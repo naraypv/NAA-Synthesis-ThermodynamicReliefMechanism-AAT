@@ -1,0 +1,647 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="NAA_HistoricalOAA_Reconstruction_v1" id="NAA_HistoricalOAA_Reconstruction_v1">
+    <listOfCompartments>
+      <compartment id="mito" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="Asp" compartment="mito" initialConcentration="0.05" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="aKG" compartment="mito" initialConcentration="0.05" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="NAA" compartment="mito" initialConcentration="0.01" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Glu" compartment="mito" initialConcentration="10" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/>
+      <species id="OAA" compartment="mito" initialConcentration="0.00016" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="AcCoA" compartment="mito" initialConcentration="0.014" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/>
+      <species id="CoASH" compartment="mito" initialConcentration="0.026" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/>
+      <species id="Mal" compartment="mito" initialConcentration="0.3" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/>
+      <species id="Citrate" compartment="mito" initialConcentration="0" hasOnlySubstanceUnits="false" boundaryCondition="true" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="Vr_AAT" constant="false"/>
+      <parameter id="Vf_AAT" value="1615" constant="true"/>
+      <parameter id="Km_aKG" value="0.64" constant="true"/>
+      <parameter id="Km_Asp_AAT" value="2" constant="true"/>
+      <parameter id="Keq_AAT" value="6.6" constant="true"/>
+      <parameter id="Km_Glu" value="8.9" constant="true"/>
+      <parameter id="Km_OAA" value="0.05" constant="true"/>
+      <parameter id="OAA_eff" constant="false"/>
+      <parameter id="Asp_eff" constant="false"/>
+      <parameter id="aKG_eff" constant="false"/>
+      <parameter id="Vmax_ASPNAT" value="29" constant="true"/>
+      <parameter id="Km_Asp_ASPNAT" value="0.58" constant="true"/>
+      <parameter id="Km_AcCoA" value="0.058" constant="true"/>
+      <parameter id="NAA_eff" constant="false"/>
+      <parameter id="IC50_NAA" value="0.85" constant="true"/>
+      <parameter id="IC50_CoA" value="0.42" constant="true"/>
+      <parameter id="k_export" value="1" constant="true"/>
+      <parameter id="k_aKG" value="2" constant="true"/>
+      <parameter id="k_NAA" value="0.01" constant="true"/>
+      <parameter id="Vf_MDH" value="50" constant="true"/>
+      <parameter id="Km_Mal_MDH" value="0.2" constant="true"/>
+      <parameter id="Km_OAA_MDH" value="0.02" constant="true"/>
+      <parameter id="Keq_MDH" value="1e-05" constant="true"/>
+      <parameter id="Vmax_CS" value="14.5" constant="true"/>
+      <parameter id="Km_OAA_CS" value="0.005" constant="true"/>
+      <parameter id="Km_AcCoA_CS" value="0.01" constant="true"/>
+      <parameter id="OAA_MDH_equilibrium_historical" constant="false"/>
+      <parameter id="B_Asp" constant="false"/>
+      <parameter id="B_aKG" constant="false"/>
+      <parameter id="B_NAA" constant="false"/>
+      <parameter id="B_OAA" constant="false"/>
+      <parameter id="d_Asp" constant="false"/>
+      <parameter id="d_aKG" constant="false"/>
+      <parameter id="d_NAA" constant="false"/>
+      <parameter id="d_OAA" constant="false"/>
+      <parameter id="Q_over_Keq" constant="false"/>
+      <parameter id="C_boundary_in" constant="false"/>
+      <parameter id="C_boundary_out" constant="false"/>
+      <parameter id="C_inventory_rate" constant="false"/>
+      <parameter id="C_ledger_residual" constant="false"/>
+      <parameter id="C2_ASPNAT_gross" constant="false"/>
+      <parameter id="C4_ASPNAT_gross" constant="false"/>
+      <parameter id="C4_Asp_export" constant="false"/>
+      <parameter id="C4_NAA_export" constant="false"/>
+      <parameter id="OAA_replenishment_net" constant="false"/>
+      <parameter id="aKG_to_OAA_return" value="0" constant="false"/>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule variable="Vr_AAT">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> Vf_AAT </ci>
+              <ci> Km_aKG </ci>
+              <ci> Km_Asp_AAT </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> Keq_AAT </ci>
+              <ci> Km_Glu </ci>
+              <ci> Km_OAA </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="OAA_eff">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <max/>
+            <ci> OAA </ci>
+            <cn type="e-notation"> 1 <sep/> -15 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Asp_eff">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <max/>
+            <ci> Asp </ci>
+            <cn type="e-notation"> 1 <sep/> -15 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="aKG_eff">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <max/>
+            <ci> aKG </ci>
+            <cn type="e-notation"> 1 <sep/> -15 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="NAA_eff">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <max/>
+            <ci> NAA </ci>
+            <cn type="e-notation"> 1 <sep/> -15 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="OAA_MDH_equilibrium_historical">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> Mal </ci>
+              <ci> Km_OAA_MDH </ci>
+              <ci> Keq_MDH </ci>
+            </apply>
+            <ci> Km_Mal_MDH </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="B_Asp">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <ci> J_AAT </ci>
+              <ci> J_ASPNAT </ci>
+            </apply>
+            <ci> J_export </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="B_aKG">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci> J_AAT </ci>
+            <ci> J_aKG_removal </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="B_NAA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <ci> J_ASPNAT </ci>
+            <ci> J_NAA_export </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="B_OAA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <ci> J_MDH </ci>
+              <ci> J_CS </ci>
+            </apply>
+            <ci> J_AAT </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="d_Asp">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> B_Asp </ci>
+            <ci> mito </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="d_aKG">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> B_aKG </ci>
+            <ci> mito </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="d_NAA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> B_NAA </ci>
+            <ci> mito </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="d_OAA">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> B_OAA </ci>
+            <ci> mito </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Q_over_Keq">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> Asp </ci>
+              <ci> aKG </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> Keq_AAT </ci>
+              <ci> Glu </ci>
+              <ci> OAA </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C_boundary_in">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn type="integer"> 5 </cn>
+              <ci> J_AAT </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 2 </cn>
+              <ci> J_ASPNAT </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 4 </cn>
+              <ci> J_MDH </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 2 </cn>
+              <ci> J_CS </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C_boundary_out">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn type="integer"> 4 </cn>
+              <ci> J_export </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 5 </cn>
+              <ci> J_aKG_removal </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 6 </cn>
+              <ci> J_NAA_export </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 6 </cn>
+              <ci> J_CS </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C_inventory_rate">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <cn type="integer"> 4 </cn>
+              <ci> B_Asp </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 5 </cn>
+              <ci> B_aKG </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 6 </cn>
+              <ci> B_NAA </ci>
+            </apply>
+            <apply>
+              <times/>
+              <cn type="integer"> 4 </cn>
+              <ci> B_OAA </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C_ledger_residual">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <ci> C_boundary_in </ci>
+              <ci> C_boundary_out </ci>
+            </apply>
+            <ci> C_inventory_rate </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C2_ASPNAT_gross">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn type="integer"> 2 </cn>
+            <ci> J_ASPNAT </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C4_ASPNAT_gross">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn type="integer"> 4 </cn>
+            <ci> J_ASPNAT </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C4_Asp_export">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn type="integer"> 4 </cn>
+            <ci> J_export </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="C4_NAA_export">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <cn type="integer"> 4 </cn>
+            <ci> J_NAA_export </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="OAA_replenishment_net">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <ci> J_MDH </ci>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="aKG_to_OAA_return">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <cn type="integer"> 0 </cn>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <listOfReactions>
+      <reaction id="J_AAT" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Glu" stoichiometry="1" constant="true"/>
+          <speciesReference species="OAA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Asp" stoichiometry="1" constant="true"/>
+          <speciesReference species="aKG" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> Vf_AAT </ci>
+                    <ci> Glu </ci>
+                    <ci> OAA_eff </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> Km_Glu </ci>
+                    <ci> Km_OAA </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> Vr_AAT </ci>
+                    <ci> Asp_eff </ci>
+                    <ci> aKG_eff </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> Km_aKG </ci>
+                    <ci> Km_Asp_AAT </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> Glu </ci>
+                    <ci> Km_Glu </ci>
+                  </apply>
+                  <apply>
+                    <divide/>
+                    <ci> Asp_eff </ci>
+                    <ci> Km_Asp_AAT </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> OAA_eff </ci>
+                    <ci> Km_OAA </ci>
+                  </apply>
+                  <apply>
+                    <divide/>
+                    <ci> aKG_eff </ci>
+                    <ci> Km_aKG </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_ASPNAT" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Asp" stoichiometry="1" constant="true"/>
+          <speciesReference species="AcCoA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="NAA" stoichiometry="1" constant="true"/>
+          <speciesReference species="CoASH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> Vmax_ASPNAT </ci>
+              <apply>
+                <divide/>
+                <ci> Asp_eff </ci>
+                <apply>
+                  <plus/>
+                  <ci> Km_Asp_ASPNAT </ci>
+                  <ci> Asp_eff </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <ci> AcCoA </ci>
+                <apply>
+                  <plus/>
+                  <ci> Km_AcCoA </ci>
+                  <ci> AcCoA </ci>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> NAA_eff </ci>
+                    <ci> IC50_NAA </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <divide/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> CoASH </ci>
+                    <ci> IC50_CoA </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_export" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Asp" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k_export </ci>
+              <ci> Asp_eff </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_aKG_removal" reversible="true">
+        <listOfReactants>
+          <speciesReference species="aKG" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k_aKG </ci>
+              <ci> aKG_eff </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_NAA_export" reversible="true">
+        <listOfReactants>
+          <speciesReference species="NAA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k_NAA </ci>
+              <ci> NAA_eff </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_MDH" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Mal" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="OAA" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vf_MDH </ci>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <divide/>
+                    <ci> Mal </ci>
+                    <ci> Km_Mal_MDH </ci>
+                  </apply>
+                  <apply>
+                    <divide/>
+                    <ci> OAA_eff </ci>
+                    <apply>
+                      <times/>
+                      <ci> Km_OAA_MDH </ci>
+                      <ci> Keq_MDH </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <plus/>
+                <cn type="integer"> 1 </cn>
+                <apply>
+                  <divide/>
+                  <ci> Mal </ci>
+                  <ci> Km_Mal_MDH </ci>
+                </apply>
+                <apply>
+                  <divide/>
+                  <ci> OAA_eff </ci>
+                  <ci> Km_OAA_MDH </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="J_CS" reversible="true">
+        <listOfReactants>
+          <speciesReference species="OAA" stoichiometry="1" constant="true"/>
+          <speciesReference species="AcCoA" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Citrate" stoichiometry="1" constant="true"/>
+          <speciesReference species="CoASH" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> Vmax_CS </ci>
+                <ci> OAA_eff </ci>
+                <ci> AcCoA </ci>
+              </apply>
+              <apply>
+                <times/>
+                <apply>
+                  <plus/>
+                  <ci> Km_OAA_CS </ci>
+                  <ci> OAA_eff </ci>
+                </apply>
+                <apply>
+                  <plus/>
+                  <ci> Km_AcCoA_CS </ci>
+                  <ci> AcCoA </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

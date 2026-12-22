@@ -1,0 +1,162 @@
+{
+  "selections": [
+    "time",
+    "[Asp]",
+    "[aKG]",
+    "[NAA]",
+    "[NAA_external]",
+    "[Produced]",
+    "[Cleared]",
+    "J_AAT",
+    "J_ASPNAT",
+    "J_export",
+    "J_aKG_removal",
+    "J_NAA_export",
+    "J_NAA_clearance",
+    "J_production_integral",
+    "J_clearance_integral",
+    "NAA_amount"
+  ],
+  "rows": [
+    [
+      0.0,
+      0.05,
+      0.05,
+      0.01,
+      0.0,
+      0.0,
+      0.0,
+      1.9076237250426198,
+      0.4165411370281534,
+      0.05,
+      0.1,
+      0.0001,
+      0.0,
+      0.4165411370281534,
+      0.0,
+      0.01
+    ],
+    [
+      1.0,
+      0.05060323666342211,
+      0.1745860832745659,
+      0.38542380051908437,
+      3.6718790072615075e-05,
+      0.37762692792344116,
+      0.0,
+      0.3460110458704271,
+      0.29317911609099484,
+      0.05060323666342211,
+      0.3491721665491318,
+      0.0038542380051908437,
+      0.0,
+      0.29317911609099484,
+      0.0,
+      0.3876269279234413
+    ],
+    [
+      60.0,
+      0.09863262613224537,
+      0.09799117669938401,
+      5.908794824493829,
+      0.03919406397171846,
+      8.250438662796931,
+      0.0,
+      0.19584527542933092,
+      0.09706071654956008,
+      0.09863262613224537,
+      0.19598235339876802,
+      0.05908794824493829,
+      0.0,
+      0.09706071654956008,
+      0.0,
+      8.260438662796936
+    ],
+    [
+      4320.0,
+      0.1053701771324359,
+      0.0922656704334371,
+      7.916116373418065,
+      5.641056263941556,
+      346.3694922099114,
+      0.0,
+      0.18453134086687353,
+      0.07916116373443699,
+      0.1053701771324359,
+      0.1845313408668742,
+      0.07916116373418065,
+      0.0,
+      0.07916116373443699,
+      0.0,
+      346.3794922099114
+    ]
+  ],
+  "metadata": {
+    "source_path": "antimony_execution/physiology/models/naa_reservoir_tracking_v1.ant",
+    "source_sha256": "01d5400322e41bf50fc8da1bb34dc59d6bc66bd57e92c55548661d76b277ffac",
+    "model_name": "NAA_Reservoir_Tracking",
+    "species_ids": [
+      "Asp",
+      "aKG",
+      "NAA",
+      "NAA_external",
+      "Produced",
+      "Cleared"
+    ],
+    "boundary_ids": [
+      "Glu",
+      "OAA",
+      "AcCoA",
+      "CoASH"
+    ],
+    "reaction_ids": [
+      "J_AAT",
+      "J_ASPNAT",
+      "J_export",
+      "J_aKG_removal",
+      "J_NAA_export",
+      "J_NAA_clearance",
+      "J_production_integral",
+      "J_clearance_integral"
+    ],
+    "compartment_ids": [
+      "mito",
+      "external",
+      "accounting"
+    ],
+    "species_compartments": {
+      "Asp": "mito",
+      "aKG": "mito",
+      "NAA": "mito",
+      "Glu": "mito",
+      "OAA": "mito",
+      "AcCoA": "mito",
+      "CoASH": "mito",
+      "NAA_external": "external",
+      "Produced": "accounting",
+      "Cleared": "accounting"
+    },
+    "assignment_targets": [
+      "Vr_AAT",
+      "NAA_amount",
+      "NAA_amount_derivative",
+      "Q_over_Keq",
+      "inhibition_NAA"
+    ],
+    "initial_concentrations": {
+      "Asp": 0.05,
+      "aKG": 0.05,
+      "NAA": 0.01,
+      "NAA_external": 0.001,
+      "Produced": 0.0,
+      "Cleared": 0.0
+    }
+  },
+  "initial": {
+    "NAA_external": 0.0
+  },
+  "parameters": {
+    "external": 60.0,
+    "k_clearance": 0.0
+  }
+}

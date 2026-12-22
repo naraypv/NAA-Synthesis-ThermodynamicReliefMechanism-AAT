@@ -1,0 +1,71 @@
+{
+  "engine": {
+    "python": "3.11.14",
+    "tellurium": "2.2.11.1",
+    "antimony": "3.1.0",
+    "libroadrunner": "2.8.0",
+    "numpy": "2.3.5",
+    "engine": "Tellurium loada and native RoadRunner CVODE"
+  },
+  "canonical_literal_sha256": "729e88e523d640fe6cab1476e97e72125a94576b57579eaa4f014774902082dd",
+  "canonical_runnable_sha256": "53e13a502fafe4bff02d6763f40b5a2ad742438ba190f9866ef7112a8e99d973",
+  "source_gate": {
+    "path": "antimony_results/source_gate_v4/qualification.json",
+    "sha256": "a4f05fe463367807f23a5a04db9d6df5c3bfa1f024bc057a97e6e4ce1206e17a"
+  },
+  "extension_gate": {
+    "path": "antimony_results/extensions_qualification_v1/qualification.json",
+    "sha256": "5fcb2ce6d33b9815b21391dab8ae45fb6a1d45ca30590cd8fe12d2aa9eb44d57"
+  },
+  "configuration": {
+    "relative_tolerance": 1e-10,
+    "absolute_concentration_tolerance": 1e-13,
+    "maximum_num_steps": 100000,
+    "residual_absolute": 1e-09,
+    "residual_scaled": 1e-07,
+    "nonnegative_tolerance": 1e-12,
+    "balance_tolerance": 1e-09,
+    "horizons": [
+      100.0,
+      300.0,
+      1000.0,
+      3000.0,
+      10000.0,
+      30000.0,
+      100000.0,
+      300000.0,
+      1000000.0,
+      3000000.0,
+      10000000.0
+    ],
+    "continuation_minimum": 1000.0,
+    "continuation_fraction": 0.25,
+    "continuation_absolute": 1e-07,
+    "continuation_relative": 1e-06,
+    "flux_drift_absolute": 1e-09,
+    "flux_drift_relative": 1e-06,
+    "retry_tolerance_factor": 0.1,
+    "maximum_attempts": 2,
+    "nleq2_check": false
+  },
+  "fresh_reference_OFF_J_AAT": 0.14095285400625707,
+  "code_hashes": {
+    "antimony_execution/extensions/AGENTS.md": "9b1d528b5165e01fa3c1943ff3d155501114e71a64574b7da52b85fd52985255",
+    "antimony_execution/extensions/conserved_compartments_v1.diff": "c5839a7167a971d1bbf40a41d204de947ac986a615b64cad59c33f64a73f32db",
+    "antimony_execution/extensions/designs.py": "1f434eca223a92e23443b02751ce85999f4aa926c7a3136b91894b7e2502e191",
+    "antimony_execution/extensions/finite_oaa_v1.diff": "c8e23dce88cbf79e73726072064a41eb66ae796bca7f32fd884cfc922d0798e1",
+    "antimony_execution/extensions/historical_compartments_reconstruction_v1.diff": "88b7a069916f79b55eb7223f0b63b4afab9a6228ec3d243dbb9a035957fd5506",
+    "antimony_execution/extensions/historical_oaa_reconstruction_v1.diff": "aea0b5fdaa4bfe8cd94e44804f9a76bab81b332995b6137b1c8e3f2e19ff4104",
+    "antimony_execution/extensions/methods.md": "dc97130a4a67260e0b98e7021d7bf1f0857f8fddd5de7453f9dea9b6862a1232",
+    "antimony_execution/extensions/models/conserved_compartments_v1.ant": "a86ea46091e07d73489c02581b15cee1c1f7796a3e9aa28e28d30c4ac4d0eb02",
+    "antimony_execution/extensions/models/finite_oaa_v1.ant": "a3b70160b2b1076b02e63c5935c30f8baeb06d4d3a03631c07d5f3e960a6bc2f",
+    "antimony_execution/extensions/models/historical_compartments_reconstruction_v1.ant": "2b7c2f20ec715c28643da99a4d95f7d7a9e329d13190f5c979cf25baaa63fe07",
+    "antimony_execution/extensions/models/historical_oaa_reconstruction_v1.ant": "b1aac8b1a7b818cbe2cef4b7bc4ad2dacd8d896722cc05994b2372894cb101aa",
+    "antimony_execution/extensions/provenance.json": "1509e3ae45f076473840961b9c9c405228db708c5a74725165c8594e3e344291",
+    "antimony_execution/extensions/run_extensions.py": "7ad04b26a653c4ea969554edbeb98ec45f5313d99587f6c648470bb990b263d4",
+    "antimony_execution/extensions/validate_models.py": "4d91ab787fe6033d3fa21cdcdc9f11999aed4bfb75b710660b977af03ebc15ae"
+  },
+  "shared_runner_sha256": "7dc185433d8b336faa7df8b0438eda2a7d959be2e1e53fdfb02d20e538eaa3e9",
+  "old_numerical_outputs_used": false,
+  "biological_rates_and_integration": "Native Antimony loaded with tellurium.loada"
+}

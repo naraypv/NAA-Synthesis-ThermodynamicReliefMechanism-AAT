@@ -1,0 +1,16 @@
+{
+  "source": "antimony_execution/models/original/NAA_ReliefValve_runnable.ant",
+  "source_sha256": "53e13a502fafe4bff02d6763f40b5a2ad742438ba190f9866ef7112a8e99d973",
+  "modifications": [
+    "Rename the explicitly authored model.",
+    "Replace the original NAA loss reaction with an amount-conserving transfer into external NAA.",
+    "Add an external compartment, external NAA clearance and observation assignments.",
+    "Keep all original matrix reaction equations, initial concentrations and kinetic parameters unchanged.",
+    "Add native reaction-driven production and clearance accounting species only to the finite-horizon tracking model."
+  ],
+  "interpretation": "New native Antimony extension of the original submitted model. Not a recovered historical execution.",
+  "model_sha256": {
+    "naa_reservoir_v1.ant": "23faec53432214080e0ebae94154a087960a0d4ff50de91170981c265f5a1593",
+    "naa_reservoir_tracking_v1.ant": "01d5400322e41bf50fc8da1bb34dc59d6bc66bd57e92c55548661d76b277ffac"
+  }
+}

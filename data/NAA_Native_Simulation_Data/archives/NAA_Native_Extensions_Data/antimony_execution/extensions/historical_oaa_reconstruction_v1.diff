@@ -1,0 +1,125 @@
+--- models/original/NAA_ReliefValve_runnable.ant
++++ extensions/models/historical_oaa_reconstruction_v1.ant
+@@ -1,25 +1,72 @@
+-model NAA_ReliefValve()
++// Native Antimony reconstruction of the historical simplified OAA extension.
++// Equation specification is simulation 15 of the preserved reference program.
++// That reference source SHA256 is 8591122ae8568cd6cdbbcb085fc92d96bfe80aa12a3698d98fb87003f8e0f8e0.
++// The original core Antimony listing stays unchanged in the original model directory.
++// This file is newly authored native Antimony and is not a recovered original executable.
++// Historical rates use the explicitly specified 1e-15 mM state floor.
++// The simplified MDH coefficient does not define a redox-resolved equilibrium constant.
++// Species concentrations are mM, time is min and amount reference is 1 mg protein.
++model NAA_HistoricalOAA_Reconstruction_v1()
++// --- Compartment ---
++// normalized
+     compartment mito = 1.0;
++// --- Dynamic Species ---
++// mitochondrial aspartate (mM)
+     species Asp in mito;
++// alpha-ketoglutarate (mM)
+     species aKG in mito;
++// N-acetylaspartate (mM)
+     species NAA in mito;
++// --- Clamped Boundary Species ---
++// glutamate (mM)
+     const species Glu in mito;
+-    const species OAA in mito;
++// dynamic OAA
++    species OAA in mito;
++// acetyl-CoA (mM)
+     const species AcCoA in mito;
++// coenzyme A (mM)
+     const species CoASH in mito;
++// --- Initial Conditions ---
++// 50 uM
+     Asp   = 0.050;
++// 50 uM
+     aKG   = 0.050;
++// 10 uM
+     NAA   = 0.010;
++// 10 mM (clamped)
+     Glu   = 10.0;
++// initial OAA
+     OAA   = 0.000160;
++// 14 uM (clamped)
+     AcCoA = 0.014;
++// 26 uM (clamped)
+     CoASH = 0.026;
++// ========================================================
++// REACTION 1: AAT (GOT2) -- Reversible Haldane-Consistent Rate Law
++// Glu + OAA <-> Asp + aKG
++// ========================================================
+     Vr_AAT := Vf_AAT * Km_aKG * Km_Asp_AAT / (Keq_AAT * Km_Glu * Km_OAA);
+-    J_AAT: Glu + OAA -> Asp + aKG; (Vf_AAT * Glu * OAA / (Km_Glu * Km_OAA) - Vr_AAT * Asp * aKG / (Km_aKG * Km_Asp_AAT)) / ((1 + Glu/Km_Glu + Asp/Km_Asp_AAT) * (1 + OAA/Km_OAA + aKG/Km_aKG));
+-    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; Vmax_ASPNAT * (Asp / (Km_Asp_ASPNAT + Asp)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
+-    J_export: Asp -> ; k_export * Asp;
+-    J_aKG_removal: aKG -> ; k_aKG * aKG;
+-    J_NAA_export: NAA -> ; k_NAA * NAA;
++    J_AAT: Glu + OAA -> Asp + aKG; (Vf_AAT * Glu * OAA_eff / (Km_Glu * Km_OAA) - Vr_AAT * Asp_eff * aKG_eff / (Km_aKG * Km_Asp_AAT)) / ((1 + Glu/Km_Glu + Asp_eff/Km_Asp_AAT) * (1 + OAA_eff/Km_OAA + aKG_eff/Km_aKG));
++// ========================================================
++// REACTION 2: ASPNAT -- Irreversible Bi-Substrate
++// Asp + AcCoA -> NAA + CoA
++// ========================================================
++    J_ASPNAT: Asp + AcCoA -> NAA + CoASH; Vmax_ASPNAT * (Asp_eff / (Km_Asp_ASPNAT + Asp_eff)) * (AcCoA / (Km_AcCoA + AcCoA)) * (1 / (1 + NAA_eff / IC50_NAA)) * (1 / (1 + CoASH / IC50_CoA));
++// ========================================================
++// REACTION 3: Aspartate Export
++// ========================================================
++    J_export: Asp ->; k_export * Asp_eff;
++// ========================================================
++// REACTION 4: alpha-KG Removal
++// ========================================================
++    J_aKG_removal: aKG ->; k_aKG * aKG_eff;
++// ========================================================
++// REACTION 5: NAA Removal
++// ========================================================
++    J_NAA_export: NAA ->; k_NAA * NAA_eff;
++// ========================================================
++// KINETIC PARAMETERS
++// ========================================================
+     Vf_AAT      = 1615.0;
+     Km_Glu      = 8.9;
+     Km_OAA      = 0.050;
+@@ -34,4 +81,42 @@
+     k_export = 1.0;
+     k_aKG    = 2.0;
+     k_NAA    = 0.01;
++// Preserve the rate-evaluation safeguard in the historical specification.
++    Asp_eff := max(Asp, 0.000000000000001);
++    aKG_eff := max(aKG, 0.000000000000001);
++    NAA_eff := max(NAA, 0.000000000000001);
++    OAA_eff := max(OAA, 0.000000000000001);
++    const species Mal in mito;
++    const species Citrate in mito;
++    Mal = 0.3;
++    Citrate = 0;
++    Vf_MDH = 50;
++    Km_Mal_MDH = 0.2;
++    Km_OAA_MDH = 0.02;
++    Keq_MDH = 0.00001;
++    Vmax_CS = 14.5;
++    Km_OAA_CS = 0.005;
++    Km_AcCoA_CS = 0.01;
++    J_MDH: Mal -> OAA; Vf_MDH*(Mal/Km_Mal_MDH - OAA_eff/(Km_OAA_MDH*Keq_MDH)) / (1 + Mal/Km_Mal_MDH + OAA_eff/Km_OAA_MDH);
++    J_CS: OAA + AcCoA -> Citrate + CoASH; Vmax_CS*OAA_eff*AcCoA/((Km_OAA_CS + OAA_eff)*(Km_AcCoA_CS + AcCoA));
++    OAA_MDH_equilibrium_historical := Mal*Km_OAA_MDH*Keq_MDH/Km_Mal_MDH;
++    B_Asp := J_AAT - J_ASPNAT - J_export;
++    B_aKG := J_AAT - J_aKG_removal;
++    B_NAA := J_ASPNAT - J_NAA_export;
++    B_OAA := J_MDH - J_CS - J_AAT;
++    d_Asp := B_Asp/mito;
++    d_aKG := B_aKG/mito;
++    d_NAA := B_NAA/mito;
++    d_OAA := B_OAA/mito;
++    Q_over_Keq := Asp*aKG/(Keq_AAT*Glu*OAA);
++    C_boundary_in := 5*J_AAT + 2*J_ASPNAT + 4*J_MDH + 2*J_CS;
++    C_boundary_out := 4*J_export + 5*J_aKG_removal + 6*J_NAA_export + 6*J_CS;
++    C_inventory_rate := 4*B_Asp + 5*B_aKG + 6*B_NAA + 4*B_OAA;
++    C_ledger_residual := C_boundary_in - C_boundary_out - C_inventory_rate;
++    C2_ASPNAT_gross := 2*J_ASPNAT;
++    C4_ASPNAT_gross := 4*J_ASPNAT;
++    C4_Asp_export := 4*J_export;
++    C4_NAA_export := 4*J_NAA_export;
++    OAA_replenishment_net := J_MDH;
++    aKG_to_OAA_return := 0;
+ end

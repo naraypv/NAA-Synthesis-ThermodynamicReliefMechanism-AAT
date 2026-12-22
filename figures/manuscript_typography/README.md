@@ -1,0 +1,1 @@
+The figure artwork, data tables and plotting scripts here correspond to the manuscript typography revision. Existing simulation outputs and the original figure reports remain available in the parent package. The embedded directory provides PNG counterparts of the TIFFs for Figures 1-5 and 10. The package for Figures 6-9 includes its PNG counterparts.

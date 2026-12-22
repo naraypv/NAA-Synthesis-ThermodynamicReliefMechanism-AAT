@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "archives": [
+    {
+      "dataset": "core",
+      "archive": "archives/NAA_Native_Core_Full_Data_v1.zip",
+      "sha256": "25c4e623fd906c9a8dc65306d0b43267c6c4c4414999d0fa0592dbf0f1941a81",
+      "bytes": 65952892,
+      "inner_entries": 72,
+      "inner_uncompressed_bytes": 1363605664,
+      "export_manifest": "MANIFEST.sha256",
+      "verified_manifest_payloads": 71,
+      "verified_original_export_bridges": 68,
+      "decoded_gzip_checks": [],
+      "whole_archive_verified": true,
+      "zip_crc_and_payload_hashes_verified": true,
+      "source_archive_modified": false
+    },
+    {
+      "dataset": "extensions",
+      "archive": "archives/NAA_Native_Extensions_Data.zip",
+      "sha256": "dd4997bb3cea35522ed6265b588135db78b398a6269670111abcceaaddbd34c4",
+      "bytes": 3584685,
+      "inner_entries": 250,
+      "inner_uncompressed_bytes": 44587539,
+      "export_manifest": "EXTENSIONS_MANIFEST.sha256",
+      "verified_manifest_payloads": 249,
+      "verified_original_export_bridges": 246,
+      "decoded_gzip_checks": [],
+      "whole_archive_verified": true,
+      "zip_crc_and_payload_hashes_verified": true,
+      "source_archive_modified": false
+    },
+    {
+      "dataset": "physiology",
+      "archive": "archives/NAA_Native_Physiology_Data.zip",
+      "sha256": "1fd3b72dfaba753ba9cc81790734e19171accae28cd2fc0f4cce292525f8f0a1",
+      "bytes": 13509023,
+      "inner_entries": 66,
+      "inner_uncompressed_bytes": 41010374,
+      "export_manifest": "physiology_provenance/EXPORT_MANIFEST.json",
+      "verified_manifest_payloads": 65,
+      "verified_original_export_bridges": 61,
+      "decoded_gzip_checks": [
+        {
+          "file": "antimony_results/physiology_v1/calibration_label_curves.csv.gz",
+          "decoded_sha256": "2084bd9eb34981f998aec9b598d3961a09476bfac5c74c67965a401e056ea997",
+          "decoded_bytes": 1395747
+        },
+        {
+          "file": "antimony_results/physiology_v1/dynamic_trajectories.csv.gz",
+          "decoded_sha256": "584568ac6552da3d838ddff68a386e6af24b942cc9938c572e713897b4695d54",
+          "decoded_bytes": 5518267
+        },
+        {
+          "file": "antimony_results/physiology_v1/label_curves.csv.gz",
+          "decoded_sha256": "4f7ffbdf91009ec99bfe1221b7ce90f732447aaecbc8df1c8e1647d03117444e",
+          "decoded_bytes": 21922847
+        },
+        {
+          "file": "antimony_results/physiology_v1/label_fit_curves.csv.gz",
+          "decoded_sha256": "88b13a1ca03a30ac1212d6e6b548f737e15d4fdc936a348bc53f116e3ce6e455",
+          "decoded_bytes": 17035316
+        },
+        {
+          "file": "antimony_results/physiology_v1/observation_grid.csv.gz",
+          "decoded_sha256": "c5da189a5f02c356eca746e78f187e9e9cde87c9000487e0362fb805467968eb",
+          "decoded_bytes": 41596901
+        }
+      ],
+      "whole_archive_verified": true,
+      "zip_crc_and_payload_hashes_verified": true,
+      "source_archive_modified": false
+    }
+  ],
+  "archive_entries_total": 388,
+  "verified_manifest_payloads_total": 385,
+  "unique_extracted_paths": 388,
+  "conflicting_extracted_paths": 0,
+  "private_path_and_execution_identifier_findings": [],
+  "scan_scope": "All uncompressed archive-entry bytes, plus decoded contents of each native gzip file",
+  "scientific_values_modified_during_combination": false,
+  "expanded_inner_archives_bytes": 1449203577
+}

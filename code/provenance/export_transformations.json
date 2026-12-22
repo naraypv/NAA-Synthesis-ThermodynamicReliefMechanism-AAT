@@ -1,0 +1,30 @@
+{
+  "scientific_values_changed": false,
+  "transformations": [
+    {
+      "source": "antimony_execution/models/original/formatting_provenance.json",
+      "export": "antimony_execution/models/original/formatting_provenance.json",
+      "source_sha256": "e6684c34b643818e901717a880769c6a09ed9a821bb0bef62dfc8075956bd292",
+      "export_sha256": "3199939ddbf5a4c01d2d75db581df37163921a68b710e0d0ec802da45a1dfab1",
+      "bytes": 1038,
+      "byte_identical": false,
+      "removed_fields": [
+        "failed_literal_gate_job",
+        "failed_formatting_attempts[0].job"
+      ],
+      "reason": "Remove administrative recovery or execution identifiers only; preserve scientific values and source identities."
+    },
+    {
+      "source": "antimony_execution/physiology/benchmarks.json",
+      "export": "antimony_execution/physiology/benchmarks.json",
+      "source_sha256": "bdd7dcddf2f821addd6a96fe1079d595c510c5216a02ec1b2e5857cb50a5a986",
+      "export_sha256": "e38c356aba7ac9f1ce5a013122a0e2a58d62c0c7ca9c9a724fb70d3ee906ec90",
+      "bytes": 6971,
+      "byte_identical": false,
+      "removed_fields": [
+        "input_recovery"
+      ],
+      "reason": "Remove administrative recovery or execution identifiers only; preserve scientific values and source identities."
+    }
+  ]
+}

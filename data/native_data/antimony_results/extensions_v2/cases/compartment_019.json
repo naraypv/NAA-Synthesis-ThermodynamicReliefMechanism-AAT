@@ -1,0 +1,4356 @@
+{
+  "id": "compartment_019",
+  "accepted": true,
+  "eligibility": "numerically_accepted",
+  "branches": {
+    "off": {
+      "time_min": 12500.0,
+      "concentrations": {
+        "Asp": 0.1308498079825324,
+        "aKG": 0.07623537911325431,
+        "NAA": -3.4377554231703373e-28,
+        "Asp_c": 1.5247075822650864,
+        "NAA_c": -2.422727907378048e-16,
+        "aKG_c": 0.43241900487952456
+      },
+      "amounts": {
+        "Asp": 0.1308498079825324,
+        "aKG": 0.07623537911325431,
+        "NAA": -3.4377554231703373e-28,
+        "Asp_c": 15.247075822650864,
+        "NAA_c": -2.4227279073780482e-15,
+        "aKG_c": 4.324190048795246
+      },
+      "fluxes": {
+        "J_AAT": 0.13084980798253246,
+        "J_ASPNAT": 0.0,
+        "J_export": 0.1308498079825324,
+        "J_aKG_removal": 0.15247075822650863,
+        "J_NAA_export": -3.4377554231703375e-30,
+        "J_GOT1": 0.021620950243977897,
+        "J_ASPNAT_c": 0.0,
+        "J_aKG_return": 0.021620950243976228,
+        "J_Asp_c_removal": 0.15247075822650866,
+        "J_NAA_clearance": -1.2113639536890242e-17
+      },
+      "derivatives_mM_min": {
+        "Asp": 5.551115123125783e-17,
+        "aKG": 5.551115123125783e-17,
+        "NAA": 3.4377554231703375e-30,
+        "Asp_c": 1.637578961322106e-16,
+        "NAA_c": 1.2113639536886805e-18,
+        "aKG_c": 1.6688039838896885e-16
+      },
+      "derivatives_nmol_min": {
+        "Asp": 5.551115123125783e-17,
+        "aKG": 5.551115123125783e-17,
+        "NAA": 3.4377554231703375e-30,
+        "Asp_c": 1.6375789613221059e-15,
+        "NAA_c": 1.2113639536886805e-17,
+        "aKG_c": 1.6688039838896884e-15
+      },
+      "native_rates_of_change": [
+        5.551115123125783e-17,
+        5.551115123125783e-17,
+        3.4377554231703375e-30,
+        1.6375789613221059e-15,
+        1.2113639536886805e-17,
+        1.6688039838896884e-15
+      ],
+      "native_rate_of_change_semantics": "amount per minute in floating-species order",
+      "species_volumes": {
+        "Asp": 1.0,
+        "aKG": 1.0,
+        "NAA": 1.0,
+        "Asp_c": 10.0,
+        "NAA_c": 10.0,
+        "aKG_c": 10.0
+      },
+      "residual_floors_mM": {
+        "Asp": 1e-06,
+        "aKG": 1e-06,
+        "NAA": 1e-06,
+        "Asp_c": 1e-06,
+        "NAA_c": 1e-06,
+        "aKG_c": 1e-06
+      },
+      "absolute_tolerance_amount_vector": [
+        1.0000000000000002e-14,
+        1.0000000000000002e-14,
+        1.0000000000000002e-14,
+        1.0000000000000002e-13,
+        1.0000000000000002e-13,
+        1.0000000000000002e-13
+      ],
+      "absolute_tolerance_species_order": [
+        "Asp",
+        "aKG",
+        "NAA",
+        "Asp_c",
+        "NAA_c",
+        "aKG_c"
+      ],
+      "relative_tolerance": 1.0000000000000001e-11,
+      "residual": 1.6688039838896885e-16,
+      "scaled_residual": 1.2113639536886805e-12,
+      "minimum_concentration": -2.422727907378048e-16,
+      "amount_balance_error": 0.0,
+      "observables": {
+        "B_Asp": 5.551115123125783e-17,
+        "B_aKG": 5.551115123125783e-17,
+        "B_NAA": 3.4377554231703375e-30,
+        "B_Asp_c": 1.6375789613221059e-15,
+        "B_aKG_c": 1.6688039838896884e-15,
+        "B_NAA_c": 1.2113639536886805e-17,
+        "B_Asp_total": 1.6930901125533637e-15,
+        "B_aKG_total": 1.7243151351209463e-15,
+        "B_NAA_total": 1.2113639536890242e-17,
+        "d_Asp": 5.551115123125783e-17,
+        "d_aKG": 5.551115123125783e-17,
+        "d_NAA": 3.4377554231703375e-30,
+        "d_Asp_c": 1.637578961322106e-16,
+        "d_aKG_c": 1.6688039838896885e-16,
+        "d_NAA_c": 1.2113639536886805e-18,
+        "Q_over_Keq": 0.9446387043981901,
+        "Q_c_over_Keq": 0.9989583870535371,
+        "J_ASPNAT_total": 0.0,
+        "NAA_amount_total": -2.422727907378392e-15,
+        "g_aKG": 0.05,
+        "Vr_GOT1": 217.90943139257743,
+        "C_boundary_in": 1.3722368240385932,
+        "C_boundary_out": 1.3722368240385778,
+        "C_inventory_rate": 1.5466617963039528e-14,
+        "C_ledger_residual": -1.4554022321236738e-16,
+        "C2_ASPNAT_gross": 0.0,
+        "C4_ASPNAT_gross": 0.0,
+        "aKG_to_OAA_return": 0.0
+      },
+      "checks": {
+        "finite": true,
+        "nonnegative": true,
+        "absolute_residual": true,
+        "scaled_residual": true,
+        "native_amount_balance": true,
+        "positive_compartment_volumes": true
+      },
+      "accepted": true,
+      "continuation": {
+        "start_time_min": 10000.0,
+        "duration_min": 2500.0,
+        "common_horizon_min": 12500.0,
+        "method": "freshly reset native CVODE with tenfold tighter tolerances",
+        "state_absolute_drift": 3.423610774286001e-14,
+        "state_scaled_drift": 3.4236107742848373e-07,
+        "flux_absolute_drift": 7.879114027886658e-15,
+        "flux_scaled_drift": 1.711805387140091e-06,
+        "passed": true
+      },
+      "settled_before_continuation": {
+        "time_min": 10000.0,
+        "concentrations": {
+          "Asp": 0.13084980798253237,
+          "aKG": 0.07623537911325431,
+          "NAA": -1.0538770675491015e-24,
+          "Asp_c": 1.5247075822650857,
+          "NAA_c": 3.399383495212221e-14,
+          "aKG_c": 0.43241900487952456
+        },
+        "amounts": {
+          "Asp": 0.13084980798253237,
+          "aKG": 0.07623537911325431,
+          "NAA": -1.0538770675491015e-24,
+          "Asp_c": 15.247075822650856,
+          "NAA_c": 3.399383495212221e-13,
+          "aKG_c": 4.324190048795246
+        },
+        "fluxes": {
+          "J_AAT": 0.13084980798253285,
+          "J_ASPNAT": 0.0,
+          "J_export": 0.13084980798253237,
+          "J_aKG_removal": 0.15247075822650863,
+          "J_NAA_export": -1.0538770675491015e-26,
+          "J_GOT1": 0.021620950243985776,
+          "J_ASPNAT_c": 0.0,
+          "J_aKG_return": 0.021620950243976228,
+          "J_Asp_c_removal": 0.15247075822650857,
+          "J_NAA_clearance": 1.6996917476061104e-15
+        },
+        "derivatives_mM_min": {
+          "Asp": 4.718447854656915e-16,
+          "aKG": 4.440892098500626e-16,
+          "NAA": 1.0538770675491015e-26,
+          "Asp_c": 9.575673587391975e-16,
+          "NAA_c": -1.699691747616649e-16,
+          "aKG_c": 9.547918011776346e-16
+        },
+        "derivatives_nmol_min": {
+          "Asp": 4.718447854656915e-16,
+          "aKG": 4.440892098500626e-16,
+          "NAA": 1.0538770675491015e-26,
+          "Asp_c": 9.575673587391975e-15,
+          "NAA_c": -1.6996917476166492e-15,
+          "aKG_c": 9.547918011776346e-15
+        },
+        "native_rates_of_change": [
+          4.718447854656915e-16,
+          4.440892098500626e-16,
+          1.0538770675491015e-26,
+          9.575673587391975e-15,
+          -1.6996917476166492e-15,
+          9.547918011776346e-15
+        ],
+        "native_rate_of_change_semantics": "amount per minute in floating-species order",
+        "species_volumes": {
+          "Asp": 1.0,
+          "aKG": 1.0,
+          "NAA": 1.0,
+          "Asp_c": 10.0,
+          "NAA_c": 10.0,
+          "aKG_c": 10.0
+        },
+        "residual_floors_mM": {
+          "Asp": 1e-06,
+          "aKG": 1e-06,
+          "NAA": 1e-06,
+          "Asp_c": 1e-06,
+          "NAA_c": 1e-06,
+          "aKG_c": 1e-06
+        },
+        "absolute_tolerance_amount_vector": [
+          1e-13,
+          1e-13,
+          1e-13,
+          1e-12,
+          1e-12,
+          1e-12
+        ],
+        "absolute_tolerance_species_order": [
+          "Asp",
+          "aKG",
+          "NAA",
+          "Asp_c",
+          "NAA_c",
+          "aKG_c"
+        ],
+        "relative_tolerance": 1e-10,
+        "residual": 9.575673587391975e-16,
+        "scaled_residual": 1.6996917476166492e-10,
+        "minimum_concentration": -1.0538770675491015e-24,
+        "amount_balance_error": 0.0,
+        "observables": {
+          "B_Asp": 4.718447854656915e-16,
+          "B_aKG": 4.440892098500626e-16,
+          "B_NAA": 1.0538770675491015e-26,
+          "B_Asp_c": 9.575673587391975e-15,
+          "B_aKG_c": 9.547918011776346e-15,
+          "B_NAA_c": -1.6996917476166492e-15,
+          "B_Asp_total": 1.0047518372857667e-14,
+          "B_aKG_total": 9.992007221626409e-15,
+          "B_NAA_total": -1.6996917476061104e-15,
+          "d_Asp": 4.718447854656915e-16,
+          "d_aKG": 4.440892098500626e-16,
+          "d_NAA": 1.0538770675491015e-26,
+          "d_Asp_c": 9.575673587391975e-16,
+          "d_aKG_c": 9.547918011776346e-16,
+          "d_NAA_c": -1.699691747616649e-16,
+          "Q_over_Keq": 0.9446387043981898,
+          "Q_c_over_Keq": 0.9989583870535366,
+          "J_ASPNAT_total": 0.0,
+          "NAA_amount_total": 3.399383495201682e-13,
+          "g_aKG": 0.05,
+          "Vr_GOT1": 217.90943139257743,
+          "C_boundary_in": 1.3722368240386675,
+          "C_boundary_out": 1.3722368240385876,
+          "C_inventory_rate": 7.995195911392605e-14,
+          "C_ledger_residual": -1.590134091478113e-17,
+          "C2_ASPNAT_gross": 0.0,
+          "C4_ASPNAT_gross": 0.0,
+          "aKG_to_OAA_return": 0.0
+        },
+        "checks": {
+          "finite": true,
+          "nonnegative": true,
+          "absolute_residual": true,
+          "scaled_residual": true,
+          "native_amount_balance": true,
+          "positive_compartment_volumes": true
+        },
+        "accepted": true
+      },
+      "first_converged_time_min": 10000.0,
+      "first_numerical_gate": {
+        "attempt": 1,
+        "horizon_min": 10000.0
+      },
+      "plateau_acceptance_horizon_min": 12500.0,
+      "parameters": {
+        "mito": 1.0,
+        "cyto": 10.0,
+        "Glu_c": 10.0,
+        "OAA_c": 0.01,
+        "AcCoA_c": 0.014,
+        "CoASH_c": 0.026,
+        "aKG_return_multiplier": 0.1,
+        "k_NAA_c": 0.005,
+        "ASPNAT_m_enabled": 0.0,
+        "ASPNAT_c_enabled": 0.0
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "accepted": true,
+          "error": null,
+          "initial": {
+            "time_min": 0.0,
+            "concentrations": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 1.5,
+              "NAA_c": 3.5,
+              "aKG_c": 0.05
+            },
+            "amounts": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 15.0,
+              "NAA_c": 35.0,
+              "aKG_c": 0.5
+            },
+            "fluxes": {
+              "J_AAT": 1.9076237250426198,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.05,
+              "J_aKG_removal": 0.1,
+              "J_NAA_export": 0.0001,
+              "J_GOT1": 27.11583349574587,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.0025000000000000005,
+              "J_Asp_c_removal": 0.15000000000000002,
+              "J_NAA_clearance": 0.17500000000000002
+            },
+            "derivatives_mM_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 2.7015833495745873,
+              "NAA_c": -0.017490000000000002,
+              "aKG_c": 2.711333349574587
+            },
+            "derivatives_nmol_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 27.015833495745873,
+              "NAA_c": -0.17490000000000003,
+              "aKG_c": 27.11333349574587
+            },
+            "native_rates_of_change": [
+              1.8576237250426197,
+              1.8101237250426196,
+              -0.0001,
+              27.015833495745873,
+              -0.17490000000000003,
+              27.11333349574587
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1e-13,
+              1e-13,
+              1e-13,
+              1e-12,
+              1e-12,
+              1e-12
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1e-10,
+            "residual": 2.711333349574587,
+            "scaled_residual": 54.22666699149173,
+            "minimum_concentration": 0.01,
+            "amount_balance_error": 2.220446049250313e-16,
+            "observables": {
+              "B_Asp": 1.8576237250426197,
+              "B_aKG": 1.8101237250426196,
+              "B_NAA": -0.0001,
+              "B_Asp_c": 27.015833495745873,
+              "B_aKG_c": 27.11333349574587,
+              "B_NAA_c": -0.17490000000000003,
+              "B_Asp_total": 28.87345722078849,
+              "B_aKG_total": 28.92345722078849,
+              "B_NAA_total": -0.17500000000000002,
+              "d_Asp": 1.8576237250426197,
+              "d_aKG": 1.8101237250426196,
+              "d_NAA": -0.0001,
+              "d_Asp_c": 2.7015833495745873,
+              "d_aKG_c": 2.711333349574587,
+              "d_NAA_c": -0.017490000000000002,
+              "Q_over_Keq": 0.23674242424242425,
+              "Q_c_over_Keq": 0.11363636363636365,
+              "J_ASPNAT_total": 0.0,
+              "NAA_amount_total": 35.01,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 261.21111498709644,
+              "C_boundary_out": 2.1500000000000004,
+              "C_inventory_rate": 259.0611149870964,
+              "C_ledger_residual": 5.684341886080802e-14,
+              "C2_ASPNAT_gross": 0.0,
+              "C4_ASPNAT_gross": 0.0,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": false,
+              "scaled_residual": false,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": false
+          },
+          "horizons": [
+            {
+              "attempt": 1,
+              "horizon_min": 100.0,
+              "residual": 0.01061299426262769,
+              "scaled_residual": 0.01,
+              "minimum_concentration": 0.003678794413669685,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 300.0,
+              "residual": 0.0039060133629916075,
+              "scaled_residual": 0.01,
+              "minimum_concentration": 0.0004978706854940155,
+              "amount_balance_error": 1.0408340855860843e-17,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 1000.0,
+              "residual": 0.00011798054449407795,
+              "scaled_residual": 0.004999980759637234,
+              "minimum_concentration": 4.5399944212275736e-07,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 3000.0,
+              "residual": 5.3563523890108054e-09,
+              "scaled_residual": 0.004999999999126459,
+              "minimum_concentration": 9.357983931606227e-16,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 10000.0,
+              "residual": 9.575673587391975e-16,
+              "scaled_residual": 1.6996917476166492e-10,
+              "minimum_concentration": -1.0538770675491015e-24,
+              "amount_balance_error": 0.0,
+              "accepted": true
+            }
+          ],
+          "endpoint": {
+            "time_min": 12500.0,
+            "concentrations": {
+              "Asp": 0.1308498079825324,
+              "aKG": 0.07623537911325431,
+              "NAA": -3.4377554231703373e-28,
+              "Asp_c": 1.5247075822650864,
+              "NAA_c": -2.422727907378048e-16,
+              "aKG_c": 0.43241900487952456
+            },
+            "amounts": {
+              "Asp": 0.1308498079825324,
+              "aKG": 0.07623537911325431,
+              "NAA": -3.4377554231703373e-28,
+              "Asp_c": 15.247075822650864,
+              "NAA_c": -2.4227279073780482e-15,
+              "aKG_c": 4.324190048795246
+            },
+            "fluxes": {
+              "J_AAT": 0.13084980798253246,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.1308498079825324,
+              "J_aKG_removal": 0.15247075822650863,
+              "J_NAA_export": -3.4377554231703375e-30,
+              "J_GOT1": 0.021620950243977897,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.021620950243976228,
+              "J_Asp_c_removal": 0.15247075822650866,
+              "J_NAA_clearance": -1.2113639536890242e-17
+            },
+            "derivatives_mM_min": {
+              "Asp": 5.551115123125783e-17,
+              "aKG": 5.551115123125783e-17,
+              "NAA": 3.4377554231703375e-30,
+              "Asp_c": 1.637578961322106e-16,
+              "NAA_c": 1.2113639536886805e-18,
+              "aKG_c": 1.6688039838896885e-16
+            },
+            "derivatives_nmol_min": {
+              "Asp": 5.551115123125783e-17,
+              "aKG": 5.551115123125783e-17,
+              "NAA": 3.4377554231703375e-30,
+              "Asp_c": 1.6375789613221059e-15,
+              "NAA_c": 1.2113639536886805e-17,
+              "aKG_c": 1.6688039838896884e-15
+            },
+            "native_rates_of_change": [
+              5.551115123125783e-17,
+              5.551115123125783e-17,
+              3.4377554231703375e-30,
+              1.6375789613221059e-15,
+              1.2113639536886805e-17,
+              1.6688039838896884e-15
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1.0000000000000001e-11,
+            "residual": 1.6688039838896885e-16,
+            "scaled_residual": 1.2113639536886805e-12,
+            "minimum_concentration": -2.422727907378048e-16,
+            "amount_balance_error": 0.0,
+            "observables": {
+              "B_Asp": 5.551115123125783e-17,
+              "B_aKG": 5.551115123125783e-17,
+              "B_NAA": 3.4377554231703375e-30,
+              "B_Asp_c": 1.6375789613221059e-15,
+              "B_aKG_c": 1.6688039838896884e-15,
+              "B_NAA_c": 1.2113639536886805e-17,
+              "B_Asp_total": 1.6930901125533637e-15,
+              "B_aKG_total": 1.7243151351209463e-15,
+              "B_NAA_total": 1.2113639536890242e-17,
+              "d_Asp": 5.551115123125783e-17,
+              "d_aKG": 5.551115123125783e-17,
+              "d_NAA": 3.4377554231703375e-30,
+              "d_Asp_c": 1.637578961322106e-16,
+              "d_aKG_c": 1.6688039838896885e-16,
+              "d_NAA_c": 1.2113639536886805e-18,
+              "Q_over_Keq": 0.9446387043981901,
+              "Q_c_over_Keq": 0.9989583870535371,
+              "J_ASPNAT_total": 0.0,
+              "NAA_amount_total": -2.422727907378392e-15,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 1.3722368240385932,
+              "C_boundary_out": 1.3722368240385778,
+              "C_inventory_rate": 1.5466617963039528e-14,
+              "C_ledger_residual": -1.4554022321236738e-16,
+              "C2_ASPNAT_gross": 0.0,
+              "C4_ASPNAT_gross": 0.0,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": true,
+              "scaled_residual": true,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": true,
+            "continuation": {
+              "start_time_min": 10000.0,
+              "duration_min": 2500.0,
+              "common_horizon_min": 12500.0,
+              "method": "freshly reset native CVODE with tenfold tighter tolerances",
+              "state_absolute_drift": 3.423610774286001e-14,
+              "state_scaled_drift": 3.4236107742848373e-07,
+              "flux_absolute_drift": 7.879114027886658e-15,
+              "flux_scaled_drift": 1.711805387140091e-06,
+              "passed": true
+            },
+            "settled_before_continuation": {
+              "time_min": 10000.0,
+              "concentrations": {
+                "Asp": 0.13084980798253237,
+                "aKG": 0.07623537911325431,
+                "NAA": -1.0538770675491015e-24,
+                "Asp_c": 1.5247075822650857,
+                "NAA_c": 3.399383495212221e-14,
+                "aKG_c": 0.43241900487952456
+              },
+              "amounts": {
+                "Asp": 0.13084980798253237,
+                "aKG": 0.07623537911325431,
+                "NAA": -1.0538770675491015e-24,
+                "Asp_c": 15.247075822650856,
+                "NAA_c": 3.399383495212221e-13,
+                "aKG_c": 4.324190048795246
+              },
+              "fluxes": {
+                "J_AAT": 0.13084980798253285,
+                "J_ASPNAT": 0.0,
+                "J_export": 0.13084980798253237,
+                "J_aKG_removal": 0.15247075822650863,
+                "J_NAA_export": -1.0538770675491015e-26,
+                "J_GOT1": 0.021620950243985776,
+                "J_ASPNAT_c": 0.0,
+                "J_aKG_return": 0.021620950243976228,
+                "J_Asp_c_removal": 0.15247075822650857,
+                "J_NAA_clearance": 1.6996917476061104e-15
+              },
+              "derivatives_mM_min": {
+                "Asp": 4.718447854656915e-16,
+                "aKG": 4.440892098500626e-16,
+                "NAA": 1.0538770675491015e-26,
+                "Asp_c": 9.575673587391975e-16,
+                "NAA_c": -1.699691747616649e-16,
+                "aKG_c": 9.547918011776346e-16
+              },
+              "derivatives_nmol_min": {
+                "Asp": 4.718447854656915e-16,
+                "aKG": 4.440892098500626e-16,
+                "NAA": 1.0538770675491015e-26,
+                "Asp_c": 9.575673587391975e-15,
+                "NAA_c": -1.6996917476166492e-15,
+                "aKG_c": 9.547918011776346e-15
+              },
+              "native_rates_of_change": [
+                4.718447854656915e-16,
+                4.440892098500626e-16,
+                1.0538770675491015e-26,
+                9.575673587391975e-15,
+                -1.6996917476166492e-15,
+                9.547918011776346e-15
+              ],
+              "native_rate_of_change_semantics": "amount per minute in floating-species order",
+              "species_volumes": {
+                "Asp": 1.0,
+                "aKG": 1.0,
+                "NAA": 1.0,
+                "Asp_c": 10.0,
+                "NAA_c": 10.0,
+                "aKG_c": 10.0
+              },
+              "residual_floors_mM": {
+                "Asp": 1e-06,
+                "aKG": 1e-06,
+                "NAA": 1e-06,
+                "Asp_c": 1e-06,
+                "NAA_c": 1e-06,
+                "aKG_c": 1e-06
+              },
+              "absolute_tolerance_amount_vector": [
+                1e-13,
+                1e-13,
+                1e-13,
+                1e-12,
+                1e-12,
+                1e-12
+              ],
+              "absolute_tolerance_species_order": [
+                "Asp",
+                "aKG",
+                "NAA",
+                "Asp_c",
+                "NAA_c",
+                "aKG_c"
+              ],
+              "relative_tolerance": 1e-10,
+              "residual": 9.575673587391975e-16,
+              "scaled_residual": 1.6996917476166492e-10,
+              "minimum_concentration": -1.0538770675491015e-24,
+              "amount_balance_error": 0.0,
+              "observables": {
+                "B_Asp": 4.718447854656915e-16,
+                "B_aKG": 4.440892098500626e-16,
+                "B_NAA": 1.0538770675491015e-26,
+                "B_Asp_c": 9.575673587391975e-15,
+                "B_aKG_c": 9.547918011776346e-15,
+                "B_NAA_c": -1.6996917476166492e-15,
+                "B_Asp_total": 1.0047518372857667e-14,
+                "B_aKG_total": 9.992007221626409e-15,
+                "B_NAA_total": -1.6996917476061104e-15,
+                "d_Asp": 4.718447854656915e-16,
+                "d_aKG": 4.440892098500626e-16,
+                "d_NAA": 1.0538770675491015e-26,
+                "d_Asp_c": 9.575673587391975e-16,
+                "d_aKG_c": 9.547918011776346e-16,
+                "d_NAA_c": -1.699691747616649e-16,
+                "Q_over_Keq": 0.9446387043981898,
+                "Q_c_over_Keq": 0.9989583870535366,
+                "J_ASPNAT_total": 0.0,
+                "NAA_amount_total": 3.399383495201682e-13,
+                "g_aKG": 0.05,
+                "Vr_GOT1": 217.90943139257743,
+                "C_boundary_in": 1.3722368240386675,
+                "C_boundary_out": 1.3722368240385876,
+                "C_inventory_rate": 7.995195911392605e-14,
+                "C_ledger_residual": -1.590134091478113e-17,
+                "C2_ASPNAT_gross": 0.0,
+                "C4_ASPNAT_gross": 0.0,
+                "aKG_to_OAA_return": 0.0
+              },
+              "checks": {
+                "finite": true,
+                "nonnegative": true,
+                "absolute_residual": true,
+                "scaled_residual": true,
+                "native_amount_balance": true,
+                "positive_compartment_volumes": true
+              },
+              "accepted": true
+            },
+            "first_converged_time_min": 10000.0,
+            "first_numerical_gate": {
+              "attempt": 1,
+              "horizon_min": 10000.0
+            },
+            "plateau_acceptance_horizon_min": 12500.0
+          }
+        }
+      ],
+      "horizon_history": [
+        {
+          "attempt": 1,
+          "horizon_min": 100.0,
+          "residual": 0.01061299426262769,
+          "scaled_residual": 0.01,
+          "minimum_concentration": 0.003678794413669685,
+          "amount_balance_error": 3.469446951953614e-18,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 300.0,
+          "residual": 0.0039060133629916075,
+          "scaled_residual": 0.01,
+          "minimum_concentration": 0.0004978706854940155,
+          "amount_balance_error": 1.0408340855860843e-17,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 1000.0,
+          "residual": 0.00011798054449407795,
+          "scaled_residual": 0.004999980759637234,
+          "minimum_concentration": 4.5399944212275736e-07,
+          "amount_balance_error": 0.0,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 3000.0,
+          "residual": 5.3563523890108054e-09,
+          "scaled_residual": 0.004999999999126459,
+          "minimum_concentration": 9.357983931606227e-16,
+          "amount_balance_error": 0.0,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 10000.0,
+          "residual": 9.575673587391975e-16,
+          "scaled_residual": 1.6996917476166492e-10,
+          "minimum_concentration": -1.0538770675491015e-24,
+          "amount_balance_error": 0.0,
+          "accepted": true
+        }
+      ],
+      "extension_checks": {
+        "passed": true,
+        "finite_native_observables": true,
+        "maximum_steady_amount_residual_nmol_min_mg": 1.6688039838896884e-15,
+        "maximum_native_amount_identity_error": 0.0,
+        "maximum_native_concentration_identity_error": 0.0,
+        "native_carbon_ledger_error": 1.4554022321236738e-16
+      },
+      "native_runner_accepted": true,
+      "full_native_inputs": {
+        "parameters": {
+          "Vf_AAT": 1615.0,
+          "Km_aKG": 0.64,
+          "Km_Asp_AAT": 2.0,
+          "Keq_AAT": 6.6,
+          "Km_Glu": 8.9,
+          "Km_OAA": 0.05,
+          "ASPNAT_m_enabled": 0.0,
+          "Vmax_ASPNAT": 29.0,
+          "Km_Asp_ASPNAT": 0.58,
+          "Km_AcCoA": 0.058,
+          "IC50_NAA": 0.85,
+          "IC50_CoA": 0.42,
+          "g_Asp": 1.0,
+          "k_aKG": 2.0,
+          "k_NAA": 0.01,
+          "k_export": 1.0,
+          "ASPNAT_c_enabled": 0.0,
+          "Vf_GOT1": 500.0,
+          "g_Asp_c_removal": 0.1,
+          "g_aKG_reference": 0.5,
+          "aKG_return_multiplier": 0.1,
+          "k_NAA_c": 0.005
+        },
+        "boundary_concentrations_mM": {
+          "Glu": 10.0,
+          "OAA": 0.00016,
+          "AcCoA": 0.014,
+          "CoASH": 0.026,
+          "Glu_c": 10.0,
+          "OAA_c": 0.01,
+          "AcCoA_c": 0.014000000000000002,
+          "CoASH_c": 0.026000000000000002
+        },
+        "compartment_volumes": {
+          "mito": 1.0,
+          "cyto": 10.0
+        },
+        "initial_concentrations": {
+          "Asp": 0.05,
+          "aKG": 0.05,
+          "NAA": 0.01,
+          "Asp_c": 1.5,
+          "NAA_c": 3.5,
+          "aKG_c": 0.05
+        },
+        "native_assignment_targets": [
+          "Vr_AAT",
+          "g_aKG",
+          "Vr_GOT1",
+          "B_Asp",
+          "B_aKG",
+          "B_NAA",
+          "B_Asp_c",
+          "B_aKG_c",
+          "B_NAA_c",
+          "B_Asp_total",
+          "B_aKG_total",
+          "B_NAA_total",
+          "d_Asp",
+          "d_aKG",
+          "d_NAA",
+          "d_Asp_c",
+          "d_aKG_c",
+          "d_NAA_c",
+          "Q_over_Keq",
+          "Q_c_over_Keq",
+          "J_ASPNAT_total",
+          "NAA_amount_total",
+          "C_boundary_in",
+          "C_boundary_out",
+          "C_inventory_rate",
+          "C_ledger_residual",
+          "C2_ASPNAT_gross",
+          "C4_ASPNAT_gross",
+          "aKG_to_OAA_return"
+        ],
+        "source_sha256": "a86ea46091e07d73489c02581b15cee1c1f7796a3e9aa28e28d30c4ac4d0eb02"
+      }
+    },
+    "matrix": {
+      "time_min": 12500.0,
+      "concentrations": {
+        "Asp": 0.09742393368306011,
+        "aKG": 0.10021605352349715,
+        "NAA": 7.643065169692588,
+        "Asp_c": 1.2400145535006841,
+        "NAA_c": 1.5286130339385617,
+        "aKG_c": 0.5315504333401655
+      },
+      "amounts": {
+        "Asp": 0.09742393368306011,
+        "aKG": 0.10021605352349715,
+        "NAA": 7.643065169692588,
+        "Asp_c": 12.40014553500684,
+        "NAA_c": 15.286130339385618,
+        "aKG_c": 5.315504333401655
+      },
+      "fluxes": {
+        "J_AAT": 0.17385458537998627,
+        "J_ASPNAT": 0.07643065169692587,
+        "J_export": 0.09742393368306011,
+        "J_aKG_removal": 0.2004321070469943,
+        "J_NAA_export": 0.07643065169692588,
+        "J_GOT1": 0.026577521667009742,
+        "J_ASPNAT_c": 0.0,
+        "J_aKG_return": 0.026577521667008275,
+        "J_Asp_c_removal": 0.12400145535006842,
+        "J_NAA_clearance": 0.07643065169692809
+      },
+      "derivatives_mM_min": {
+        "Asp": 2.914335439641036e-16,
+        "aKG": 2.498001805406602e-16,
+        "NAA": -1.3877787807814457e-17,
+        "Asp_c": 1.4432899320127036e-16,
+        "NAA_c": -2.2065682614424987e-16,
+        "aKG_c": 1.4675760606763787e-16
+      },
+      "derivatives_nmol_min": {
+        "Asp": 2.914335439641036e-16,
+        "aKG": 2.498001805406602e-16,
+        "NAA": -1.3877787807814457e-17,
+        "Asp_c": 1.4432899320127035e-15,
+        "NAA_c": -2.2065682614424986e-15,
+        "aKG_c": 1.4675760606763788e-15
+      },
+      "native_rates_of_change": [
+        2.914335439641036e-16,
+        2.498001805406602e-16,
+        -1.3877787807814457e-17,
+        1.4432899320127035e-15,
+        -2.2065682614424986e-15,
+        1.4675760606763788e-15
+      ],
+      "native_rate_of_change_semantics": "amount per minute in floating-species order",
+      "species_volumes": {
+        "Asp": 1.0,
+        "aKG": 1.0,
+        "NAA": 1.0,
+        "Asp_c": 10.0,
+        "NAA_c": 10.0,
+        "aKG_c": 10.0
+      },
+      "residual_floors_mM": {
+        "Asp": 1e-06,
+        "aKG": 1e-06,
+        "NAA": 1e-06,
+        "Asp_c": 1e-06,
+        "NAA_c": 1e-06,
+        "aKG_c": 1e-06
+      },
+      "absolute_tolerance_amount_vector": [
+        1.0000000000000002e-14,
+        1.0000000000000002e-14,
+        1.0000000000000002e-14,
+        1.0000000000000002e-13,
+        1.0000000000000002e-13,
+        1.0000000000000002e-13
+      ],
+      "absolute_tolerance_species_order": [
+        "Asp",
+        "aKG",
+        "NAA",
+        "Asp_c",
+        "NAA_c",
+        "aKG_c"
+      ],
+      "relative_tolerance": 1.0000000000000001e-11,
+      "residual": 2.914335439641036e-16,
+      "scaled_residual": 2.991395778702554e-15,
+      "minimum_concentration": 0.09742393368306011,
+      "amount_balance_error": 0.0,
+      "observables": {
+        "B_Asp": 2.914335439641036e-16,
+        "B_aKG": 2.498001805406602e-16,
+        "B_NAA": -1.3877787807814457e-17,
+        "B_Asp_c": 1.4432899320127035e-15,
+        "B_aKG_c": 1.4675760606763788e-15,
+        "B_NAA_c": -2.2065682614424986e-15,
+        "B_Asp_total": 1.734723475976807e-15,
+        "B_aKG_total": 1.717376241217039e-15,
+        "B_NAA_total": -2.220446049250313e-15,
+        "d_Asp": 2.914335439641036e-16,
+        "d_aKG": 2.498001805406602e-16,
+        "d_NAA": -1.3877787807814457e-17,
+        "d_Asp_c": 1.4432899320127036e-16,
+        "d_aKG_c": 1.4675760606763787e-16,
+        "d_NAA_c": -2.2065682614424987e-16,
+        "Q_over_Keq": 0.9245683856487867,
+        "Q_c_over_Keq": 0.9986822322142431,
+        "J_ASPNAT_total": 0.07643065169692587,
+        "NAA_amount_total": 22.929195509078205,
+        "g_aKG": 0.05,
+        "Vr_GOT1": 217.90943139257743,
+        "C_boundary_in": 1.956750266816816,
+        "C_boundary_out": 1.9567502668168135,
+        "C_inventory_rate": 2.203098814490545e-15,
+        "C_ledger_residual": 2.393918396847994e-16,
+        "C2_ASPNAT_gross": 0.15286130339385173,
+        "C4_ASPNAT_gross": 0.30572260678770347,
+        "aKG_to_OAA_return": 0.0
+      },
+      "checks": {
+        "finite": true,
+        "nonnegative": true,
+        "absolute_residual": true,
+        "scaled_residual": true,
+        "native_amount_balance": true,
+        "positive_compartment_volumes": true
+      },
+      "accepted": true,
+      "continuation": {
+        "start_time_min": 10000.0,
+        "duration_min": 2500.0,
+        "common_horizon_min": 12500.0,
+        "method": "freshly reset native CVODE with tenfold tighter tolerances",
+        "state_absolute_drift": 1.1639578190170141e-12,
+        "state_scaled_drift": 7.146926831362273e-07,
+        "flux_absolute_drift": 5.820344206597383e-14,
+        "flux_scaled_drift": 7.516847758655659e-07,
+        "passed": true
+      },
+      "settled_before_continuation": {
+        "time_min": 10000.0,
+        "concentrations": {
+          "Asp": 0.09742393368306011,
+          "aKG": 0.10021605352349715,
+          "NAA": 7.643065169692588,
+          "Asp_c": 1.240014553500684,
+          "NAA_c": 1.5286130339397257,
+          "aKG_c": 0.5315504333401655
+        },
+        "amounts": {
+          "Asp": 0.09742393368306011,
+          "aKG": 0.10021605352349715,
+          "NAA": 7.643065169692588,
+          "Asp_c": 12.400145535006839,
+          "NAA_c": 15.286130339397257,
+          "aKG_c": 5.315504333401655
+        },
+        "fluxes": {
+          "J_AAT": 0.17385458537998627,
+          "J_ASPNAT": 0.07643065169692587,
+          "J_export": 0.09742393368306011,
+          "J_aKG_removal": 0.2004321070469943,
+          "J_NAA_export": 0.07643065169692588,
+          "J_GOT1": 0.026577521667014846,
+          "J_ASPNAT_c": 0.0,
+          "J_aKG_return": 0.026577521667008275,
+          "J_Asp_c_removal": 0.1240014553500684,
+          "J_NAA_clearance": 0.07643065169698629
+        },
+        "derivatives_mM_min": {
+          "Asp": 2.914335439641036e-16,
+          "aKG": 2.498001805406602e-16,
+          "NAA": -1.3877787807814457e-17,
+          "Asp_c": 6.550315845288424e-16,
+          "NAA_c": -6.041001032741633e-15,
+          "aKG_c": 6.571132527000145e-16
+        },
+        "derivatives_nmol_min": {
+          "Asp": 2.914335439641036e-16,
+          "aKG": 2.498001805406602e-16,
+          "NAA": -1.3877787807814457e-17,
+          "Asp_c": 6.5503158452884236e-15,
+          "NAA_c": -6.041001032741633e-14,
+          "aKG_c": 6.571132527000145e-15
+        },
+        "native_rates_of_change": [
+          2.914335439641036e-16,
+          2.498001805406602e-16,
+          -1.3877787807814457e-17,
+          6.5503158452884236e-15,
+          -6.041001032741633e-14,
+          6.571132527000145e-15
+        ],
+        "native_rate_of_change_semantics": "amount per minute in floating-species order",
+        "species_volumes": {
+          "Asp": 1.0,
+          "aKG": 1.0,
+          "NAA": 1.0,
+          "Asp_c": 10.0,
+          "NAA_c": 10.0,
+          "aKG_c": 10.0
+        },
+        "residual_floors_mM": {
+          "Asp": 1e-06,
+          "aKG": 1e-06,
+          "NAA": 1e-06,
+          "Asp_c": 1e-06,
+          "NAA_c": 1e-06,
+          "aKG_c": 1e-06
+        },
+        "absolute_tolerance_amount_vector": [
+          1e-13,
+          1e-13,
+          1e-13,
+          1e-12,
+          1e-12,
+          1e-12
+        ],
+        "absolute_tolerance_species_order": [
+          "Asp",
+          "aKG",
+          "NAA",
+          "Asp_c",
+          "NAA_c",
+          "aKG_c"
+        ],
+        "relative_tolerance": 1e-10,
+        "residual": 6.041001032741633e-15,
+        "scaled_residual": 3.9519491844002125e-15,
+        "minimum_concentration": 0.09742393368306011,
+        "amount_balance_error": 0.0,
+        "observables": {
+          "B_Asp": 2.914335439641036e-16,
+          "B_aKG": 2.498001805406602e-16,
+          "B_NAA": -1.3877787807814457e-17,
+          "B_Asp_c": 6.5503158452884236e-15,
+          "B_aKG_c": 6.571132527000145e-15,
+          "B_NAA_c": -6.041001032741633e-14,
+          "B_Asp_total": 6.841749389252527e-15,
+          "B_aKG_total": 6.8209327075408055e-15,
+          "B_NAA_total": -6.042388811522414e-14,
+          "d_Asp": 2.914335439641036e-16,
+          "d_aKG": 2.498001805406602e-16,
+          "d_NAA": -1.3877787807814457e-17,
+          "d_Asp_c": 6.550315845288424e-16,
+          "d_aKG_c": 6.571132527000145e-16,
+          "d_NAA_c": -6.041001032741633e-15,
+          "Q_over_Keq": 0.9245683856487867,
+          "Q_c_over_Keq": 0.998682232214243,
+          "J_ASPNAT_total": 0.07643065169692587,
+          "NAA_amount_total": 22.929195509089844,
+          "g_aKG": 0.05,
+          "Vr_GOT1": 217.90943139257743,
+          "C_boundary_in": 1.956750266816862,
+          "C_boundary_out": 1.9567502668171628,
+          "C_inventory_rate": -3.0107166759663073e-13,
+          "C_ledger_residual": 2.0122792321330962e-16,
+          "C2_ASPNAT_gross": 0.15286130339385173,
+          "C4_ASPNAT_gross": 0.30572260678770347,
+          "aKG_to_OAA_return": 0.0
+        },
+        "checks": {
+          "finite": true,
+          "nonnegative": true,
+          "absolute_residual": true,
+          "scaled_residual": true,
+          "native_amount_balance": true,
+          "positive_compartment_volumes": true
+        },
+        "accepted": true
+      },
+      "first_converged_time_min": 10000.0,
+      "first_numerical_gate": {
+        "attempt": 1,
+        "horizon_min": 10000.0
+      },
+      "plateau_acceptance_horizon_min": 12500.0,
+      "parameters": {
+        "mito": 1.0,
+        "cyto": 10.0,
+        "Glu_c": 10.0,
+        "OAA_c": 0.01,
+        "AcCoA_c": 0.014,
+        "CoASH_c": 0.026,
+        "aKG_return_multiplier": 0.1,
+        "k_NAA_c": 0.005,
+        "ASPNAT_m_enabled": 1.0,
+        "ASPNAT_c_enabled": 0.0
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "accepted": true,
+          "error": null,
+          "initial": {
+            "time_min": 0.0,
+            "concentrations": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 1.5,
+              "NAA_c": 3.5,
+              "aKG_c": 0.05
+            },
+            "amounts": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 15.0,
+              "NAA_c": 35.0,
+              "aKG_c": 0.5
+            },
+            "fluxes": {
+              "J_AAT": 1.9076237250426198,
+              "J_ASPNAT": 0.4165411370281534,
+              "J_export": 0.05,
+              "J_aKG_removal": 0.1,
+              "J_NAA_export": 0.0001,
+              "J_GOT1": 27.11583349574587,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.0025000000000000005,
+              "J_Asp_c_removal": 0.15000000000000002,
+              "J_NAA_clearance": 0.17500000000000002
+            },
+            "derivatives_mM_min": {
+              "Asp": 1.4410825880144664,
+              "aKG": 1.8101237250426196,
+              "NAA": 0.4164411370281534,
+              "Asp_c": 2.7015833495745873,
+              "NAA_c": -0.017490000000000002,
+              "aKG_c": 2.711333349574587
+            },
+            "derivatives_nmol_min": {
+              "Asp": 1.4410825880144664,
+              "aKG": 1.8101237250426196,
+              "NAA": 0.4164411370281534,
+              "Asp_c": 27.015833495745873,
+              "NAA_c": -0.17490000000000003,
+              "aKG_c": 27.11333349574587
+            },
+            "native_rates_of_change": [
+              1.4410825880144664,
+              1.8101237250426196,
+              0.4164411370281534,
+              27.015833495745873,
+              -0.17490000000000003,
+              27.11333349574587
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1e-13,
+              1e-13,
+              1e-13,
+              1e-12,
+              1e-12,
+              1e-12
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1e-10,
+            "residual": 2.711333349574587,
+            "scaled_residual": 54.22666699149173,
+            "minimum_concentration": 0.01,
+            "amount_balance_error": 2.220446049250313e-16,
+            "observables": {
+              "B_Asp": 1.4410825880144664,
+              "B_aKG": 1.8101237250426196,
+              "B_NAA": 0.4164411370281534,
+              "B_Asp_c": 27.015833495745873,
+              "B_aKG_c": 27.11333349574587,
+              "B_NAA_c": -0.17490000000000003,
+              "B_Asp_total": 28.45691608376034,
+              "B_aKG_total": 28.92345722078849,
+              "B_NAA_total": 0.24154113702815336,
+              "d_Asp": 1.4410825880144664,
+              "d_aKG": 1.8101237250426196,
+              "d_NAA": 0.4164411370281534,
+              "d_Asp_c": 2.7015833495745873,
+              "d_aKG_c": 2.711333349574587,
+              "d_NAA_c": -0.017490000000000002,
+              "Q_over_Keq": 0.23674242424242425,
+              "Q_c_over_Keq": 0.11363636363636365,
+              "J_ASPNAT_total": 0.4165411370281534,
+              "NAA_amount_total": 35.01,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 262.04419726115276,
+              "C_boundary_out": 2.1500000000000004,
+              "C_inventory_rate": 259.8941972611527,
+              "C_ledger_residual": 5.684341886080802e-14,
+              "C2_ASPNAT_gross": 0.8330822740563067,
+              "C4_ASPNAT_gross": 1.6661645481126135,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": false,
+              "scaled_residual": false,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": false
+          },
+          "horizons": [
+            {
+              "attempt": 1,
+              "horizon_min": 100.0,
+              "residual": 0.016488881865678567,
+              "scaled_residual": 0.0024388312365005113,
+              "minimum_concentration": 0.09583990605730672,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 300.0,
+              "residual": 0.0017313386620019093,
+              "scaled_residual": 0.0009250242917230195,
+              "minimum_concentration": 0.09755778877243189,
+              "amount_balance_error": 6.938893903907228e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 1000.0,
+              "residual": 5.195362541084575e-05,
+              "scaled_residual": 3.37577589413038e-05,
+              "minimum_concentration": 0.0974246792345866,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 3000.0,
+              "residual": 2.3654860417665625e-09,
+              "scaled_residual": 1.547471634181877e-09,
+              "minimum_concentration": 0.0974239336831391,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 10000.0,
+              "residual": 6.041001032741633e-15,
+              "scaled_residual": 3.9519491844002125e-15,
+              "minimum_concentration": 0.09742393368306011,
+              "amount_balance_error": 0.0,
+              "accepted": true
+            }
+          ],
+          "endpoint": {
+            "time_min": 12500.0,
+            "concentrations": {
+              "Asp": 0.09742393368306011,
+              "aKG": 0.10021605352349715,
+              "NAA": 7.643065169692588,
+              "Asp_c": 1.2400145535006841,
+              "NAA_c": 1.5286130339385617,
+              "aKG_c": 0.5315504333401655
+            },
+            "amounts": {
+              "Asp": 0.09742393368306011,
+              "aKG": 0.10021605352349715,
+              "NAA": 7.643065169692588,
+              "Asp_c": 12.40014553500684,
+              "NAA_c": 15.286130339385618,
+              "aKG_c": 5.315504333401655
+            },
+            "fluxes": {
+              "J_AAT": 0.17385458537998627,
+              "J_ASPNAT": 0.07643065169692587,
+              "J_export": 0.09742393368306011,
+              "J_aKG_removal": 0.2004321070469943,
+              "J_NAA_export": 0.07643065169692588,
+              "J_GOT1": 0.026577521667009742,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.026577521667008275,
+              "J_Asp_c_removal": 0.12400145535006842,
+              "J_NAA_clearance": 0.07643065169692809
+            },
+            "derivatives_mM_min": {
+              "Asp": 2.914335439641036e-16,
+              "aKG": 2.498001805406602e-16,
+              "NAA": -1.3877787807814457e-17,
+              "Asp_c": 1.4432899320127036e-16,
+              "NAA_c": -2.2065682614424987e-16,
+              "aKG_c": 1.4675760606763787e-16
+            },
+            "derivatives_nmol_min": {
+              "Asp": 2.914335439641036e-16,
+              "aKG": 2.498001805406602e-16,
+              "NAA": -1.3877787807814457e-17,
+              "Asp_c": 1.4432899320127035e-15,
+              "NAA_c": -2.2065682614424986e-15,
+              "aKG_c": 1.4675760606763788e-15
+            },
+            "native_rates_of_change": [
+              2.914335439641036e-16,
+              2.498001805406602e-16,
+              -1.3877787807814457e-17,
+              1.4432899320127035e-15,
+              -2.2065682614424986e-15,
+              1.4675760606763788e-15
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1.0000000000000001e-11,
+            "residual": 2.914335439641036e-16,
+            "scaled_residual": 2.991395778702554e-15,
+            "minimum_concentration": 0.09742393368306011,
+            "amount_balance_error": 0.0,
+            "observables": {
+              "B_Asp": 2.914335439641036e-16,
+              "B_aKG": 2.498001805406602e-16,
+              "B_NAA": -1.3877787807814457e-17,
+              "B_Asp_c": 1.4432899320127035e-15,
+              "B_aKG_c": 1.4675760606763788e-15,
+              "B_NAA_c": -2.2065682614424986e-15,
+              "B_Asp_total": 1.734723475976807e-15,
+              "B_aKG_total": 1.717376241217039e-15,
+              "B_NAA_total": -2.220446049250313e-15,
+              "d_Asp": 2.914335439641036e-16,
+              "d_aKG": 2.498001805406602e-16,
+              "d_NAA": -1.3877787807814457e-17,
+              "d_Asp_c": 1.4432899320127036e-16,
+              "d_aKG_c": 1.4675760606763787e-16,
+              "d_NAA_c": -2.2065682614424987e-16,
+              "Q_over_Keq": 0.9245683856487867,
+              "Q_c_over_Keq": 0.9986822322142431,
+              "J_ASPNAT_total": 0.07643065169692587,
+              "NAA_amount_total": 22.929195509078205,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 1.956750266816816,
+              "C_boundary_out": 1.9567502668168135,
+              "C_inventory_rate": 2.203098814490545e-15,
+              "C_ledger_residual": 2.393918396847994e-16,
+              "C2_ASPNAT_gross": 0.15286130339385173,
+              "C4_ASPNAT_gross": 0.30572260678770347,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": true,
+              "scaled_residual": true,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": true,
+            "continuation": {
+              "start_time_min": 10000.0,
+              "duration_min": 2500.0,
+              "common_horizon_min": 12500.0,
+              "method": "freshly reset native CVODE with tenfold tighter tolerances",
+              "state_absolute_drift": 1.1639578190170141e-12,
+              "state_scaled_drift": 7.146926831362273e-07,
+              "flux_absolute_drift": 5.820344206597383e-14,
+              "flux_scaled_drift": 7.516847758655659e-07,
+              "passed": true
+            },
+            "settled_before_continuation": {
+              "time_min": 10000.0,
+              "concentrations": {
+                "Asp": 0.09742393368306011,
+                "aKG": 0.10021605352349715,
+                "NAA": 7.643065169692588,
+                "Asp_c": 1.240014553500684,
+                "NAA_c": 1.5286130339397257,
+                "aKG_c": 0.5315504333401655
+              },
+              "amounts": {
+                "Asp": 0.09742393368306011,
+                "aKG": 0.10021605352349715,
+                "NAA": 7.643065169692588,
+                "Asp_c": 12.400145535006839,
+                "NAA_c": 15.286130339397257,
+                "aKG_c": 5.315504333401655
+              },
+              "fluxes": {
+                "J_AAT": 0.17385458537998627,
+                "J_ASPNAT": 0.07643065169692587,
+                "J_export": 0.09742393368306011,
+                "J_aKG_removal": 0.2004321070469943,
+                "J_NAA_export": 0.07643065169692588,
+                "J_GOT1": 0.026577521667014846,
+                "J_ASPNAT_c": 0.0,
+                "J_aKG_return": 0.026577521667008275,
+                "J_Asp_c_removal": 0.1240014553500684,
+                "J_NAA_clearance": 0.07643065169698629
+              },
+              "derivatives_mM_min": {
+                "Asp": 2.914335439641036e-16,
+                "aKG": 2.498001805406602e-16,
+                "NAA": -1.3877787807814457e-17,
+                "Asp_c": 6.550315845288424e-16,
+                "NAA_c": -6.041001032741633e-15,
+                "aKG_c": 6.571132527000145e-16
+              },
+              "derivatives_nmol_min": {
+                "Asp": 2.914335439641036e-16,
+                "aKG": 2.498001805406602e-16,
+                "NAA": -1.3877787807814457e-17,
+                "Asp_c": 6.5503158452884236e-15,
+                "NAA_c": -6.041001032741633e-14,
+                "aKG_c": 6.571132527000145e-15
+              },
+              "native_rates_of_change": [
+                2.914335439641036e-16,
+                2.498001805406602e-16,
+                -1.3877787807814457e-17,
+                6.5503158452884236e-15,
+                -6.041001032741633e-14,
+                6.571132527000145e-15
+              ],
+              "native_rate_of_change_semantics": "amount per minute in floating-species order",
+              "species_volumes": {
+                "Asp": 1.0,
+                "aKG": 1.0,
+                "NAA": 1.0,
+                "Asp_c": 10.0,
+                "NAA_c": 10.0,
+                "aKG_c": 10.0
+              },
+              "residual_floors_mM": {
+                "Asp": 1e-06,
+                "aKG": 1e-06,
+                "NAA": 1e-06,
+                "Asp_c": 1e-06,
+                "NAA_c": 1e-06,
+                "aKG_c": 1e-06
+              },
+              "absolute_tolerance_amount_vector": [
+                1e-13,
+                1e-13,
+                1e-13,
+                1e-12,
+                1e-12,
+                1e-12
+              ],
+              "absolute_tolerance_species_order": [
+                "Asp",
+                "aKG",
+                "NAA",
+                "Asp_c",
+                "NAA_c",
+                "aKG_c"
+              ],
+              "relative_tolerance": 1e-10,
+              "residual": 6.041001032741633e-15,
+              "scaled_residual": 3.9519491844002125e-15,
+              "minimum_concentration": 0.09742393368306011,
+              "amount_balance_error": 0.0,
+              "observables": {
+                "B_Asp": 2.914335439641036e-16,
+                "B_aKG": 2.498001805406602e-16,
+                "B_NAA": -1.3877787807814457e-17,
+                "B_Asp_c": 6.5503158452884236e-15,
+                "B_aKG_c": 6.571132527000145e-15,
+                "B_NAA_c": -6.041001032741633e-14,
+                "B_Asp_total": 6.841749389252527e-15,
+                "B_aKG_total": 6.8209327075408055e-15,
+                "B_NAA_total": -6.042388811522414e-14,
+                "d_Asp": 2.914335439641036e-16,
+                "d_aKG": 2.498001805406602e-16,
+                "d_NAA": -1.3877787807814457e-17,
+                "d_Asp_c": 6.550315845288424e-16,
+                "d_aKG_c": 6.571132527000145e-16,
+                "d_NAA_c": -6.041001032741633e-15,
+                "Q_over_Keq": 0.9245683856487867,
+                "Q_c_over_Keq": 0.998682232214243,
+                "J_ASPNAT_total": 0.07643065169692587,
+                "NAA_amount_total": 22.929195509089844,
+                "g_aKG": 0.05,
+                "Vr_GOT1": 217.90943139257743,
+                "C_boundary_in": 1.956750266816862,
+                "C_boundary_out": 1.9567502668171628,
+                "C_inventory_rate": -3.0107166759663073e-13,
+                "C_ledger_residual": 2.0122792321330962e-16,
+                "C2_ASPNAT_gross": 0.15286130339385173,
+                "C4_ASPNAT_gross": 0.30572260678770347,
+                "aKG_to_OAA_return": 0.0
+              },
+              "checks": {
+                "finite": true,
+                "nonnegative": true,
+                "absolute_residual": true,
+                "scaled_residual": true,
+                "native_amount_balance": true,
+                "positive_compartment_volumes": true
+              },
+              "accepted": true
+            },
+            "first_converged_time_min": 10000.0,
+            "first_numerical_gate": {
+              "attempt": 1,
+              "horizon_min": 10000.0
+            },
+            "plateau_acceptance_horizon_min": 12500.0
+          }
+        }
+      ],
+      "horizon_history": [
+        {
+          "attempt": 1,
+          "horizon_min": 100.0,
+          "residual": 0.016488881865678567,
+          "scaled_residual": 0.0024388312365005113,
+          "minimum_concentration": 0.09583990605730672,
+          "amount_balance_error": 3.469446951953614e-18,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 300.0,
+          "residual": 0.0017313386620019093,
+          "scaled_residual": 0.0009250242917230195,
+          "minimum_concentration": 0.09755778877243189,
+          "amount_balance_error": 6.938893903907228e-18,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 1000.0,
+          "residual": 5.195362541084575e-05,
+          "scaled_residual": 3.37577589413038e-05,
+          "minimum_concentration": 0.0974246792345866,
+          "amount_balance_error": 3.469446951953614e-18,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 3000.0,
+          "residual": 2.3654860417665625e-09,
+          "scaled_residual": 1.547471634181877e-09,
+          "minimum_concentration": 0.0974239336831391,
+          "amount_balance_error": 3.469446951953614e-18,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 10000.0,
+          "residual": 6.041001032741633e-15,
+          "scaled_residual": 3.9519491844002125e-15,
+          "minimum_concentration": 0.09742393368306011,
+          "amount_balance_error": 0.0,
+          "accepted": true
+        }
+      ],
+      "extension_checks": {
+        "passed": true,
+        "finite_native_observables": true,
+        "maximum_steady_amount_residual_nmol_min_mg": 2.2065682614424986e-15,
+        "maximum_native_amount_identity_error": 0.0,
+        "maximum_native_concentration_identity_error": 0.0,
+        "native_carbon_ledger_error": 2.393918396847994e-16
+      },
+      "native_runner_accepted": true,
+      "full_native_inputs": {
+        "parameters": {
+          "Vf_AAT": 1615.0,
+          "Km_aKG": 0.64,
+          "Km_Asp_AAT": 2.0,
+          "Keq_AAT": 6.6,
+          "Km_Glu": 8.9,
+          "Km_OAA": 0.05,
+          "ASPNAT_m_enabled": 1.0,
+          "Vmax_ASPNAT": 29.0,
+          "Km_Asp_ASPNAT": 0.58,
+          "Km_AcCoA": 0.058,
+          "IC50_NAA": 0.85,
+          "IC50_CoA": 0.42,
+          "g_Asp": 1.0,
+          "k_aKG": 2.0,
+          "k_NAA": 0.01,
+          "k_export": 1.0,
+          "ASPNAT_c_enabled": 0.0,
+          "Vf_GOT1": 500.0,
+          "g_Asp_c_removal": 0.1,
+          "g_aKG_reference": 0.5,
+          "aKG_return_multiplier": 0.1,
+          "k_NAA_c": 0.005
+        },
+        "boundary_concentrations_mM": {
+          "Glu": 10.0,
+          "OAA": 0.00016,
+          "AcCoA": 0.014,
+          "CoASH": 0.026,
+          "Glu_c": 10.0,
+          "OAA_c": 0.01,
+          "AcCoA_c": 0.014000000000000002,
+          "CoASH_c": 0.026000000000000002
+        },
+        "compartment_volumes": {
+          "mito": 1.0,
+          "cyto": 10.0
+        },
+        "initial_concentrations": {
+          "Asp": 0.05,
+          "aKG": 0.05,
+          "NAA": 0.01,
+          "Asp_c": 1.5,
+          "NAA_c": 3.5,
+          "aKG_c": 0.05
+        },
+        "native_assignment_targets": [
+          "Vr_AAT",
+          "g_aKG",
+          "Vr_GOT1",
+          "B_Asp",
+          "B_aKG",
+          "B_NAA",
+          "B_Asp_c",
+          "B_aKG_c",
+          "B_NAA_c",
+          "B_Asp_total",
+          "B_aKG_total",
+          "B_NAA_total",
+          "d_Asp",
+          "d_aKG",
+          "d_NAA",
+          "d_Asp_c",
+          "d_aKG_c",
+          "d_NAA_c",
+          "Q_over_Keq",
+          "Q_c_over_Keq",
+          "J_ASPNAT_total",
+          "NAA_amount_total",
+          "C_boundary_in",
+          "C_boundary_out",
+          "C_inventory_rate",
+          "C_ledger_residual",
+          "C2_ASPNAT_gross",
+          "C4_ASPNAT_gross",
+          "aKG_to_OAA_return"
+        ],
+        "source_sha256": "a86ea46091e07d73489c02581b15cee1c1f7796a3e9aa28e28d30c4ac4d0eb02"
+      }
+    },
+    "external": {
+      "time_min": 12500.0,
+      "concentrations": {
+        "Asp": 0.08386294004875934,
+        "aKG": 0.12122303382866724,
+        "NAA": -2.9048583270276904e-25,
+        "Asp_c": 0.20406895944376596,
+        "NAA_c": 4.440783434258951,
+        "aKG_c": 3.1716625521715023
+      },
+      "amounts": {
+        "Asp": 0.08386294004875934,
+        "aKG": 0.12122303382866724,
+        "NAA": -2.9048583270276904e-25,
+        "Asp_c": 2.0406895944376595,
+        "NAA_c": 44.40783434258951,
+        "aKG_c": 31.716625521715024
+      },
+      "fluxes": {
+        "J_AAT": 0.08386294004875927,
+        "J_ASPNAT": 0.0,
+        "J_export": 0.08386294004875934,
+        "J_aKG_removal": 0.24244606765733448,
+        "J_NAA_export": -2.9048583270276903e-27,
+        "J_GOT1": 0.15858312760857127,
+        "J_ASPNAT_c": 0.22203917171295287,
+        "J_aKG_return": 0.15858312760857513,
+        "J_Asp_c_removal": 0.0204068959443766,
+        "J_NAA_clearance": 0.22203917171294757
+      },
+      "derivatives_mM_min": {
+        "Asp": -6.938893903907228e-17,
+        "aKG": -8.326672684688674e-17,
+        "NAA": 2.9048583270276903e-27,
+        "Asp_c": 1.1518563880486e-16,
+        "NAA_c": 5.301314942585123e-16,
+        "aKG_c": -3.858025010572419e-16
+      },
+      "derivatives_nmol_min": {
+        "Asp": -6.938893903907228e-17,
+        "aKG": -8.326672684688674e-17,
+        "NAA": 2.9048583270276903e-27,
+        "Asp_c": 1.1518563880486e-15,
+        "NAA_c": 5.3013149425851225e-15,
+        "aKG_c": -3.858025010572419e-15
+      },
+      "native_rates_of_change": [
+        -6.938893903907228e-17,
+        -8.326672684688674e-17,
+        2.9048583270276903e-27,
+        1.1518563880486e-15,
+        5.3013149425851225e-15,
+        -3.858025010572419e-15
+      ],
+      "native_rate_of_change_semantics": "amount per minute in floating-species order",
+      "species_volumes": {
+        "Asp": 1.0,
+        "aKG": 1.0,
+        "NAA": 1.0,
+        "Asp_c": 10.0,
+        "NAA_c": 10.0,
+        "aKG_c": 10.0
+      },
+      "residual_floors_mM": {
+        "Asp": 1e-06,
+        "aKG": 1e-06,
+        "NAA": 1e-06,
+        "Asp_c": 1e-06,
+        "NAA_c": 1e-06,
+        "aKG_c": 1e-06
+      },
+      "absolute_tolerance_amount_vector": [
+        1.0000000000000002e-14,
+        1.0000000000000002e-14,
+        1.0000000000000002e-14,
+        1.0000000000000002e-13,
+        1.0000000000000002e-13,
+        1.0000000000000002e-13
+      ],
+      "absolute_tolerance_species_order": [
+        "Asp",
+        "aKG",
+        "NAA",
+        "Asp_c",
+        "NAA_c",
+        "aKG_c"
+      ],
+      "relative_tolerance": 1.0000000000000001e-11,
+      "residual": 5.301314942585123e-16,
+      "scaled_residual": 8.274088530491343e-16,
+      "minimum_concentration": -2.9048583270276904e-25,
+      "amount_balance_error": 0.0,
+      "observables": {
+        "B_Asp": -6.938893903907228e-17,
+        "B_aKG": -8.326672684688674e-17,
+        "B_NAA": 2.9048583270276903e-27,
+        "B_Asp_c": 1.1518563880486e-15,
+        "B_aKG_c": -3.858025010572419e-15,
+        "B_NAA_c": 5.3013149425851225e-15,
+        "B_Asp_total": 1.0824674490095276e-15,
+        "B_aKG_total": -3.941291737419306e-15,
+        "B_NAA_total": 5.301314942588027e-15,
+        "d_Asp": -6.938893903907228e-17,
+        "d_aKG": -8.326672684688674e-17,
+        "d_NAA": 2.9048583270276903e-27,
+        "d_Asp_c": 1.1518563880486e-16,
+        "d_aKG_c": -3.858025010572419e-16,
+        "d_NAA_c": 5.301314942585123e-16,
+        "Q_over_Keq": 0.962700759327864,
+        "Q_c_over_Keq": 0.9806634495884811,
+        "J_ASPNAT_total": 0.22203917171295287,
+        "NAA_amount_total": 44.40783434258951,
+        "g_aKG": 0.05,
+        "Vr_GOT1": 217.90943139257743,
+        "C_boundary_in": 2.6260929523418803,
+        "C_boundary_out": 2.6260929523418644,
+        "C_inventory_rate": 1.6431300764469747e-14,
+        "C_ledger_residual": -4.440892098674933e-16,
+        "C2_ASPNAT_gross": 0.44407834342590574,
+        "C4_ASPNAT_gross": 0.8881566868518115,
+        "aKG_to_OAA_return": 0.0
+      },
+      "checks": {
+        "finite": true,
+        "nonnegative": true,
+        "absolute_residual": true,
+        "scaled_residual": true,
+        "native_amount_balance": true,
+        "positive_compartment_volumes": true
+      },
+      "accepted": true,
+      "continuation": {
+        "start_time_min": 10000.0,
+        "duration_min": 2500.0,
+        "common_horizon_min": 12500.0,
+        "method": "freshly reset native CVODE with tenfold tighter tolerances",
+        "state_absolute_drift": 6.1239902038323635e-12,
+        "state_scaled_drift": 1.6417521390042568e-06,
+        "flux_absolute_drift": 3.0619951019161817e-13,
+        "flux_scaled_drift": 1.6829031595063331e-06,
+        "passed": true
+      },
+      "settled_before_continuation": {
+        "time_min": 10000.0,
+        "concentrations": {
+          "Asp": 0.08386294004869177,
+          "aKG": 0.12122303382876812,
+          "NAA": -9.252807704524486e-23,
+          "Asp_c": 0.2040689594434147,
+          "NAA_c": 4.440783434252827,
+          "aKG_c": 3.1716625521768735
+        },
+        "amounts": {
+          "Asp": 0.08386294004869177,
+          "aKG": 0.12122303382876812,
+          "NAA": -9.252807704524486e-23,
+          "Asp_c": 2.0406895944341468,
+          "NAA_c": 44.407834342528275,
+          "aKG_c": 31.716625521768734
+        },
+        "fluxes": {
+          "J_AAT": 0.08386294004869241,
+          "J_ASPNAT": 0.0,
+          "J_export": 0.08386294004869177,
+          "J_aKG_removal": 0.24244606765753624,
+          "J_NAA_export": -9.252807704524486e-25,
+          "J_GOT1": 0.15858312760859053,
+          "J_ASPNAT_c": 0.2220391717129271,
+          "J_aKG_return": 0.1585831276088437,
+          "J_Asp_c_removal": 0.02040689594434147,
+          "J_NAA_clearance": 0.22203917171264137
+        },
+        "derivatives_mM_min": {
+          "Asp": 6.38378239159465e-16,
+          "aKG": -1.3877787807814457e-16,
+          "NAA": 9.252807704524486e-25,
+          "Asp_c": 1.3714723801072637e-15,
+          "NAA_c": 2.8574365096289966e-14,
+          "aKG_c": -2.5315860519015133e-14
+        },
+        "derivatives_nmol_min": {
+          "Asp": 6.38378239159465e-16,
+          "aKG": -1.3877787807814457e-16,
+          "NAA": 9.252807704524486e-25,
+          "Asp_c": 1.3714723801072637e-14,
+          "NAA_c": 2.8574365096289966e-13,
+          "aKG_c": -2.531586051901513e-13
+        },
+        "native_rates_of_change": [
+          6.38378239159465e-16,
+          -1.3877787807814457e-16,
+          9.252807704524486e-25,
+          1.3714723801072637e-14,
+          2.8574365096289966e-13,
+          -2.531586051901513e-13
+        ],
+        "native_rate_of_change_semantics": "amount per minute in floating-species order",
+        "species_volumes": {
+          "Asp": 1.0,
+          "aKG": 1.0,
+          "NAA": 1.0,
+          "Asp_c": 10.0,
+          "NAA_c": 10.0,
+          "aKG_c": 10.0
+        },
+        "residual_floors_mM": {
+          "Asp": 1e-06,
+          "aKG": 1e-06,
+          "NAA": 1e-06,
+          "Asp_c": 1e-06,
+          "NAA_c": 1e-06,
+          "aKG_c": 1e-06
+        },
+        "absolute_tolerance_amount_vector": [
+          1e-13,
+          1e-13,
+          1e-13,
+          1e-12,
+          1e-12,
+          1e-12
+        ],
+        "absolute_tolerance_species_order": [
+          "Asp",
+          "aKG",
+          "NAA",
+          "Asp_c",
+          "NAA_c",
+          "aKG_c"
+        ],
+        "relative_tolerance": 1e-10,
+        "residual": 2.8574365096289966e-14,
+        "scaled_residual": 7.981889656464105e-15,
+        "minimum_concentration": -9.252807704524486e-23,
+        "amount_balance_error": 0.0,
+        "observables": {
+          "B_Asp": 6.38378239159465e-16,
+          "B_aKG": -1.3877787807814457e-16,
+          "B_NAA": 9.252807704524486e-25,
+          "B_Asp_c": 1.3714723801072637e-14,
+          "B_aKG_c": -2.531586051901513e-13,
+          "B_NAA_c": 2.8574365096289966e-13,
+          "B_Asp_total": 1.4353102040232102e-14,
+          "B_aKG_total": -2.5329738306822946e-13,
+          "B_NAA_total": 2.8574365096382494e-13,
+          "d_Asp": 6.38378239159465e-16,
+          "d_aKG": -1.3877787807814457e-16,
+          "d_NAA": 9.252807704524486e-25,
+          "d_Asp_c": 1.3714723801072637e-15,
+          "d_aKG_c": -2.5315860519015133e-14,
+          "d_NAA_c": 2.8574365096289966e-14,
+          "Q_over_Keq": 0.9627007593278895,
+          "Q_c_over_Keq": 0.9806634495884538,
+          "J_ASPNAT_total": 0.2220391717129271,
+          "NAA_amount_total": 44.407834342528275,
+          "g_aKG": 0.05,
+          "Vr_GOT1": 217.90943139257743,
+          "C_boundary_in": 2.6260929523414007,
+          "C_boundary_out": 2.6260929523408953,
+          "C_inventory_rate": 5.053873986027306e-13,
+          "C_ledger_residual": -1.3877793359375746e-17,
+          "C2_ASPNAT_gross": 0.4440783434258542,
+          "C4_ASPNAT_gross": 0.8881566868517085,
+          "aKG_to_OAA_return": 0.0
+        },
+        "checks": {
+          "finite": true,
+          "nonnegative": true,
+          "absolute_residual": true,
+          "scaled_residual": true,
+          "native_amount_balance": true,
+          "positive_compartment_volumes": true
+        },
+        "accepted": true
+      },
+      "first_converged_time_min": 10000.0,
+      "first_numerical_gate": {
+        "attempt": 1,
+        "horizon_min": 10000.0
+      },
+      "plateau_acceptance_horizon_min": 12500.0,
+      "parameters": {
+        "mito": 1.0,
+        "cyto": 10.0,
+        "Glu_c": 10.0,
+        "OAA_c": 0.01,
+        "AcCoA_c": 0.014,
+        "CoASH_c": 0.026,
+        "aKG_return_multiplier": 0.1,
+        "k_NAA_c": 0.005,
+        "ASPNAT_m_enabled": 0.0,
+        "ASPNAT_c_enabled": 1.0
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "accepted": true,
+          "error": null,
+          "initial": {
+            "time_min": 0.0,
+            "concentrations": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 1.5,
+              "NAA_c": 3.5,
+              "aKG_c": 0.05
+            },
+            "amounts": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 15.0,
+              "NAA_c": 35.0,
+              "aKG_c": 0.5
+            },
+            "fluxes": {
+              "J_AAT": 1.9076237250426198,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.05,
+              "J_aKG_removal": 0.1,
+              "J_NAA_export": 0.0001,
+              "J_GOT1": 27.11583349574587,
+              "J_ASPNAT_c": 0.7482824537196733,
+              "J_aKG_return": 0.0025000000000000005,
+              "J_Asp_c_removal": 0.15000000000000002,
+              "J_NAA_clearance": 0.17500000000000002
+            },
+            "derivatives_mM_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 2.62675510420262,
+              "NAA_c": 0.05733824537196732,
+              "aKG_c": 2.711333349574587
+            },
+            "derivatives_nmol_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 26.2675510420262,
+              "NAA_c": 0.5733824537196732,
+              "aKG_c": 27.11333349574587
+            },
+            "native_rates_of_change": [
+              1.8576237250426197,
+              1.8101237250426196,
+              -0.0001,
+              26.2675510420262,
+              0.5733824537196732,
+              27.11333349574587
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1e-13,
+              1e-13,
+              1e-13,
+              1e-12,
+              1e-12,
+              1e-12
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1e-10,
+            "residual": 2.711333349574587,
+            "scaled_residual": 54.22666699149173,
+            "minimum_concentration": 0.01,
+            "amount_balance_error": 2.220446049250313e-16,
+            "observables": {
+              "B_Asp": 1.8576237250426197,
+              "B_aKG": 1.8101237250426196,
+              "B_NAA": -0.0001,
+              "B_Asp_c": 26.2675510420262,
+              "B_aKG_c": 27.11333349574587,
+              "B_NAA_c": 0.5733824537196732,
+              "B_Asp_total": 28.125174767068817,
+              "B_aKG_total": 28.92345722078849,
+              "B_NAA_total": 0.5732824537196732,
+              "d_Asp": 1.8576237250426197,
+              "d_aKG": 1.8101237250426196,
+              "d_NAA": -0.0001,
+              "d_Asp_c": 2.62675510420262,
+              "d_aKG_c": 2.711333349574587,
+              "d_NAA_c": 0.05733824537196732,
+              "Q_over_Keq": 0.23674242424242425,
+              "Q_c_over_Keq": 0.11363636363636365,
+              "J_ASPNAT_total": 0.7482824537196733,
+              "NAA_amount_total": 35.01,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 262.7076798945358,
+              "C_boundary_out": 2.1500000000000004,
+              "C_inventory_rate": 260.55767989453574,
+              "C_ledger_residual": 5.684341886080802e-14,
+              "C2_ASPNAT_gross": 1.4965649074393466,
+              "C4_ASPNAT_gross": 2.993129814878693,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": false,
+              "scaled_residual": false,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": false
+          },
+          "horizons": [
+            {
+              "attempt": 1,
+              "horizon_min": 100.0,
+              "residual": 0.009343698170707874,
+              "scaled_residual": 0.010000000000000002,
+              "minimum_concentration": 0.0036787944117224586,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 300.0,
+              "residual": 0.0019369179294126044,
+              "scaled_residual": 0.01,
+              "minimum_concentration": 0.000497870684328947,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 1000.0,
+              "residual": 8.475650598906426e-05,
+              "scaled_residual": 0.004539996868049158,
+              "minimum_concentration": 4.539996868049157e-07,
+              "amount_balance_error": 1.3877787807814457e-17,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 3000.0,
+              "residual": 8.895238498562997e-09,
+              "scaled_residual": 2.501399250771099e-09,
+              "minimum_concentration": 9.842395646096555e-16,
+              "amount_balance_error": 1.3877787807814457e-17,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 10000.0,
+              "residual": 2.8574365096289966e-14,
+              "scaled_residual": 7.981889656464105e-15,
+              "minimum_concentration": -9.252807704524486e-23,
+              "amount_balance_error": 0.0,
+              "accepted": true
+            }
+          ],
+          "endpoint": {
+            "time_min": 12500.0,
+            "concentrations": {
+              "Asp": 0.08386294004875934,
+              "aKG": 0.12122303382866724,
+              "NAA": -2.9048583270276904e-25,
+              "Asp_c": 0.20406895944376596,
+              "NAA_c": 4.440783434258951,
+              "aKG_c": 3.1716625521715023
+            },
+            "amounts": {
+              "Asp": 0.08386294004875934,
+              "aKG": 0.12122303382866724,
+              "NAA": -2.9048583270276904e-25,
+              "Asp_c": 2.0406895944376595,
+              "NAA_c": 44.40783434258951,
+              "aKG_c": 31.716625521715024
+            },
+            "fluxes": {
+              "J_AAT": 0.08386294004875927,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.08386294004875934,
+              "J_aKG_removal": 0.24244606765733448,
+              "J_NAA_export": -2.9048583270276903e-27,
+              "J_GOT1": 0.15858312760857127,
+              "J_ASPNAT_c": 0.22203917171295287,
+              "J_aKG_return": 0.15858312760857513,
+              "J_Asp_c_removal": 0.0204068959443766,
+              "J_NAA_clearance": 0.22203917171294757
+            },
+            "derivatives_mM_min": {
+              "Asp": -6.938893903907228e-17,
+              "aKG": -8.326672684688674e-17,
+              "NAA": 2.9048583270276903e-27,
+              "Asp_c": 1.1518563880486e-16,
+              "NAA_c": 5.301314942585123e-16,
+              "aKG_c": -3.858025010572419e-16
+            },
+            "derivatives_nmol_min": {
+              "Asp": -6.938893903907228e-17,
+              "aKG": -8.326672684688674e-17,
+              "NAA": 2.9048583270276903e-27,
+              "Asp_c": 1.1518563880486e-15,
+              "NAA_c": 5.3013149425851225e-15,
+              "aKG_c": -3.858025010572419e-15
+            },
+            "native_rates_of_change": [
+              -6.938893903907228e-17,
+              -8.326672684688674e-17,
+              2.9048583270276903e-27,
+              1.1518563880486e-15,
+              5.3013149425851225e-15,
+              -3.858025010572419e-15
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1.0000000000000001e-11,
+            "residual": 5.301314942585123e-16,
+            "scaled_residual": 8.274088530491343e-16,
+            "minimum_concentration": -2.9048583270276904e-25,
+            "amount_balance_error": 0.0,
+            "observables": {
+              "B_Asp": -6.938893903907228e-17,
+              "B_aKG": -8.326672684688674e-17,
+              "B_NAA": 2.9048583270276903e-27,
+              "B_Asp_c": 1.1518563880486e-15,
+              "B_aKG_c": -3.858025010572419e-15,
+              "B_NAA_c": 5.3013149425851225e-15,
+              "B_Asp_total": 1.0824674490095276e-15,
+              "B_aKG_total": -3.941291737419306e-15,
+              "B_NAA_total": 5.301314942588027e-15,
+              "d_Asp": -6.938893903907228e-17,
+              "d_aKG": -8.326672684688674e-17,
+              "d_NAA": 2.9048583270276903e-27,
+              "d_Asp_c": 1.1518563880486e-16,
+              "d_aKG_c": -3.858025010572419e-16,
+              "d_NAA_c": 5.301314942585123e-16,
+              "Q_over_Keq": 0.962700759327864,
+              "Q_c_over_Keq": 0.9806634495884811,
+              "J_ASPNAT_total": 0.22203917171295287,
+              "NAA_amount_total": 44.40783434258951,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 2.6260929523418803,
+              "C_boundary_out": 2.6260929523418644,
+              "C_inventory_rate": 1.6431300764469747e-14,
+              "C_ledger_residual": -4.440892098674933e-16,
+              "C2_ASPNAT_gross": 0.44407834342590574,
+              "C4_ASPNAT_gross": 0.8881566868518115,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": true,
+              "scaled_residual": true,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": true,
+            "continuation": {
+              "start_time_min": 10000.0,
+              "duration_min": 2500.0,
+              "common_horizon_min": 12500.0,
+              "method": "freshly reset native CVODE with tenfold tighter tolerances",
+              "state_absolute_drift": 6.1239902038323635e-12,
+              "state_scaled_drift": 1.6417521390042568e-06,
+              "flux_absolute_drift": 3.0619951019161817e-13,
+              "flux_scaled_drift": 1.6829031595063331e-06,
+              "passed": true
+            },
+            "settled_before_continuation": {
+              "time_min": 10000.0,
+              "concentrations": {
+                "Asp": 0.08386294004869177,
+                "aKG": 0.12122303382876812,
+                "NAA": -9.252807704524486e-23,
+                "Asp_c": 0.2040689594434147,
+                "NAA_c": 4.440783434252827,
+                "aKG_c": 3.1716625521768735
+              },
+              "amounts": {
+                "Asp": 0.08386294004869177,
+                "aKG": 0.12122303382876812,
+                "NAA": -9.252807704524486e-23,
+                "Asp_c": 2.0406895944341468,
+                "NAA_c": 44.407834342528275,
+                "aKG_c": 31.716625521768734
+              },
+              "fluxes": {
+                "J_AAT": 0.08386294004869241,
+                "J_ASPNAT": 0.0,
+                "J_export": 0.08386294004869177,
+                "J_aKG_removal": 0.24244606765753624,
+                "J_NAA_export": -9.252807704524486e-25,
+                "J_GOT1": 0.15858312760859053,
+                "J_ASPNAT_c": 0.2220391717129271,
+                "J_aKG_return": 0.1585831276088437,
+                "J_Asp_c_removal": 0.02040689594434147,
+                "J_NAA_clearance": 0.22203917171264137
+              },
+              "derivatives_mM_min": {
+                "Asp": 6.38378239159465e-16,
+                "aKG": -1.3877787807814457e-16,
+                "NAA": 9.252807704524486e-25,
+                "Asp_c": 1.3714723801072637e-15,
+                "NAA_c": 2.8574365096289966e-14,
+                "aKG_c": -2.5315860519015133e-14
+              },
+              "derivatives_nmol_min": {
+                "Asp": 6.38378239159465e-16,
+                "aKG": -1.3877787807814457e-16,
+                "NAA": 9.252807704524486e-25,
+                "Asp_c": 1.3714723801072637e-14,
+                "NAA_c": 2.8574365096289966e-13,
+                "aKG_c": -2.531586051901513e-13
+              },
+              "native_rates_of_change": [
+                6.38378239159465e-16,
+                -1.3877787807814457e-16,
+                9.252807704524486e-25,
+                1.3714723801072637e-14,
+                2.8574365096289966e-13,
+                -2.531586051901513e-13
+              ],
+              "native_rate_of_change_semantics": "amount per minute in floating-species order",
+              "species_volumes": {
+                "Asp": 1.0,
+                "aKG": 1.0,
+                "NAA": 1.0,
+                "Asp_c": 10.0,
+                "NAA_c": 10.0,
+                "aKG_c": 10.0
+              },
+              "residual_floors_mM": {
+                "Asp": 1e-06,
+                "aKG": 1e-06,
+                "NAA": 1e-06,
+                "Asp_c": 1e-06,
+                "NAA_c": 1e-06,
+                "aKG_c": 1e-06
+              },
+              "absolute_tolerance_amount_vector": [
+                1e-13,
+                1e-13,
+                1e-13,
+                1e-12,
+                1e-12,
+                1e-12
+              ],
+              "absolute_tolerance_species_order": [
+                "Asp",
+                "aKG",
+                "NAA",
+                "Asp_c",
+                "NAA_c",
+                "aKG_c"
+              ],
+              "relative_tolerance": 1e-10,
+              "residual": 2.8574365096289966e-14,
+              "scaled_residual": 7.981889656464105e-15,
+              "minimum_concentration": -9.252807704524486e-23,
+              "amount_balance_error": 0.0,
+              "observables": {
+                "B_Asp": 6.38378239159465e-16,
+                "B_aKG": -1.3877787807814457e-16,
+                "B_NAA": 9.252807704524486e-25,
+                "B_Asp_c": 1.3714723801072637e-14,
+                "B_aKG_c": -2.531586051901513e-13,
+                "B_NAA_c": 2.8574365096289966e-13,
+                "B_Asp_total": 1.4353102040232102e-14,
+                "B_aKG_total": -2.5329738306822946e-13,
+                "B_NAA_total": 2.8574365096382494e-13,
+                "d_Asp": 6.38378239159465e-16,
+                "d_aKG": -1.3877787807814457e-16,
+                "d_NAA": 9.252807704524486e-25,
+                "d_Asp_c": 1.3714723801072637e-15,
+                "d_aKG_c": -2.5315860519015133e-14,
+                "d_NAA_c": 2.8574365096289966e-14,
+                "Q_over_Keq": 0.9627007593278895,
+                "Q_c_over_Keq": 0.9806634495884538,
+                "J_ASPNAT_total": 0.2220391717129271,
+                "NAA_amount_total": 44.407834342528275,
+                "g_aKG": 0.05,
+                "Vr_GOT1": 217.90943139257743,
+                "C_boundary_in": 2.6260929523414007,
+                "C_boundary_out": 2.6260929523408953,
+                "C_inventory_rate": 5.053873986027306e-13,
+                "C_ledger_residual": -1.3877793359375746e-17,
+                "C2_ASPNAT_gross": 0.4440783434258542,
+                "C4_ASPNAT_gross": 0.8881566868517085,
+                "aKG_to_OAA_return": 0.0
+              },
+              "checks": {
+                "finite": true,
+                "nonnegative": true,
+                "absolute_residual": true,
+                "scaled_residual": true,
+                "native_amount_balance": true,
+                "positive_compartment_volumes": true
+              },
+              "accepted": true
+            },
+            "first_converged_time_min": 10000.0,
+            "first_numerical_gate": {
+              "attempt": 1,
+              "horizon_min": 10000.0
+            },
+            "plateau_acceptance_horizon_min": 12500.0
+          }
+        }
+      ],
+      "horizon_history": [
+        {
+          "attempt": 1,
+          "horizon_min": 100.0,
+          "residual": 0.009343698170707874,
+          "scaled_residual": 0.010000000000000002,
+          "minimum_concentration": 0.0036787944117224586,
+          "amount_balance_error": 0.0,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 300.0,
+          "residual": 0.0019369179294126044,
+          "scaled_residual": 0.01,
+          "minimum_concentration": 0.000497870684328947,
+          "amount_balance_error": 0.0,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 1000.0,
+          "residual": 8.475650598906426e-05,
+          "scaled_residual": 0.004539996868049158,
+          "minimum_concentration": 4.539996868049157e-07,
+          "amount_balance_error": 1.3877787807814457e-17,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 3000.0,
+          "residual": 8.895238498562997e-09,
+          "scaled_residual": 2.501399250771099e-09,
+          "minimum_concentration": 9.842395646096555e-16,
+          "amount_balance_error": 1.3877787807814457e-17,
+          "accepted": false
+        },
+        {
+          "attempt": 1,
+          "horizon_min": 10000.0,
+          "residual": 2.8574365096289966e-14,
+          "scaled_residual": 7.981889656464105e-15,
+          "minimum_concentration": -9.252807704524486e-23,
+          "amount_balance_error": 0.0,
+          "accepted": true
+        }
+      ],
+      "extension_checks": {
+        "passed": true,
+        "finite_native_observables": true,
+        "maximum_steady_amount_residual_nmol_min_mg": 5.3013149425851225e-15,
+        "maximum_native_amount_identity_error": 0.0,
+        "maximum_native_concentration_identity_error": 0.0,
+        "native_carbon_ledger_error": 4.440892098674933e-16
+      },
+      "native_runner_accepted": true,
+      "full_native_inputs": {
+        "parameters": {
+          "Vf_AAT": 1615.0,
+          "Km_aKG": 0.64,
+          "Km_Asp_AAT": 2.0,
+          "Keq_AAT": 6.6,
+          "Km_Glu": 8.9,
+          "Km_OAA": 0.05,
+          "ASPNAT_m_enabled": 0.0,
+          "Vmax_ASPNAT": 29.0,
+          "Km_Asp_ASPNAT": 0.58,
+          "Km_AcCoA": 0.058,
+          "IC50_NAA": 0.85,
+          "IC50_CoA": 0.42,
+          "g_Asp": 1.0,
+          "k_aKG": 2.0,
+          "k_NAA": 0.01,
+          "k_export": 1.0,
+          "ASPNAT_c_enabled": 1.0,
+          "Vf_GOT1": 500.0,
+          "g_Asp_c_removal": 0.1,
+          "g_aKG_reference": 0.5,
+          "aKG_return_multiplier": 0.1,
+          "k_NAA_c": 0.005
+        },
+        "boundary_concentrations_mM": {
+          "Glu": 10.0,
+          "OAA": 0.00016,
+          "AcCoA": 0.014,
+          "CoASH": 0.026,
+          "Glu_c": 10.0,
+          "OAA_c": 0.01,
+          "AcCoA_c": 0.014000000000000002,
+          "CoASH_c": 0.026000000000000002
+        },
+        "compartment_volumes": {
+          "mito": 1.0,
+          "cyto": 10.0
+        },
+        "initial_concentrations": {
+          "Asp": 0.05,
+          "aKG": 0.05,
+          "NAA": 0.01,
+          "Asp_c": 1.5,
+          "NAA_c": 3.5,
+          "aKG_c": 0.05
+        },
+        "native_assignment_targets": [
+          "Vr_AAT",
+          "g_aKG",
+          "Vr_GOT1",
+          "B_Asp",
+          "B_aKG",
+          "B_NAA",
+          "B_Asp_c",
+          "B_aKG_c",
+          "B_NAA_c",
+          "B_Asp_total",
+          "B_aKG_total",
+          "B_NAA_total",
+          "d_Asp",
+          "d_aKG",
+          "d_NAA",
+          "d_Asp_c",
+          "d_aKG_c",
+          "d_NAA_c",
+          "Q_over_Keq",
+          "Q_c_over_Keq",
+          "J_ASPNAT_total",
+          "NAA_amount_total",
+          "C_boundary_in",
+          "C_boundary_out",
+          "C_inventory_rate",
+          "C_ledger_residual",
+          "C2_ASPNAT_gross",
+          "C4_ASPNAT_gross",
+          "aKG_to_OAA_return"
+        ],
+        "source_sha256": "a86ea46091e07d73489c02581b15cee1c1f7796a3e9aa28e28d30c4ac4d0eb02"
+      }
+    }
+  },
+  "common_horizon_min": 12500.0,
+  "attempts": [
+    {
+      "index": 1,
+      "method": "native CVODE BDF",
+      "config": {
+        "relative_tolerance": 1e-10,
+        "absolute_concentration_tolerance": 1e-13,
+        "maximum_num_steps": 100000,
+        "residual_absolute": 1e-09,
+        "residual_scaled": 1e-07,
+        "nonnegative_tolerance": 1e-12,
+        "balance_tolerance": 1e-09,
+        "horizons": [
+          100.0,
+          300.0,
+          1000.0,
+          3000.0,
+          10000.0,
+          30000.0,
+          100000.0,
+          300000.0,
+          1000000.0,
+          3000000.0,
+          10000000.0
+        ],
+        "continuation_minimum": 1000.0,
+        "continuation_fraction": 0.25,
+        "continuation_absolute": 1e-07,
+        "continuation_relative": 1e-06,
+        "flux_drift_absolute": 1e-09,
+        "flux_drift_relative": 1e-06,
+        "retry_tolerance_factor": 0.1,
+        "maximum_attempts": 2,
+        "nleq2_check": false
+      },
+      "started_utc": "2026-11-22T23:55:11.110112+00:00",
+      "branches": {
+        "off": {
+          "initial": {
+            "time_min": 0.0,
+            "concentrations": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 1.5,
+              "NAA_c": 3.5,
+              "aKG_c": 0.05
+            },
+            "amounts": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 15.0,
+              "NAA_c": 35.0,
+              "aKG_c": 0.5
+            },
+            "fluxes": {
+              "J_AAT": 1.9076237250426198,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.05,
+              "J_aKG_removal": 0.1,
+              "J_NAA_export": 0.0001,
+              "J_GOT1": 27.11583349574587,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.0025000000000000005,
+              "J_Asp_c_removal": 0.15000000000000002,
+              "J_NAA_clearance": 0.17500000000000002
+            },
+            "derivatives_mM_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 2.7015833495745873,
+              "NAA_c": -0.017490000000000002,
+              "aKG_c": 2.711333349574587
+            },
+            "derivatives_nmol_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 27.015833495745873,
+              "NAA_c": -0.17490000000000003,
+              "aKG_c": 27.11333349574587
+            },
+            "native_rates_of_change": [
+              1.8576237250426197,
+              1.8101237250426196,
+              -0.0001,
+              27.015833495745873,
+              -0.17490000000000003,
+              27.11333349574587
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1e-13,
+              1e-13,
+              1e-13,
+              1e-12,
+              1e-12,
+              1e-12
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1e-10,
+            "residual": 2.711333349574587,
+            "scaled_residual": 54.22666699149173,
+            "minimum_concentration": 0.01,
+            "amount_balance_error": 2.220446049250313e-16,
+            "observables": {
+              "B_Asp": 1.8576237250426197,
+              "B_aKG": 1.8101237250426196,
+              "B_NAA": -0.0001,
+              "B_Asp_c": 27.015833495745873,
+              "B_aKG_c": 27.11333349574587,
+              "B_NAA_c": -0.17490000000000003,
+              "B_Asp_total": 28.87345722078849,
+              "B_aKG_total": 28.92345722078849,
+              "B_NAA_total": -0.17500000000000002,
+              "d_Asp": 1.8576237250426197,
+              "d_aKG": 1.8101237250426196,
+              "d_NAA": -0.0001,
+              "d_Asp_c": 2.7015833495745873,
+              "d_aKG_c": 2.711333349574587,
+              "d_NAA_c": -0.017490000000000002,
+              "Q_over_Keq": 0.23674242424242425,
+              "Q_c_over_Keq": 0.11363636363636365,
+              "J_ASPNAT_total": 0.0,
+              "NAA_amount_total": 35.01,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 261.21111498709644,
+              "C_boundary_out": 2.1500000000000004,
+              "C_inventory_rate": 259.0611149870964,
+              "C_ledger_residual": 5.684341886080802e-14,
+              "C2_ASPNAT_gross": 0.0,
+              "C4_ASPNAT_gross": 0.0,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": false,
+              "scaled_residual": false,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": false
+          },
+          "horizons": [
+            {
+              "attempt": 1,
+              "horizon_min": 100.0,
+              "residual": 0.01061299426262769,
+              "scaled_residual": 0.01,
+              "minimum_concentration": 0.003678794413669685,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 300.0,
+              "residual": 0.0039060133629916075,
+              "scaled_residual": 0.01,
+              "minimum_concentration": 0.0004978706854940155,
+              "amount_balance_error": 1.0408340855860843e-17,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 1000.0,
+              "residual": 0.00011798054449407795,
+              "scaled_residual": 0.004999980759637234,
+              "minimum_concentration": 4.5399944212275736e-07,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 3000.0,
+              "residual": 5.3563523890108054e-09,
+              "scaled_residual": 0.004999999999126459,
+              "minimum_concentration": 9.357983931606227e-16,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 10000.0,
+              "residual": 9.575673587391975e-16,
+              "scaled_residual": 1.6996917476166492e-10,
+              "minimum_concentration": -1.0538770675491015e-24,
+              "amount_balance_error": 0.0,
+              "accepted": true
+            }
+          ],
+          "endpoint": {
+            "time_min": 12500.0,
+            "concentrations": {
+              "Asp": 0.1308498079825324,
+              "aKG": 0.07623537911325431,
+              "NAA": -3.4377554231703373e-28,
+              "Asp_c": 1.5247075822650864,
+              "NAA_c": -2.422727907378048e-16,
+              "aKG_c": 0.43241900487952456
+            },
+            "amounts": {
+              "Asp": 0.1308498079825324,
+              "aKG": 0.07623537911325431,
+              "NAA": -3.4377554231703373e-28,
+              "Asp_c": 15.247075822650864,
+              "NAA_c": -2.4227279073780482e-15,
+              "aKG_c": 4.324190048795246
+            },
+            "fluxes": {
+              "J_AAT": 0.13084980798253246,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.1308498079825324,
+              "J_aKG_removal": 0.15247075822650863,
+              "J_NAA_export": -3.4377554231703375e-30,
+              "J_GOT1": 0.021620950243977897,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.021620950243976228,
+              "J_Asp_c_removal": 0.15247075822650866,
+              "J_NAA_clearance": -1.2113639536890242e-17
+            },
+            "derivatives_mM_min": {
+              "Asp": 5.551115123125783e-17,
+              "aKG": 5.551115123125783e-17,
+              "NAA": 3.4377554231703375e-30,
+              "Asp_c": 1.637578961322106e-16,
+              "NAA_c": 1.2113639536886805e-18,
+              "aKG_c": 1.6688039838896885e-16
+            },
+            "derivatives_nmol_min": {
+              "Asp": 5.551115123125783e-17,
+              "aKG": 5.551115123125783e-17,
+              "NAA": 3.4377554231703375e-30,
+              "Asp_c": 1.6375789613221059e-15,
+              "NAA_c": 1.2113639536886805e-17,
+              "aKG_c": 1.6688039838896884e-15
+            },
+            "native_rates_of_change": [
+              5.551115123125783e-17,
+              5.551115123125783e-17,
+              3.4377554231703375e-30,
+              1.6375789613221059e-15,
+              1.2113639536886805e-17,
+              1.6688039838896884e-15
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1.0000000000000001e-11,
+            "residual": 1.6688039838896885e-16,
+            "scaled_residual": 1.2113639536886805e-12,
+            "minimum_concentration": -2.422727907378048e-16,
+            "amount_balance_error": 0.0,
+            "observables": {
+              "B_Asp": 5.551115123125783e-17,
+              "B_aKG": 5.551115123125783e-17,
+              "B_NAA": 3.4377554231703375e-30,
+              "B_Asp_c": 1.6375789613221059e-15,
+              "B_aKG_c": 1.6688039838896884e-15,
+              "B_NAA_c": 1.2113639536886805e-17,
+              "B_Asp_total": 1.6930901125533637e-15,
+              "B_aKG_total": 1.7243151351209463e-15,
+              "B_NAA_total": 1.2113639536890242e-17,
+              "d_Asp": 5.551115123125783e-17,
+              "d_aKG": 5.551115123125783e-17,
+              "d_NAA": 3.4377554231703375e-30,
+              "d_Asp_c": 1.637578961322106e-16,
+              "d_aKG_c": 1.6688039838896885e-16,
+              "d_NAA_c": 1.2113639536886805e-18,
+              "Q_over_Keq": 0.9446387043981901,
+              "Q_c_over_Keq": 0.9989583870535371,
+              "J_ASPNAT_total": 0.0,
+              "NAA_amount_total": -2.422727907378392e-15,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 1.3722368240385932,
+              "C_boundary_out": 1.3722368240385778,
+              "C_inventory_rate": 1.5466617963039528e-14,
+              "C_ledger_residual": -1.4554022321236738e-16,
+              "C2_ASPNAT_gross": 0.0,
+              "C4_ASPNAT_gross": 0.0,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": true,
+              "scaled_residual": true,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": true,
+            "continuation": {
+              "start_time_min": 10000.0,
+              "duration_min": 2500.0,
+              "common_horizon_min": 12500.0,
+              "method": "freshly reset native CVODE with tenfold tighter tolerances",
+              "state_absolute_drift": 3.423610774286001e-14,
+              "state_scaled_drift": 3.4236107742848373e-07,
+              "flux_absolute_drift": 7.879114027886658e-15,
+              "flux_scaled_drift": 1.711805387140091e-06,
+              "passed": true
+            },
+            "settled_before_continuation": {
+              "time_min": 10000.0,
+              "concentrations": {
+                "Asp": 0.13084980798253237,
+                "aKG": 0.07623537911325431,
+                "NAA": -1.0538770675491015e-24,
+                "Asp_c": 1.5247075822650857,
+                "NAA_c": 3.399383495212221e-14,
+                "aKG_c": 0.43241900487952456
+              },
+              "amounts": {
+                "Asp": 0.13084980798253237,
+                "aKG": 0.07623537911325431,
+                "NAA": -1.0538770675491015e-24,
+                "Asp_c": 15.247075822650856,
+                "NAA_c": 3.399383495212221e-13,
+                "aKG_c": 4.324190048795246
+              },
+              "fluxes": {
+                "J_AAT": 0.13084980798253285,
+                "J_ASPNAT": 0.0,
+                "J_export": 0.13084980798253237,
+                "J_aKG_removal": 0.15247075822650863,
+                "J_NAA_export": -1.0538770675491015e-26,
+                "J_GOT1": 0.021620950243985776,
+                "J_ASPNAT_c": 0.0,
+                "J_aKG_return": 0.021620950243976228,
+                "J_Asp_c_removal": 0.15247075822650857,
+                "J_NAA_clearance": 1.6996917476061104e-15
+              },
+              "derivatives_mM_min": {
+                "Asp": 4.718447854656915e-16,
+                "aKG": 4.440892098500626e-16,
+                "NAA": 1.0538770675491015e-26,
+                "Asp_c": 9.575673587391975e-16,
+                "NAA_c": -1.699691747616649e-16,
+                "aKG_c": 9.547918011776346e-16
+              },
+              "derivatives_nmol_min": {
+                "Asp": 4.718447854656915e-16,
+                "aKG": 4.440892098500626e-16,
+                "NAA": 1.0538770675491015e-26,
+                "Asp_c": 9.575673587391975e-15,
+                "NAA_c": -1.6996917476166492e-15,
+                "aKG_c": 9.547918011776346e-15
+              },
+              "native_rates_of_change": [
+                4.718447854656915e-16,
+                4.440892098500626e-16,
+                1.0538770675491015e-26,
+                9.575673587391975e-15,
+                -1.6996917476166492e-15,
+                9.547918011776346e-15
+              ],
+              "native_rate_of_change_semantics": "amount per minute in floating-species order",
+              "species_volumes": {
+                "Asp": 1.0,
+                "aKG": 1.0,
+                "NAA": 1.0,
+                "Asp_c": 10.0,
+                "NAA_c": 10.0,
+                "aKG_c": 10.0
+              },
+              "residual_floors_mM": {
+                "Asp": 1e-06,
+                "aKG": 1e-06,
+                "NAA": 1e-06,
+                "Asp_c": 1e-06,
+                "NAA_c": 1e-06,
+                "aKG_c": 1e-06
+              },
+              "absolute_tolerance_amount_vector": [
+                1e-13,
+                1e-13,
+                1e-13,
+                1e-12,
+                1e-12,
+                1e-12
+              ],
+              "absolute_tolerance_species_order": [
+                "Asp",
+                "aKG",
+                "NAA",
+                "Asp_c",
+                "NAA_c",
+                "aKG_c"
+              ],
+              "relative_tolerance": 1e-10,
+              "residual": 9.575673587391975e-16,
+              "scaled_residual": 1.6996917476166492e-10,
+              "minimum_concentration": -1.0538770675491015e-24,
+              "amount_balance_error": 0.0,
+              "observables": {
+                "B_Asp": 4.718447854656915e-16,
+                "B_aKG": 4.440892098500626e-16,
+                "B_NAA": 1.0538770675491015e-26,
+                "B_Asp_c": 9.575673587391975e-15,
+                "B_aKG_c": 9.547918011776346e-15,
+                "B_NAA_c": -1.6996917476166492e-15,
+                "B_Asp_total": 1.0047518372857667e-14,
+                "B_aKG_total": 9.992007221626409e-15,
+                "B_NAA_total": -1.6996917476061104e-15,
+                "d_Asp": 4.718447854656915e-16,
+                "d_aKG": 4.440892098500626e-16,
+                "d_NAA": 1.0538770675491015e-26,
+                "d_Asp_c": 9.575673587391975e-16,
+                "d_aKG_c": 9.547918011776346e-16,
+                "d_NAA_c": -1.699691747616649e-16,
+                "Q_over_Keq": 0.9446387043981898,
+                "Q_c_over_Keq": 0.9989583870535366,
+                "J_ASPNAT_total": 0.0,
+                "NAA_amount_total": 3.399383495201682e-13,
+                "g_aKG": 0.05,
+                "Vr_GOT1": 217.90943139257743,
+                "C_boundary_in": 1.3722368240386675,
+                "C_boundary_out": 1.3722368240385876,
+                "C_inventory_rate": 7.995195911392605e-14,
+                "C_ledger_residual": -1.590134091478113e-17,
+                "C2_ASPNAT_gross": 0.0,
+                "C4_ASPNAT_gross": 0.0,
+                "aKG_to_OAA_return": 0.0
+              },
+              "checks": {
+                "finite": true,
+                "nonnegative": true,
+                "absolute_residual": true,
+                "scaled_residual": true,
+                "native_amount_balance": true,
+                "positive_compartment_volumes": true
+              },
+              "accepted": true
+            },
+            "first_converged_time_min": 10000.0,
+            "first_numerical_gate": {
+              "attempt": 1,
+              "horizon_min": 10000.0
+            },
+            "plateau_acceptance_horizon_min": 12500.0
+          }
+        },
+        "matrix": {
+          "initial": {
+            "time_min": 0.0,
+            "concentrations": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 1.5,
+              "NAA_c": 3.5,
+              "aKG_c": 0.05
+            },
+            "amounts": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 15.0,
+              "NAA_c": 35.0,
+              "aKG_c": 0.5
+            },
+            "fluxes": {
+              "J_AAT": 1.9076237250426198,
+              "J_ASPNAT": 0.4165411370281534,
+              "J_export": 0.05,
+              "J_aKG_removal": 0.1,
+              "J_NAA_export": 0.0001,
+              "J_GOT1": 27.11583349574587,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.0025000000000000005,
+              "J_Asp_c_removal": 0.15000000000000002,
+              "J_NAA_clearance": 0.17500000000000002
+            },
+            "derivatives_mM_min": {
+              "Asp": 1.4410825880144664,
+              "aKG": 1.8101237250426196,
+              "NAA": 0.4164411370281534,
+              "Asp_c": 2.7015833495745873,
+              "NAA_c": -0.017490000000000002,
+              "aKG_c": 2.711333349574587
+            },
+            "derivatives_nmol_min": {
+              "Asp": 1.4410825880144664,
+              "aKG": 1.8101237250426196,
+              "NAA": 0.4164411370281534,
+              "Asp_c": 27.015833495745873,
+              "NAA_c": -0.17490000000000003,
+              "aKG_c": 27.11333349574587
+            },
+            "native_rates_of_change": [
+              1.4410825880144664,
+              1.8101237250426196,
+              0.4164411370281534,
+              27.015833495745873,
+              -0.17490000000000003,
+              27.11333349574587
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1e-13,
+              1e-13,
+              1e-13,
+              1e-12,
+              1e-12,
+              1e-12
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1e-10,
+            "residual": 2.711333349574587,
+            "scaled_residual": 54.22666699149173,
+            "minimum_concentration": 0.01,
+            "amount_balance_error": 2.220446049250313e-16,
+            "observables": {
+              "B_Asp": 1.4410825880144664,
+              "B_aKG": 1.8101237250426196,
+              "B_NAA": 0.4164411370281534,
+              "B_Asp_c": 27.015833495745873,
+              "B_aKG_c": 27.11333349574587,
+              "B_NAA_c": -0.17490000000000003,
+              "B_Asp_total": 28.45691608376034,
+              "B_aKG_total": 28.92345722078849,
+              "B_NAA_total": 0.24154113702815336,
+              "d_Asp": 1.4410825880144664,
+              "d_aKG": 1.8101237250426196,
+              "d_NAA": 0.4164411370281534,
+              "d_Asp_c": 2.7015833495745873,
+              "d_aKG_c": 2.711333349574587,
+              "d_NAA_c": -0.017490000000000002,
+              "Q_over_Keq": 0.23674242424242425,
+              "Q_c_over_Keq": 0.11363636363636365,
+              "J_ASPNAT_total": 0.4165411370281534,
+              "NAA_amount_total": 35.01,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 262.04419726115276,
+              "C_boundary_out": 2.1500000000000004,
+              "C_inventory_rate": 259.8941972611527,
+              "C_ledger_residual": 5.684341886080802e-14,
+              "C2_ASPNAT_gross": 0.8330822740563067,
+              "C4_ASPNAT_gross": 1.6661645481126135,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": false,
+              "scaled_residual": false,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": false
+          },
+          "horizons": [
+            {
+              "attempt": 1,
+              "horizon_min": 100.0,
+              "residual": 0.016488881865678567,
+              "scaled_residual": 0.0024388312365005113,
+              "minimum_concentration": 0.09583990605730672,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 300.0,
+              "residual": 0.0017313386620019093,
+              "scaled_residual": 0.0009250242917230195,
+              "minimum_concentration": 0.09755778877243189,
+              "amount_balance_error": 6.938893903907228e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 1000.0,
+              "residual": 5.195362541084575e-05,
+              "scaled_residual": 3.37577589413038e-05,
+              "minimum_concentration": 0.0974246792345866,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 3000.0,
+              "residual": 2.3654860417665625e-09,
+              "scaled_residual": 1.547471634181877e-09,
+              "minimum_concentration": 0.0974239336831391,
+              "amount_balance_error": 3.469446951953614e-18,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 10000.0,
+              "residual": 6.041001032741633e-15,
+              "scaled_residual": 3.9519491844002125e-15,
+              "minimum_concentration": 0.09742393368306011,
+              "amount_balance_error": 0.0,
+              "accepted": true
+            }
+          ],
+          "endpoint": {
+            "time_min": 12500.0,
+            "concentrations": {
+              "Asp": 0.09742393368306011,
+              "aKG": 0.10021605352349715,
+              "NAA": 7.643065169692588,
+              "Asp_c": 1.2400145535006841,
+              "NAA_c": 1.5286130339385617,
+              "aKG_c": 0.5315504333401655
+            },
+            "amounts": {
+              "Asp": 0.09742393368306011,
+              "aKG": 0.10021605352349715,
+              "NAA": 7.643065169692588,
+              "Asp_c": 12.40014553500684,
+              "NAA_c": 15.286130339385618,
+              "aKG_c": 5.315504333401655
+            },
+            "fluxes": {
+              "J_AAT": 0.17385458537998627,
+              "J_ASPNAT": 0.07643065169692587,
+              "J_export": 0.09742393368306011,
+              "J_aKG_removal": 0.2004321070469943,
+              "J_NAA_export": 0.07643065169692588,
+              "J_GOT1": 0.026577521667009742,
+              "J_ASPNAT_c": 0.0,
+              "J_aKG_return": 0.026577521667008275,
+              "J_Asp_c_removal": 0.12400145535006842,
+              "J_NAA_clearance": 0.07643065169692809
+            },
+            "derivatives_mM_min": {
+              "Asp": 2.914335439641036e-16,
+              "aKG": 2.498001805406602e-16,
+              "NAA": -1.3877787807814457e-17,
+              "Asp_c": 1.4432899320127036e-16,
+              "NAA_c": -2.2065682614424987e-16,
+              "aKG_c": 1.4675760606763787e-16
+            },
+            "derivatives_nmol_min": {
+              "Asp": 2.914335439641036e-16,
+              "aKG": 2.498001805406602e-16,
+              "NAA": -1.3877787807814457e-17,
+              "Asp_c": 1.4432899320127035e-15,
+              "NAA_c": -2.2065682614424986e-15,
+              "aKG_c": 1.4675760606763788e-15
+            },
+            "native_rates_of_change": [
+              2.914335439641036e-16,
+              2.498001805406602e-16,
+              -1.3877787807814457e-17,
+              1.4432899320127035e-15,
+              -2.2065682614424986e-15,
+              1.4675760606763788e-15
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1.0000000000000001e-11,
+            "residual": 2.914335439641036e-16,
+            "scaled_residual": 2.991395778702554e-15,
+            "minimum_concentration": 0.09742393368306011,
+            "amount_balance_error": 0.0,
+            "observables": {
+              "B_Asp": 2.914335439641036e-16,
+              "B_aKG": 2.498001805406602e-16,
+              "B_NAA": -1.3877787807814457e-17,
+              "B_Asp_c": 1.4432899320127035e-15,
+              "B_aKG_c": 1.4675760606763788e-15,
+              "B_NAA_c": -2.2065682614424986e-15,
+              "B_Asp_total": 1.734723475976807e-15,
+              "B_aKG_total": 1.717376241217039e-15,
+              "B_NAA_total": -2.220446049250313e-15,
+              "d_Asp": 2.914335439641036e-16,
+              "d_aKG": 2.498001805406602e-16,
+              "d_NAA": -1.3877787807814457e-17,
+              "d_Asp_c": 1.4432899320127036e-16,
+              "d_aKG_c": 1.4675760606763787e-16,
+              "d_NAA_c": -2.2065682614424987e-16,
+              "Q_over_Keq": 0.9245683856487867,
+              "Q_c_over_Keq": 0.9986822322142431,
+              "J_ASPNAT_total": 0.07643065169692587,
+              "NAA_amount_total": 22.929195509078205,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 1.956750266816816,
+              "C_boundary_out": 1.9567502668168135,
+              "C_inventory_rate": 2.203098814490545e-15,
+              "C_ledger_residual": 2.393918396847994e-16,
+              "C2_ASPNAT_gross": 0.15286130339385173,
+              "C4_ASPNAT_gross": 0.30572260678770347,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": true,
+              "scaled_residual": true,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": true,
+            "continuation": {
+              "start_time_min": 10000.0,
+              "duration_min": 2500.0,
+              "common_horizon_min": 12500.0,
+              "method": "freshly reset native CVODE with tenfold tighter tolerances",
+              "state_absolute_drift": 1.1639578190170141e-12,
+              "state_scaled_drift": 7.146926831362273e-07,
+              "flux_absolute_drift": 5.820344206597383e-14,
+              "flux_scaled_drift": 7.516847758655659e-07,
+              "passed": true
+            },
+            "settled_before_continuation": {
+              "time_min": 10000.0,
+              "concentrations": {
+                "Asp": 0.09742393368306011,
+                "aKG": 0.10021605352349715,
+                "NAA": 7.643065169692588,
+                "Asp_c": 1.240014553500684,
+                "NAA_c": 1.5286130339397257,
+                "aKG_c": 0.5315504333401655
+              },
+              "amounts": {
+                "Asp": 0.09742393368306011,
+                "aKG": 0.10021605352349715,
+                "NAA": 7.643065169692588,
+                "Asp_c": 12.400145535006839,
+                "NAA_c": 15.286130339397257,
+                "aKG_c": 5.315504333401655
+              },
+              "fluxes": {
+                "J_AAT": 0.17385458537998627,
+                "J_ASPNAT": 0.07643065169692587,
+                "J_export": 0.09742393368306011,
+                "J_aKG_removal": 0.2004321070469943,
+                "J_NAA_export": 0.07643065169692588,
+                "J_GOT1": 0.026577521667014846,
+                "J_ASPNAT_c": 0.0,
+                "J_aKG_return": 0.026577521667008275,
+                "J_Asp_c_removal": 0.1240014553500684,
+                "J_NAA_clearance": 0.07643065169698629
+              },
+              "derivatives_mM_min": {
+                "Asp": 2.914335439641036e-16,
+                "aKG": 2.498001805406602e-16,
+                "NAA": -1.3877787807814457e-17,
+                "Asp_c": 6.550315845288424e-16,
+                "NAA_c": -6.041001032741633e-15,
+                "aKG_c": 6.571132527000145e-16
+              },
+              "derivatives_nmol_min": {
+                "Asp": 2.914335439641036e-16,
+                "aKG": 2.498001805406602e-16,
+                "NAA": -1.3877787807814457e-17,
+                "Asp_c": 6.5503158452884236e-15,
+                "NAA_c": -6.041001032741633e-14,
+                "aKG_c": 6.571132527000145e-15
+              },
+              "native_rates_of_change": [
+                2.914335439641036e-16,
+                2.498001805406602e-16,
+                -1.3877787807814457e-17,
+                6.5503158452884236e-15,
+                -6.041001032741633e-14,
+                6.571132527000145e-15
+              ],
+              "native_rate_of_change_semantics": "amount per minute in floating-species order",
+              "species_volumes": {
+                "Asp": 1.0,
+                "aKG": 1.0,
+                "NAA": 1.0,
+                "Asp_c": 10.0,
+                "NAA_c": 10.0,
+                "aKG_c": 10.0
+              },
+              "residual_floors_mM": {
+                "Asp": 1e-06,
+                "aKG": 1e-06,
+                "NAA": 1e-06,
+                "Asp_c": 1e-06,
+                "NAA_c": 1e-06,
+                "aKG_c": 1e-06
+              },
+              "absolute_tolerance_amount_vector": [
+                1e-13,
+                1e-13,
+                1e-13,
+                1e-12,
+                1e-12,
+                1e-12
+              ],
+              "absolute_tolerance_species_order": [
+                "Asp",
+                "aKG",
+                "NAA",
+                "Asp_c",
+                "NAA_c",
+                "aKG_c"
+              ],
+              "relative_tolerance": 1e-10,
+              "residual": 6.041001032741633e-15,
+              "scaled_residual": 3.9519491844002125e-15,
+              "minimum_concentration": 0.09742393368306011,
+              "amount_balance_error": 0.0,
+              "observables": {
+                "B_Asp": 2.914335439641036e-16,
+                "B_aKG": 2.498001805406602e-16,
+                "B_NAA": -1.3877787807814457e-17,
+                "B_Asp_c": 6.5503158452884236e-15,
+                "B_aKG_c": 6.571132527000145e-15,
+                "B_NAA_c": -6.041001032741633e-14,
+                "B_Asp_total": 6.841749389252527e-15,
+                "B_aKG_total": 6.8209327075408055e-15,
+                "B_NAA_total": -6.042388811522414e-14,
+                "d_Asp": 2.914335439641036e-16,
+                "d_aKG": 2.498001805406602e-16,
+                "d_NAA": -1.3877787807814457e-17,
+                "d_Asp_c": 6.550315845288424e-16,
+                "d_aKG_c": 6.571132527000145e-16,
+                "d_NAA_c": -6.041001032741633e-15,
+                "Q_over_Keq": 0.9245683856487867,
+                "Q_c_over_Keq": 0.998682232214243,
+                "J_ASPNAT_total": 0.07643065169692587,
+                "NAA_amount_total": 22.929195509089844,
+                "g_aKG": 0.05,
+                "Vr_GOT1": 217.90943139257743,
+                "C_boundary_in": 1.956750266816862,
+                "C_boundary_out": 1.9567502668171628,
+                "C_inventory_rate": -3.0107166759663073e-13,
+                "C_ledger_residual": 2.0122792321330962e-16,
+                "C2_ASPNAT_gross": 0.15286130339385173,
+                "C4_ASPNAT_gross": 0.30572260678770347,
+                "aKG_to_OAA_return": 0.0
+              },
+              "checks": {
+                "finite": true,
+                "nonnegative": true,
+                "absolute_residual": true,
+                "scaled_residual": true,
+                "native_amount_balance": true,
+                "positive_compartment_volumes": true
+              },
+              "accepted": true
+            },
+            "first_converged_time_min": 10000.0,
+            "first_numerical_gate": {
+              "attempt": 1,
+              "horizon_min": 10000.0
+            },
+            "plateau_acceptance_horizon_min": 12500.0
+          }
+        },
+        "external": {
+          "initial": {
+            "time_min": 0.0,
+            "concentrations": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 1.5,
+              "NAA_c": 3.5,
+              "aKG_c": 0.05
+            },
+            "amounts": {
+              "Asp": 0.05,
+              "aKG": 0.05,
+              "NAA": 0.01,
+              "Asp_c": 15.0,
+              "NAA_c": 35.0,
+              "aKG_c": 0.5
+            },
+            "fluxes": {
+              "J_AAT": 1.9076237250426198,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.05,
+              "J_aKG_removal": 0.1,
+              "J_NAA_export": 0.0001,
+              "J_GOT1": 27.11583349574587,
+              "J_ASPNAT_c": 0.7482824537196733,
+              "J_aKG_return": 0.0025000000000000005,
+              "J_Asp_c_removal": 0.15000000000000002,
+              "J_NAA_clearance": 0.17500000000000002
+            },
+            "derivatives_mM_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 2.62675510420262,
+              "NAA_c": 0.05733824537196732,
+              "aKG_c": 2.711333349574587
+            },
+            "derivatives_nmol_min": {
+              "Asp": 1.8576237250426197,
+              "aKG": 1.8101237250426196,
+              "NAA": -0.0001,
+              "Asp_c": 26.2675510420262,
+              "NAA_c": 0.5733824537196732,
+              "aKG_c": 27.11333349574587
+            },
+            "native_rates_of_change": [
+              1.8576237250426197,
+              1.8101237250426196,
+              -0.0001,
+              26.2675510420262,
+              0.5733824537196732,
+              27.11333349574587
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1e-13,
+              1e-13,
+              1e-13,
+              1e-12,
+              1e-12,
+              1e-12
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1e-10,
+            "residual": 2.711333349574587,
+            "scaled_residual": 54.22666699149173,
+            "minimum_concentration": 0.01,
+            "amount_balance_error": 2.220446049250313e-16,
+            "observables": {
+              "B_Asp": 1.8576237250426197,
+              "B_aKG": 1.8101237250426196,
+              "B_NAA": -0.0001,
+              "B_Asp_c": 26.2675510420262,
+              "B_aKG_c": 27.11333349574587,
+              "B_NAA_c": 0.5733824537196732,
+              "B_Asp_total": 28.125174767068817,
+              "B_aKG_total": 28.92345722078849,
+              "B_NAA_total": 0.5732824537196732,
+              "d_Asp": 1.8576237250426197,
+              "d_aKG": 1.8101237250426196,
+              "d_NAA": -0.0001,
+              "d_Asp_c": 2.62675510420262,
+              "d_aKG_c": 2.711333349574587,
+              "d_NAA_c": 0.05733824537196732,
+              "Q_over_Keq": 0.23674242424242425,
+              "Q_c_over_Keq": 0.11363636363636365,
+              "J_ASPNAT_total": 0.7482824537196733,
+              "NAA_amount_total": 35.01,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 262.7076798945358,
+              "C_boundary_out": 2.1500000000000004,
+              "C_inventory_rate": 260.55767989453574,
+              "C_ledger_residual": 5.684341886080802e-14,
+              "C2_ASPNAT_gross": 1.4965649074393466,
+              "C4_ASPNAT_gross": 2.993129814878693,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": false,
+              "scaled_residual": false,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": false
+          },
+          "horizons": [
+            {
+              "attempt": 1,
+              "horizon_min": 100.0,
+              "residual": 0.009343698170707874,
+              "scaled_residual": 0.010000000000000002,
+              "minimum_concentration": 0.0036787944117224586,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 300.0,
+              "residual": 0.0019369179294126044,
+              "scaled_residual": 0.01,
+              "minimum_concentration": 0.000497870684328947,
+              "amount_balance_error": 0.0,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 1000.0,
+              "residual": 8.475650598906426e-05,
+              "scaled_residual": 0.004539996868049158,
+              "minimum_concentration": 4.539996868049157e-07,
+              "amount_balance_error": 1.3877787807814457e-17,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 3000.0,
+              "residual": 8.895238498562997e-09,
+              "scaled_residual": 2.501399250771099e-09,
+              "minimum_concentration": 9.842395646096555e-16,
+              "amount_balance_error": 1.3877787807814457e-17,
+              "accepted": false
+            },
+            {
+              "attempt": 1,
+              "horizon_min": 10000.0,
+              "residual": 2.8574365096289966e-14,
+              "scaled_residual": 7.981889656464105e-15,
+              "minimum_concentration": -9.252807704524486e-23,
+              "amount_balance_error": 0.0,
+              "accepted": true
+            }
+          ],
+          "endpoint": {
+            "time_min": 12500.0,
+            "concentrations": {
+              "Asp": 0.08386294004875934,
+              "aKG": 0.12122303382866724,
+              "NAA": -2.9048583270276904e-25,
+              "Asp_c": 0.20406895944376596,
+              "NAA_c": 4.440783434258951,
+              "aKG_c": 3.1716625521715023
+            },
+            "amounts": {
+              "Asp": 0.08386294004875934,
+              "aKG": 0.12122303382866724,
+              "NAA": -2.9048583270276904e-25,
+              "Asp_c": 2.0406895944376595,
+              "NAA_c": 44.40783434258951,
+              "aKG_c": 31.716625521715024
+            },
+            "fluxes": {
+              "J_AAT": 0.08386294004875927,
+              "J_ASPNAT": 0.0,
+              "J_export": 0.08386294004875934,
+              "J_aKG_removal": 0.24244606765733448,
+              "J_NAA_export": -2.9048583270276903e-27,
+              "J_GOT1": 0.15858312760857127,
+              "J_ASPNAT_c": 0.22203917171295287,
+              "J_aKG_return": 0.15858312760857513,
+              "J_Asp_c_removal": 0.0204068959443766,
+              "J_NAA_clearance": 0.22203917171294757
+            },
+            "derivatives_mM_min": {
+              "Asp": -6.938893903907228e-17,
+              "aKG": -8.326672684688674e-17,
+              "NAA": 2.9048583270276903e-27,
+              "Asp_c": 1.1518563880486e-16,
+              "NAA_c": 5.301314942585123e-16,
+              "aKG_c": -3.858025010572419e-16
+            },
+            "derivatives_nmol_min": {
+              "Asp": -6.938893903907228e-17,
+              "aKG": -8.326672684688674e-17,
+              "NAA": 2.9048583270276903e-27,
+              "Asp_c": 1.1518563880486e-15,
+              "NAA_c": 5.3013149425851225e-15,
+              "aKG_c": -3.858025010572419e-15
+            },
+            "native_rates_of_change": [
+              -6.938893903907228e-17,
+              -8.326672684688674e-17,
+              2.9048583270276903e-27,
+              1.1518563880486e-15,
+              5.3013149425851225e-15,
+              -3.858025010572419e-15
+            ],
+            "native_rate_of_change_semantics": "amount per minute in floating-species order",
+            "species_volumes": {
+              "Asp": 1.0,
+              "aKG": 1.0,
+              "NAA": 1.0,
+              "Asp_c": 10.0,
+              "NAA_c": 10.0,
+              "aKG_c": 10.0
+            },
+            "residual_floors_mM": {
+              "Asp": 1e-06,
+              "aKG": 1e-06,
+              "NAA": 1e-06,
+              "Asp_c": 1e-06,
+              "NAA_c": 1e-06,
+              "aKG_c": 1e-06
+            },
+            "absolute_tolerance_amount_vector": [
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-14,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13,
+              1.0000000000000002e-13
+            ],
+            "absolute_tolerance_species_order": [
+              "Asp",
+              "aKG",
+              "NAA",
+              "Asp_c",
+              "NAA_c",
+              "aKG_c"
+            ],
+            "relative_tolerance": 1.0000000000000001e-11,
+            "residual": 5.301314942585123e-16,
+            "scaled_residual": 8.274088530491343e-16,
+            "minimum_concentration": -2.9048583270276904e-25,
+            "amount_balance_error": 0.0,
+            "observables": {
+              "B_Asp": -6.938893903907228e-17,
+              "B_aKG": -8.326672684688674e-17,
+              "B_NAA": 2.9048583270276903e-27,
+              "B_Asp_c": 1.1518563880486e-15,
+              "B_aKG_c": -3.858025010572419e-15,
+              "B_NAA_c": 5.3013149425851225e-15,
+              "B_Asp_total": 1.0824674490095276e-15,
+              "B_aKG_total": -3.941291737419306e-15,
+              "B_NAA_total": 5.301314942588027e-15,
+              "d_Asp": -6.938893903907228e-17,
+              "d_aKG": -8.326672684688674e-17,
+              "d_NAA": 2.9048583270276903e-27,
+              "d_Asp_c": 1.1518563880486e-16,
+              "d_aKG_c": -3.858025010572419e-16,
+              "d_NAA_c": 5.301314942585123e-16,
+              "Q_over_Keq": 0.962700759327864,
+              "Q_c_over_Keq": 0.9806634495884811,
+              "J_ASPNAT_total": 0.22203917171295287,
+              "NAA_amount_total": 44.40783434258951,
+              "g_aKG": 0.05,
+              "Vr_GOT1": 217.90943139257743,
+              "C_boundary_in": 2.6260929523418803,
+              "C_boundary_out": 2.6260929523418644,
+              "C_inventory_rate": 1.6431300764469747e-14,
+              "C_ledger_residual": -4.440892098674933e-16,
+              "C2_ASPNAT_gross": 0.44407834342590574,
+              "C4_ASPNAT_gross": 0.8881566868518115,
+              "aKG_to_OAA_return": 0.0
+            },
+            "checks": {
+              "finite": true,
+              "nonnegative": true,
+              "absolute_residual": true,
+              "scaled_residual": true,
+              "native_amount_balance": true,
+              "positive_compartment_volumes": true
+            },
+            "accepted": true,
+            "continuation": {
+              "start_time_min": 10000.0,
+              "duration_min": 2500.0,
+              "common_horizon_min": 12500.0,
+              "method": "freshly reset native CVODE with tenfold tighter tolerances",
+              "state_absolute_drift": 6.1239902038323635e-12,
+              "state_scaled_drift": 1.6417521390042568e-06,
+              "flux_absolute_drift": 3.0619951019161817e-13,
+              "flux_scaled_drift": 1.6829031595063331e-06,
+              "passed": true
+            },
+            "settled_before_continuation": {
+              "time_min": 10000.0,
+              "concentrations": {
+                "Asp": 0.08386294004869177,
+                "aKG": 0.12122303382876812,
+                "NAA": -9.252807704524486e-23,
+                "Asp_c": 0.2040689594434147,
+                "NAA_c": 4.440783434252827,
+                "aKG_c": 3.1716625521768735
+              },
+              "amounts": {
+                "Asp": 0.08386294004869177,
+                "aKG": 0.12122303382876812,
+                "NAA": -9.252807704524486e-23,
+                "Asp_c": 2.0406895944341468,
+                "NAA_c": 44.407834342528275,
+                "aKG_c": 31.716625521768734
+              },
+              "fluxes": {
+                "J_AAT": 0.08386294004869241,
+                "J_ASPNAT": 0.0,
+                "J_export": 0.08386294004869177,
+                "J_aKG_removal": 0.24244606765753624,
+                "J_NAA_export": -9.252807704524486e-25,
+                "J_GOT1": 0.15858312760859053,
+                "J_ASPNAT_c": 0.2220391717129271,
+                "J_aKG_return": 0.1585831276088437,
+                "J_Asp_c_removal": 0.02040689594434147,
+                "J_NAA_clearance": 0.22203917171264137
+              },
+              "derivatives_mM_min": {
+                "Asp": 6.38378239159465e-16,
+                "aKG": -1.3877787807814457e-16,
+                "NAA": 9.252807704524486e-25,
+                "Asp_c": 1.3714723801072637e-15,
+                "NAA_c": 2.8574365096289966e-14,
+                "aKG_c": -2.5315860519015133e-14
+              },
+              "derivatives_nmol_min": {
+                "Asp": 6.38378239159465e-16,
+                "aKG": -1.3877787807814457e-16,
+                "NAA": 9.252807704524486e-25,
+                "Asp_c": 1.3714723801072637e-14,
+                "NAA_c": 2.8574365096289966e-13,
+                "aKG_c": -2.531586051901513e-13
+              },
+              "native_rates_of_change": [
+                6.38378239159465e-16,
+                -1.3877787807814457e-16,
+                9.252807704524486e-25,
+                1.3714723801072637e-14,
+                2.8574365096289966e-13,
+                -2.531586051901513e-13
+              ],
+              "native_rate_of_change_semantics": "amount per minute in floating-species order",
+              "species_volumes": {
+                "Asp": 1.0,
+                "aKG": 1.0,
+                "NAA": 1.0,
+                "Asp_c": 10.0,
+                "NAA_c": 10.0,
+                "aKG_c": 10.0
+              },
+              "residual_floors_mM": {
+                "Asp": 1e-06,
+                "aKG": 1e-06,
+                "NAA": 1e-06,
+                "Asp_c": 1e-06,
+                "NAA_c": 1e-06,
+                "aKG_c": 1e-06
+              },
+              "absolute_tolerance_amount_vector": [
+                1e-13,
+                1e-13,
+                1e-13,
+                1e-12,
+                1e-12,
+                1e-12
+              ],
+              "absolute_tolerance_species_order": [
+                "Asp",
+                "aKG",
+                "NAA",
+                "Asp_c",
+                "NAA_c",
+                "aKG_c"
+              ],
+              "relative_tolerance": 1e-10,
+              "residual": 2.8574365096289966e-14,
+              "scaled_residual": 7.981889656464105e-15,
+              "minimum_concentration": -9.252807704524486e-23,
+              "amount_balance_error": 0.0,
+              "observables": {
+                "B_Asp": 6.38378239159465e-16,
+                "B_aKG": -1.3877787807814457e-16,
+                "B_NAA": 9.252807704524486e-25,
+                "B_Asp_c": 1.3714723801072637e-14,
+                "B_aKG_c": -2.531586051901513e-13,
+                "B_NAA_c": 2.8574365096289966e-13,
+                "B_Asp_total": 1.4353102040232102e-14,
+                "B_aKG_total": -2.5329738306822946e-13,
+                "B_NAA_total": 2.8574365096382494e-13,
+                "d_Asp": 6.38378239159465e-16,
+                "d_aKG": -1.3877787807814457e-16,
+                "d_NAA": 9.252807704524486e-25,
+                "d_Asp_c": 1.3714723801072637e-15,
+                "d_aKG_c": -2.5315860519015133e-14,
+                "d_NAA_c": 2.8574365096289966e-14,
+                "Q_over_Keq": 0.9627007593278895,
+                "Q_c_over_Keq": 0.9806634495884538,
+                "J_ASPNAT_total": 0.2220391717129271,
+                "NAA_amount_total": 44.407834342528275,
+                "g_aKG": 0.05,
+                "Vr_GOT1": 217.90943139257743,
+                "C_boundary_in": 2.6260929523414007,
+                "C_boundary_out": 2.6260929523408953,
+                "C_inventory_rate": 5.053873986027306e-13,
+                "C_ledger_residual": -1.3877793359375746e-17,
+                "C2_ASPNAT_gross": 0.4440783434258542,
+                "C4_ASPNAT_gross": 0.8881566868517085,
+                "aKG_to_OAA_return": 0.0
+              },
+              "checks": {
+                "finite": true,
+                "nonnegative": true,
+                "absolute_residual": true,
+                "scaled_residual": true,
+                "native_amount_balance": true,
+                "positive_compartment_volumes": true
+              },
+              "accepted": true
+            },
+            "first_converged_time_min": 10000.0,
+            "first_numerical_gate": {
+              "attempt": 1,
+              "horizon_min": 10000.0
+            },
+            "plateau_acceptance_horizon_min": 12500.0
+          }
+        }
+      },
+      "accepted": true,
+      "common_horizon_min": 12500.0,
+      "finished_utc": "2026-11-22T23:55:11.124153+00:00"
+    }
+  ],
+  "attempt_count": 1,
+  "initial_attempt_failed": false,
+  "native_solver_exceptions": 0,
+  "successful_retry": false,
+  "metadata": {
+    "source_path": "antimony_execution/extensions/models/conserved_compartments_v1.ant",
+    "source_sha256": "a86ea46091e07d73489c02581b15cee1c1f7796a3e9aa28e28d30c4ac4d0eb02",
+    "model_name": "NAA_ConservedCompartments_v1",
+    "species_ids": [
+      "Asp",
+      "aKG",
+      "NAA",
+      "Asp_c",
+      "NAA_c",
+      "aKG_c"
+    ],
+    "boundary_ids": [
+      "Glu",
+      "OAA",
+      "AcCoA",
+      "CoASH",
+      "Glu_c",
+      "OAA_c",
+      "AcCoA_c",
+      "CoASH_c"
+    ],
+    "reaction_ids": [
+      "J_AAT",
+      "J_ASPNAT",
+      "J_export",
+      "J_aKG_removal",
+      "J_NAA_export",
+      "J_GOT1",
+      "J_ASPNAT_c",
+      "J_aKG_return",
+      "J_Asp_c_removal",
+      "J_NAA_clearance"
+    ],
+    "compartment_ids": [
+      "mito",
+      "cyto"
+    ],
+    "species_compartments": {
+      "Asp": "mito",
+      "aKG": "mito",
+      "NAA": "mito",
+      "Glu": "mito",
+      "OAA": "mito",
+      "AcCoA": "mito",
+      "CoASH": "mito",
+      "Asp_c": "cyto",
+      "NAA_c": "cyto",
+      "aKG_c": "cyto",
+      "Glu_c": "cyto",
+      "OAA_c": "cyto",
+      "AcCoA_c": "cyto",
+      "CoASH_c": "cyto"
+    },
+    "assignment_targets": [
+      "Vr_AAT",
+      "g_aKG",
+      "Vr_GOT1",
+      "B_Asp",
+      "B_aKG",
+      "B_NAA",
+      "B_Asp_c",
+      "B_aKG_c",
+      "B_NAA_c",
+      "B_Asp_total",
+      "B_aKG_total",
+      "B_NAA_total",
+      "d_Asp",
+      "d_aKG",
+      "d_NAA",
+      "d_Asp_c",
+      "d_aKG_c",
+      "d_NAA_c",
+      "Q_over_Keq",
+      "Q_c_over_Keq",
+      "J_ASPNAT_total",
+      "NAA_amount_total",
+      "C_boundary_in",
+      "C_boundary_out",
+      "C_inventory_rate",
+      "C_ledger_residual",
+      "C2_ASPNAT_gross",
+      "C4_ASPNAT_gross",
+      "aKG_to_OAA_return"
+    ],
+    "initial_concentrations": {
+      "Asp": 0.05,
+      "aKG": 0.05,
+      "NAA": 0.01,
+      "Asp_c": 1.5,
+      "NAA_c": 3.5,
+      "aKG_c": 0.05
+    }
+  },
+  "config": {
+    "relative_tolerance": 1e-10,
+    "absolute_concentration_tolerance": 1e-13,
+    "maximum_num_steps": 100000,
+    "residual_absolute": 1e-09,
+    "residual_scaled": 1e-07,
+    "nonnegative_tolerance": 1e-12,
+    "balance_tolerance": 1e-09,
+    "horizons": [
+      100.0,
+      300.0,
+      1000.0,
+      3000.0,
+      10000.0,
+      30000.0,
+      100000.0,
+      300000.0,
+      1000000.0,
+      3000000.0,
+      10000000.0
+    ],
+    "continuation_minimum": 1000.0,
+    "continuation_fraction": 0.25,
+    "continuation_absolute": 1e-07,
+    "continuation_relative": 1e-06,
+    "flux_drift_absolute": 1e-09,
+    "flux_drift_relative": 1e-06,
+    "retry_tolerance_factor": 0.1,
+    "maximum_attempts": 2,
+    "nleq2_check": false
+  },
+  "source_of_rates_and_derivatives": "native Antimony executable loaded by tellurium.loada",
+  "native_runner_accepted": true,
+  "design": {
+    "id": "compartment_019",
+    "kind": "conserved_compartments",
+    "model": "conserved_compartments_v1.ant",
+    "parameters": {
+      "mito": 1.0,
+      "cyto": 10.0,
+      "Glu_c": 10.0,
+      "OAA_c": 0.01,
+      "AcCoA_c": 0.014,
+      "CoASH_c": 0.026,
+      "aKG_return_multiplier": 0.1,
+      "k_NAA_c": 0.005
+    },
+    "branches": {
+      "off": {
+        "mito": 1.0,
+        "cyto": 10.0,
+        "Glu_c": 10.0,
+        "OAA_c": 0.01,
+        "AcCoA_c": 0.014,
+        "CoASH_c": 0.026,
+        "aKG_return_multiplier": 0.1,
+        "k_NAA_c": 0.005,
+        "ASPNAT_m_enabled": 0.0,
+        "ASPNAT_c_enabled": 0.0
+      },
+      "matrix": {
+        "mito": 1.0,
+        "cyto": 10.0,
+        "Glu_c": 10.0,
+        "OAA_c": 0.01,
+        "AcCoA_c": 0.014,
+        "CoASH_c": 0.026,
+        "aKG_return_multiplier": 0.1,
+        "k_NAA_c": 0.005,
+        "ASPNAT_m_enabled": 1.0,
+        "ASPNAT_c_enabled": 0.0
+      },
+      "external": {
+        "mito": 1.0,
+        "cyto": 10.0,
+        "Glu_c": 10.0,
+        "OAA_c": 0.01,
+        "AcCoA_c": 0.014,
+        "CoASH_c": 0.026,
+        "aKG_return_multiplier": 0.1,
+        "k_NAA_c": 0.005,
+        "ASPNAT_m_enabled": 0.0,
+        "ASPNAT_c_enabled": 1.0
+      }
+    },
+    "initial": {
+      "Asp": 0.05,
+      "aKG": 0.05,
+      "NAA": 0.01,
+      "Asp_c": 1.5,
+      "aKG_c": 0.05,
+      "NAA_c": 3.5
+    },
+    "floors": {
+      "Asp": 1e-06,
+      "aKG": 1e-06,
+      "NAA": 1e-06,
+      "Asp_c": 1e-06,
+      "aKG_c": 1e-06,
+      "NAA_c": 1e-06
+    },
+    "observables": [
+      "B_Asp",
+      "B_aKG",
+      "B_NAA",
+      "B_Asp_c",
+      "B_aKG_c",
+      "B_NAA_c",
+      "B_Asp_total",
+      "B_aKG_total",
+      "B_NAA_total",
+      "d_Asp",
+      "d_aKG",
+      "d_NAA",
+      "d_Asp_c",
+      "d_aKG_c",
+      "d_NAA_c",
+      "Q_over_Keq",
+      "Q_c_over_Keq",
+      "J_ASPNAT_total",
+      "NAA_amount_total",
+      "g_aKG",
+      "Vr_GOT1",
+      "C_boundary_in",
+      "C_boundary_out",
+      "C_inventory_rate",
+      "C_ledger_residual",
+      "C2_ASPNAT_gross",
+      "C4_ASPNAT_gross",
+      "aKG_to_OAA_return"
+    ],
+    "interpretation": "Conserved amount transfer with fixed total enzyme capacity"
+  }
+}

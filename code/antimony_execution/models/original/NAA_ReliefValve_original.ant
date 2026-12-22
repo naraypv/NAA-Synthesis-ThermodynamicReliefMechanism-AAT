@@ -1,0 +1,85 @@
+model NAA_ReliefValve()
+
+    // --- Compartment ---
+    compartment mito = 1.0;  // normalized
+
+    // --- Dynamic Species ---
+    species Asp in mito;   // mitochondrial aspartate (mM)
+    species aKG in mito;   // alpha-ketoglutarate (mM)
+    species NAA in mito;   // N-acetylaspartate (mM)
+
+    // --- Clamped Boundary Species ---
+    const species Glu in mito;   // glutamate (mM)
+    const species OAA in mito;   // oxaloacetate (mM)
+    const species AcCoA in mito; // acetyl-CoA (mM)
+    const species CoASH in mito; // coenzyme A (mM)
+
+    // --- Initial Conditions ---
+    Asp   = 0.050;    // 50 uM
+    aKG   = 0.050;    // 50 uM
+    NAA   = 0.010;    // 10 uM
+    Glu   = 10.0;     // 10 mM (clamped)
+    OAA   = 0.000160; // 160 nM (clamped)
+    AcCoA = 0.014;    // 14 uM (clamped)
+    CoASH = 0.026;    // 26 uM (clamped)
+
+    // ========================================================
+    // REACTION 1: AAT (GOT2) -- Reversible Haldane-Consistent Rate Law
+    // Glu + OAA <-> Asp + aKG
+    // ========================================================
+    Vr_AAT := Vf_AAT * Km_aKG * Km_Asp_AAT /
+              (Keq_AAT * Km_Glu * Km_OAA);
+
+    J_AAT: Glu + OAA -> Asp + aKG;
+        (Vf_AAT * Glu * OAA / (Km_Glu * Km_OAA)
+         - Vr_AAT * Asp * aKG / (Km_aKG * Km_Asp_AAT)) /
+        ((1 + Glu/Km_Glu + Asp/Km_Asp_AAT) *
+         (1 + OAA/Km_OAA + aKG/Km_aKG));
+
+    // ========================================================
+    // REACTION 2: ASPNAT -- Irreversible Bi-Substrate
+    // Asp + AcCoA -> NAA + CoA
+    // ========================================================
+    J_ASPNAT: Asp + AcCoA -> NAA + CoASH;
+        Vmax_ASPNAT
+        * (Asp / (Km_Asp_ASPNAT + Asp))
+        * (AcCoA / (Km_AcCoA + AcCoA))
+        * (1 / (1 + NAA / IC50_NAA))
+        * (1 / (1 + CoASH / IC50_CoA));
+
+    // ========================================================
+    // REACTION 3: Aspartate Export
+    // ========================================================
+    J_export: Asp -> ; k_export * Asp;
+
+    // ========================================================
+    // REACTION 4: alpha-KG Removal
+    // ========================================================
+    J_aKG_removal: aKG -> ; k_aKG * aKG;
+
+    // ========================================================
+    // REACTION 5: NAA Removal
+    // ========================================================
+    J_NAA_export: NAA -> ; k_NAA * NAA;
+
+    // ========================================================
+    // KINETIC PARAMETERS
+    // ========================================================
+    Vf_AAT      = 1615.0;
+    Km_Glu      = 8.9;
+    Km_OAA      = 0.050;
+    Km_Asp_AAT  = 2.0;
+    Km_aKG      = 0.64;
+    Keq_AAT     = 6.6;
+
+    Vmax_ASPNAT   = 29.0;
+    Km_Asp_ASPNAT = 0.580;
+    Km_AcCoA     = 0.058;
+    IC50_NAA     = 0.850;
+    IC50_CoA     = 0.420;
+
+    k_export = 1.0;
+    k_aKG    = 2.0;
+    k_NAA    = 0.01;
+
+end

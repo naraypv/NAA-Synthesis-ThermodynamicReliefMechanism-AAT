@@ -1,0 +1,30 @@
+// Passive NAA-moiety tracer at metabolic steady state.
+// Label production, transfer and clearance are native Antimony reactions.
+// The normalized precursor is a prescribed first-order enrichment input.
+model NAA_Tracer()
+    compartment mito = 1;
+    compartment external = 10;
+    compartment precursor_compartment = 1;
+    species Label_matrix in mito;
+    species Label_external in external;
+    species Precursor_fraction in precursor_compartment;
+    Label_matrix = 0;
+    Label_external = 0;
+    Precursor_fraction = 0;
+    production = 1;
+    k_matrix = 0.01;
+    k_external = 0.0013888888888888889;
+    k_precursor = 0.016666666666666666;
+    J_precursor_in: -> Precursor_fraction; precursor_compartment * k_precursor;
+    J_precursor_out: Precursor_fraction -> ; precursor_compartment * k_precursor * Precursor_fraction;
+    J_label_production: -> Label_matrix; mito * production * Precursor_fraction;
+    J_label_transfer: Label_matrix -> Label_external; mito * k_matrix * Label_matrix;
+    J_label_clearance: Label_external -> ; external * k_external * Label_external;
+    matrix_pool := production / k_matrix;
+    external_pool := mito * production / (external * k_external);
+    fraction_matrix := Label_matrix / matrix_pool;
+    fraction_external := Label_external / external_pool;
+    fraction_total := (mito * Label_matrix + external * Label_external) / (mito * matrix_pool + external * external_pool);
+    labeled_amount := mito * Label_matrix + external * Label_external;
+    labeled_amount_derivative := J_label_production - J_label_clearance;
+end

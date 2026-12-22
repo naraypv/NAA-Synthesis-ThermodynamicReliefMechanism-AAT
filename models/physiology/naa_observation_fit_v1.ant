@@ -1,0 +1,14 @@
+// Native precursor-aware one-pool observation model for effective-tau fits.
+model NAA_Observation_Fit()
+    compartment observation = 1;
+    species Precursor_fraction in observation;
+    species Label_fraction in observation;
+    Precursor_fraction = 0;
+    Label_fraction = 0;
+    k_precursor = 0.016666666666666666;
+    k_label = 0.001282051282051282;
+    J_precursor_in: -> Precursor_fraction; observation * k_precursor;
+    J_precursor_out: Precursor_fraction -> ; observation * k_precursor * Precursor_fraction;
+    J_label_in: -> Label_fraction; observation * k_label * Precursor_fraction;
+    J_label_out: Label_fraction -> ; observation * k_label * Label_fraction;
+end
