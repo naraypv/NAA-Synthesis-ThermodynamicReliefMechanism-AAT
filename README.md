@@ -1,2 +1,8 @@
-# NAA-Synthesis-ThermodynamicReliefMechanism-AAT
-N-Acetylaspartate Synthesis as a Thermodynamic Relief Mechanism for Mitochondrial Aspartate Aminotransferase  Authors:  Narayanan Puthillathu, MD, MS, John R. Moffett, Ph.D., Barbara S. Slusher, Ph.D., MAS, and Aryan M. Namboodiri, Ph.D
+# NAA-Synthesis-ThermodynamicReliefMechanism-AAT N-Acetylaspartate Synthesis as a Thermodynamic Relief Mechanism for Mitochondrial Aspartate Aminotransferase  
+
+Authors:  Narayanan Puthillathu, MD, MS, John R. Moffett, Ph.D., Barbara S. Slusher, Ph.D., MAS, and Aryan M. Namboodiri, Ph.D
+
+
+## Abstract : 
+
+N-acetylaspartate (NAA) is abundant in mammalian neurons. We asked whether NAA synthesis increases the net forward flux of mitochondrial aspartate aminotransferase (AAT, encoded by GOT2) when oxaloacetate (OAA) is scarce. In a kinetic model of the mitochondrial matrix, aspartate N-acetyltransferase (ASPNAT) consumed aspartate to form NAA. At 160 nM OAA, activating ASPNAT lowered steady-state aspartate from 141 to 105 µM and increased net forward AAT flux by 30.9%. The relative increase was greatest when both OAA supply and aspartate export through aspartate–glutamate carrier 1 (AGC1) were low. AAT flux increased gradually with ASPNAT capacity. Acetyl-CoA availability limited NAA synthesis. We held its concentration constant in each simulation and used fluxes as indicators of energy metabolism. The net change in ATP production remains undetermined. In a two-compartment model, matrix ASPNAT increased AAT flux by 53.3%, whereas external ASPNAT decreased it by 36.0% relative to the same baseline. With finite OAA supply, activating matrix ASPNAT increased AAT flux in 156 of 160 comparisons. Flux remained constant in four controls where a fixed OAA input set the steady-state rate. The results suggest that NAA synthesis can increase forward AAT flux by removing matrix aspartate when product accumulation limits the reaction. The magnitude of this effect in neurons requires experimental measurement. 
